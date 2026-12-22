@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1640">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Singapore Ads Campaign | TechNext GTM Engineering (flowchart)</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 16 Dec 2026: flowchart of the BIR Toolkit lead magnet. Desktop canvas only. Wires are drawn by JS from node positions. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --amber-050:#FDF6E9; --ok:#137A4A; --ok-050:#F1F9F4; --odoo:#714B67;
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:0;min-width:1640px;background:#fff}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+b,strong{color:var(--ink);font-weight:600}
+
+#cv{position:relative;width:100%;min-width:1640px;min-height:100vh;margin:0;padding:48px 72px 40px;background:#fff;
+  background-image:radial-gradient(#E4E2EA 1.1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+
+/* header */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:2}
+.eb{font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hd h1{font-size:44px;line-height:1.08;font-weight:800;margin:12px 0 14px;max-width:980px}
+.hl{color:var(--blue)}
+.lede{max-width:900px;margin:0;font-size:16px;line-height:1.6}
+.logo{height:32px;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:26px 0 34px;font:500 12.5px var(--font);position:relative;z-index:2}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg .sep{width:1px;height:18px;background:var(--line)}
+.ln{width:30px;height:0;border-top:2px solid var(--blue);display:inline-block}
+.ln.dash{border-top:2px dashed var(--blue-300)}
+.ln.amb{border-top:2px dashed var(--amber)}
+.ln.grn{border-top:2px dashed var(--ok)}
+.pill{display:inline-block;font:600 10.5px/1 var(--font);padding:4px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.p-sample{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-live{background:var(--ok-050);color:var(--ok);border-color:#BFE3CF}
+
+/* bands */
+.band{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:30px 0;border-top:1px solid var(--line);position:relative;z-index:2}
+.band:first-of-type{border-top:0}
+.bl .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:800 14px/1 var(--display);background:#fff}
+.bl h2{font-size:21px;line-height:1.2;font-weight:800;margin:12px 0 6px}
+.bl p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.row{display:flex;align-items:flex-start;gap:30px}
+.col{display:flex;flex-direction:column;gap:30px;flex:none}
+
+/* nodes */
+.nd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px;box-shadow:0 1px 2px rgba(31,31,61,.04),0 14px 30px -24px rgba(31,31,61,.35);position:relative}
+.nd.key{border-top:3px solid var(--blue)}
+.nd h3{font-size:15.5px;line-height:1.25;font-weight:700;margin:0 0 6px}
+.nd p{margin:0;font-size:13px;line-height:1.5}
+.nd p+p{margin-top:6px}
+.nd .k{font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.nd ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}
+.nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
+.nd ul li:first-child{border-top:0}
+.nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
+#n6 ul li i{min-width:38px}
+.bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.bkd h3{margin:0}
+.bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 14px -10px rgba(49,103,202,.6)}
+.bkd-leaf b{width:100%;height:14px;border-radius:8px 8px 0 0;background:var(--blue);color:#fff;font:800 8px/14px var(--display);letter-spacing:.12em;text-align:center}
+.bkd-leaf strong{font:800 22px/1.1 var(--display);color:var(--ink);margin-top:2px}
+.bkd-leaf em{position:absolute;left:50%;bottom:-4px;translate:-50% 0;rotate:-8deg;padding:1px 4px;border:1.5px solid #137A4A;border-radius:3px;background:#fff;
+  color:#137A4A;font:800 7.5px/1.2 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+.nd .ft{margin-top:8px;font-size:12px;color:var(--muted)}
+.nd.dc{background:var(--blue-050);border:1.5px solid #C9D9F4;border-radius:14px}
+.nd.dc .k{color:var(--blue-700)}
+.nd.side{border-style:dashed;border-color:#C9D9F4;box-shadow:none}
+.nd.warn{border-style:dashed;border-color:#F0DDB4;background:var(--amber-050);box-shadow:none}
+.nd.warn .k{color:var(--amber)}
+.nd.odoo{border:1.5px dashed #9BD1B3;background:var(--ok-050);box-shadow:none}
+.nd.odoo .k{color:var(--ok)}
+.nd.odoo .k em{font-style:normal;font:800 12.5px/1 var(--display);letter-spacing:-.01em;text-transform:none;color:var(--odoo);margin-left:2px}
+.nd.foc{padding:10px 14px}
+.nd.foc h3{font-size:14px;margin:0}
+.nd.foc p{font-size:12px;color:var(--muted);margin-top:2px}
+.nx{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.nx img{width:38px;height:38px;border-radius:50%;background:var(--blue-050);object-fit:cover;flex:none}
+.nx h3{margin:0}
+.nx span{display:block;font-size:12px;color:var(--muted)}
+
+/* chat card with Q1-Q5 */
+.chat{padding:16px 18px 14px}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.q{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.q > i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--font)}
+.q b{display:block;font:700 13.5px/1.3 var(--display);margin-bottom:2px}
+.q b em{font-style:normal;font-weight:600;color:var(--muted)}
+.q span{display:block;font-size:12.5px;line-height:1.45}
+.q small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.q + .q::before{content:"";position:absolute;left:26px;top:-15px;height:14px;border-left:2px solid var(--blue)}
+
+/* small table in a node */
+.tb{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;line-height:1.4}
+.tb th{font:700 11.5px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap}
+.tb td{padding:6px 0;vertical-align:top}
+.tb tr+tr th,.tb tr+tr td{border-top:1px dashed #EEECF1}
+
+/* wire labels */
+.wl{position:absolute;z-index:4;transform:translate(-50%,-50%);font:600 11px/1 var(--font);padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #C9D9F4;color:var(--blue-700);white-space:nowrap}
+.wl.amb{border-color:#F0DDB4;color:var(--amber);background:var(--amber-050)}
+.wl.grn{border-color:#BFE3CF;color:var(--ok);background:var(--ok-050)}
+
+/* footer */
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);position:relative;z-index:2}
+.fn h4{font-size:14px;font-weight:700;margin:0 0 6px}
+.fn p,.fn li{font-size:12.5px;line-height:1.55;margin:0}
+.fn ul{margin:0;padding-left:16px}
+.small{font-size:12px;color:var(--muted);margin:18px 0 0;position:relative;z-index:2}
+@media print{body{background:#fff;padding:0}#cv{border:0}}
+/* highlight on hover / click (same idea as the dashboard flowcharts) */
+[data-card]{cursor:pointer;transition:opacity .25s ease,filter .25s ease,box-shadow .25s ease,outline-color .25s ease;outline:2px solid transparent;outline-offset:3px}
+.q[data-card]{outline-offset:1px}
+#cv.is-focus [data-card]:not(.is-sel):not(.is-link):not(.has-sel){opacity:.35;filter:saturate(.5)}
+#cv.is-focus .wl:not(.on){opacity:.2}
+#cv.is-focus .is-sel [data-card]{opacity:1!important;filter:none!important}
+.wl{transition:opacity .25s ease}
+[data-card].is-sel{outline-color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12),0 22px 40px -18px rgba(49,103,202,.55);z-index:5;animation:selPulse 1.6s ease-out infinite}
+[data-card].is-link{box-shadow:0 0 0 1px #C9D9F4,0 18px 34px -22px rgba(49,103,202,.5)}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 rgba(49,103,202,.35),0 22px 40px -18px rgba(49,103,202,.55)}70%{box-shadow:0 0 0 12px rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}100%{box-shadow:0 0 0 0 rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}}
+#wires path.w,#wires path.fl{transition:opacity .25s ease,stroke-width .25s ease}
+#cv.is-focus #wires path.w:not(.on){opacity:.15}
+#cv.is-focus #wires path.w.on{stroke-width:2.8}
+#wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
+#cv.is-focus #wires path.fl:not(.on){opacity:0}
+@keyframes flowDots{to{stroke-dashoffset:-240}}
+/* site nav */
+.nav .dd-btn.is-current{color:var(--blue-700)}
+.nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd a[aria-current="page"]{background:var(--blue-050)}
+.dd a[aria-current="page"] b{color:var(--blue-700)}
+.nav{position:sticky;top:0;z-index:50;min-width:1640px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:40px;height:68px;padding:0 72px}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{height:28px;width:auto;display:block}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:6px}
+.nav li{position:relative}
+.nav a,.nav .dd-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;border:0;background:none;cursor:pointer;
+  font:600 14.5px/1 var(--font);color:var(--body);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.nav a:hover,.nav .dd-btn:hover,.nav li.open > .dd-btn{color:var(--ink);background:var(--blue-050)}
+.nav a:focus-visible,.nav .dd-btn:focus-visible,.dd a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav > .nav-in > ul > li > a[aria-current="page"]{color:var(--blue-700)}
+.nav > .nav-in > ul > li > a[aria-current="page"]::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd-btn svg{width:12px;height:12px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+li.open > .dd-btn svg{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 10px);left:50%;width:300px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 4px rgba(31,31,61,.04),0 24px 48px -20px rgba(31,31,61,.35);
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.nav ul.dd{display:block;margin:0}
+.dd li{display:block}
+.dd li + li{margin-top:2px}
+.dd a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:11px 12px;border-radius:10px;width:100%}
+.dd a b{font:600 14px/1.25 var(--font);color:var(--ink)}
+.dd a span{font:400 12.5px/1.4 var(--font);color:var(--muted,#6B6880)}
+.dd a:hover{background:var(--blue-050)}
+@media print{.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.dd,li.open > .dd,.dd-btn svg{transition:none}#wires path.fl{display:none}[data-card].is-sel{animation:none}}
+@media print{#wires path.fl{display:none}}
+
+/* page 02 additions */
+.pill{font-style:normal}
+.p-ready{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-gap{background:var(--amber-050);color:var(--amber);border-color:#F0DDB4}
+.p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
+.nd .st{margin:0 0 7px}
+.nd{overflow-wrap:break-word}
+.row.eq{align-items:stretch}
+.grp{display:flex;gap:30px;align-items:flex-start;flex:none}
+.eq .grp{align-items:stretch}
+.grp.rg{margin-left:auto}
+.sp{flex:none}
+.eq .col>.nd{flex:1}
+.gr3,.gr4{display:grid;gap:20px;align-items:stretch;width:100%}
+.gr3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb.w{margin-top:8px}
+.tb.w thead th{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 14px 6px 0;border-bottom:1px solid var(--line)}
+.tb.w td,.tb.w tbody th{padding:8px 14px 8px 0}
+.tb.w tbody th{white-space:normal}
+.tb .pill{white-space:normal;line-height:1.3}
+.tb .num{text-align:right;font-weight:700;color:var(--ink);padding-left:12px}
+.lede+.lede{margin-top:10px}
+/* two-track flow layout (15 Dec) */
+.band{padding:36px 0}
+.tt{display:flex;gap:72px;align-items:flex-start}
+.trk{flex:1 1 0;min-width:0;display:flex;gap:56px;align-items:flex-start}
+.trk.eq{align-items:stretch}
+.trk>.nd{flex:1 1 260px;min-width:220px;max-width:440px}
+.bk{flex:0 0 300px;margin-left:auto;display:flex;flex-direction:column;gap:72px}
+.bk>.nd{width:100%}
+/* page 07 layout */
+.fr{display:flex;gap:56px;align-items:flex-start}
+.fr.eq{align-items:stretch}
+.fr>.nd{flex:1 1 260px;min-width:220px;max-width:440px}
+.fr.six{gap:24px}
+.fr.six>.nd{flex:1 1 0;min-width:0;max-width:none}
+.fr>.s4{flex:0 0 420px;min-width:0;max-width:none}
+.fr>.s2{flex:1 1 300px;min-width:240px;max-width:400px}
+.fr.g110{gap:110px}.fr.g180{gap:190px}
+.fr>.cl{flex:0 0 300px;display:flex;flex-direction:column;gap:36px}
+.fr>.cl>.nd{width:100%}
+/* layout:start */
+#cv > :not(#wires):not(.wl){max-width:1520px;margin-left:auto;margin-right:auto}
+.nav-in{max-width:1664px;margin:0 auto}
+/* layout:end */
+/* pan:start */
+.nav{left:0;min-width:0!important;width:calc(100vw - var(--sbw,0px))}
+html.can-pan #cv{cursor:grab}
+html.can-pan #cv [data-card],html.can-pan #cv a{cursor:pointer}
+html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!important}
+.pan-hint{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(31,31,61,.45);font:600 12.5px/1 var(--font);color:var(--body);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pan-hint.on{opacity:1;transform:translate(-50%,0)}
+.pan-hint svg{width:16px;height:16px;color:var(--blue)}
+@media print{.pan-hint{display:none}}
+/* pan:end */
+/* logos:start */
+.lg{display:inline-block;width:16px;height:16px;margin-right:7px;vertical-align:-3px;background:center/contain no-repeat;flex:none}
+h3 .lg{width:18px;height:18px;vertical-align:-3px}
+.lg + .lg{margin-left:-3px}
+.chg b .lg{width:15px;height:15px;margin-right:6px}
+.tb .lg{width:15px;height:15px;margin-right:6px}
+.lg-google{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z%22 fill=%22%234285F4%22/%3E%3Cpath d=%22M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z%22 fill=%22%2334A853%22/%3E%3Cpath d=%22M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z%22 fill=%22%23FBBC05%22/%3E%3Cpath d=%22M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z%22 fill=%22%23EA4335%22/%3E%3C/svg%3E")}
+.lg-facebook{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22 fill=%22%231877F2%22/%3E%3Cpath d=%22M13.2 20.4v-6.6h2.2l.3-2.5h-2.5V9.8c0-.7.2-1.2 1.2-1.2h1.4V6.4c-.2 0-1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v1.6H8.3v2.5h2.2v6.6z%22 fill=%22%23fff%22/%3E%3C/svg%3E")}
+.lg-instagram{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cdefs%3E%3ClinearGradient id=%22igg%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23FEDA75%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23FA7E1E%22/%3E%3Cstop offset=%22.62%22 stop-color=%22%23D62976%22/%3E%3Cstop offset=%221%22 stop-color=%22%234F5BD5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%223%22 y=%223%22 width=%2218%22 height=%2218%22 rx=%225.5%22 fill=%22none%22 stroke=%22url%28%23igg%29%22 stroke-width=%222.2%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22 fill=%22none%22 stroke=%22url%28%23igg%29%22 stroke-width=%222.2%22/%3E%3Ccircle cx=%2217.2%22 cy=%226.8%22 r=%221.25%22 fill=%22%23D62976%22/%3E%3C/svg%3E")}
+.lg-linkedin{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222.5%22 y=%222.5%22 width=%2219%22 height=%2219%22 rx=%223.5%22 fill=%22%230A66C2%22/%3E%3Ctext x=%2212%22 y=%2216.8%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%23fff%22%3Ein%3C/text%3E%3C/svg%3E")}
+.lg-youtube{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%221.8%22 y=%225.2%22 width=%2220.4%22 height=%2213.6%22 rx=%224%22 fill=%22%23FF0000%22/%3E%3Cpath d=%22M10 8.9v6.2l5.3-3.1z%22 fill=%22%23fff%22/%3E%3C/svg%3E")}
+.lg-meta{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M3 13.4c0-3.6 1.8-6.4 4.2-6.4 3.3 0 5.4 10 9.6 10 2.4 0 4.2-1.9 4.2-4.8 0-3.4-1.9-5.7-4.2-5.7-4.3 0-6.3 10.5-9.6 10.5C4.8 17 3 15.6 3 13.4z%22 fill=%22none%22 stroke=%22%230866FF%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E")}
+.lg-buffer{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 3l9 4.2-9 4.2-9-4.2z%22 fill=%22%23231F20%22/%3E%3Cpath d=%22M4.6 11.1l7.4 3.5 7.4-3.5 1.6.8-9 4.2-9-4.2z%22 fill=%22%23231F20%22/%3E%3Cpath d=%22M4.6 14.9l7.4 3.5 7.4-3.5 1.6.8-9 4.2-9-4.2z%22 fill=%22%23231F20%22/%3E%3C/svg%3E")}
+.lg-technext{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2.8 11.3L21.2 3l-6.3 18.2-3.4-7.5z%22 fill=%22%233167CA%22/%3E%3Cpath d=%22M11.5 13.7L21.2 3%22 stroke=%22%23fff%22 stroke-width=%221.4%22/%3E%3C/svg%3E")}
+.lg-gsc{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2210.5%22 cy=%2210.5%22 r=%226.2%22 fill=%22none%22 stroke=%22%234285F4%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M15.2 15.2l5.3 5.3%22 stroke=%22%2334A853%22 stroke-width=%222.8%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 12.8v-2M10.5 12.8V8.2M13 12.8v-3.2%22 stroke=%22%23EA4335%22 stroke-width=%221.7%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+.lg-gads{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M9.3 4.2a3 3 0 0 1 4.1 1.1l6.2 10.8a3 3 0 1 1-5.2 3L8.2 8.3a3 3 0 0 1 1.1-4.1z%22 fill=%22%234285F4%22/%3E%3Cpath d=%22M8.2 8.3l-4.8 8.3a3 3 0 0 0 5.2 3l4.4-7.6z%22 fill=%22%23FBBC04%22/%3E%3Ccircle cx=%226%22 cy=%2218.1%22 r=%223%22 fill=%22%2334A853%22/%3E%3C/svg%3E")}
+.lg-claude{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg stroke=%22%23D97757%22 stroke-width=%222.7%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 3.2v17.6M3.2 12h17.6M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2%22/%3E%3C/g%3E%3C/svg%3E")}
+.lg-sheets{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M6 2.5h8.5L19 7v14.5H6z%22 fill=%22%230F9D58%22/%3E%3Cpath d=%22M8.6 10.8h7.8v7.4H8.6zM8.6 13.3h7.8M8.6 15.8h7.8M12.4 10.8v7.4%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.1%22/%3E%3C/svg%3E")}
+.lg-drive{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M8.3 3.2h7.4l6 10.3h-7.4z%22 fill=%22%23FFBA00%22/%3E%3Cpath d=%22M8.3 3.2L2.3 13.5l3.7 6.4 6-10.3z%22 fill=%22%230F9D58%22/%3E%3Cpath d=%22M6 19.9h12l3.7-6.4H9.7z%22 fill=%22%234285F4%22/%3E%3C/svg%3E")}
+.oi-crm{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNDUuODczIDljMy41Mi4wNDEgNS41MDQgNC40NzQgMy4wMTMgNi45NjRsLTguNDI0IDguNDE5TDM2LjUgMjcgMjUgOWgyMC44NzNaTTEwLjk0NiAyNS43OWEzLjk3MiAzLjk3MiAwIDAgMCAwIDUuNjE4bDguNDMzIDguNDNhMy45NzcgMy45NzcgMCAwIDAgNS42MjMgMEwyMy41IDM2IDE1IDI3bC00LjA1NS0xLjIxMloiIGZpbGw9IiM5ODUxODQiLz48cGF0aCBkPSJNMS4xMTQgMTUuOTY0Qy0xLjM3NyAxMy40NzQuNjA4IDkuMDQxIDQuMTI4IDlIMjVsMTUuNDYxIDE1LjM4M2EzLjk3MiAzLjk3MiAwIDAgMSAwIDUuNjJsLTkuODQgOS44MzNhMy45NzcgMy45NzcgMCAwIDEtNS42MjEgMEwxLjExNCAxNS45NjRaIiBmaWxsPSIjMUFEM0JCIi8+PHBhdGggZD0iTTI1IDM5LjgzN2EzLjk3MiAzLjk3MiAwIDAgMCAwLTUuNjJsLTguNDM0LTguNDI4YTMuOTc3IDMuOTc3IDAgMCAwLTUuNjIzIDBMMjUgMzkuODM3Wm0tNy4zOC0yMy41MzFMMjUgOWw5LjEzNiA5LjA2MmE1Ljk2NiA1Ljk2NiAwIDAgMC04LjQzMyAwbC0zLjE2MyAzLjE2YTMuNDggMy40OCAwIDAgMS00LjkyIDAgMy40NzUgMy40NzUgMCAwIDEgMC00LjkxNloiIGZpbGw9IiMwMDVFN0EiLz48L3N2Zz4NCg==")}
+.oi-appointment{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTYgMzhjMyAwIDYtMSA2LTVzLTIuMzA2LTYtNi02YTMgMyAwIDAgMSAzLTNoNGMzLjU5MyAxLjMgNiA0IDYgOSAwIDgtNiAxMS0xMyAxMVM0IDQxIDQgMzNoN2MwIDMgMiA1IDUgNVoiIGZpbGw9IiM5ODUxODQiLz48cGF0aCBkPSJNMjMgMjRoLTVhMiAyIDAgMCAxLTItMmM0IDAgNS0zIDUtNSAwLTMtMS45NjQtNS01LTUtMyAwLTUgMi01IDRINEM0IDkuNjE2IDEwIDYgMTYgNnMxMiA0IDEyIDEwLTUgOC01IDhaIiBmaWxsPSIjMUFEM0JCIi8+PHBhdGggZD0ibTIzIDI0LTcgM2gtNHYtMmMwLTIgMS0zIDQtM2w3IDJaIiBmaWxsPSIjMDA1RTdBIi8+PHBhdGggZD0ibTM5IDcuMzM0LTcgNC42NjctMSA2IDgtNFY3LjMzNFoiIGZpbGw9IiM5ODUxODQiLz48cGF0aCBkPSJNMzkgNy4zMzMgNDEgNmgxYzIgMCA0IDIgNCA0djFsLTcgM1Y3LjMzM1oiIGZpbGw9IiMwMDVFN0EiLz48cGF0aCBkPSJNNDYgMzdWMTFsLTcgM3YyM2g3WiIgZmlsbD0iIzFBRDNCQiIvPjxwYXRoIGQ9Ik01MCAzNC41YTkuNSA5LjUgMCAxIDEtMTkgMCA5LjUgOS41IDAgMCAxIDE5IDBaIiBmaWxsPSIjMDA1RTdBIi8+PHBhdGggZD0ibTQ1LjYyNCAzMC44MTMtMS4wMzgtMS4wNjMtNS4xMSA1LjIzNC0zLjA2NS0zLjE0MS0xLjAzOCAxLjA2M2ExLjQ4MyAxLjQ4MyAwIDAgMCAwIDIuMDZsNC4xMDIgNC4yMDUgNi4xNDktNi4yOThhMS40ODIgMS40ODIgMCAwIDAgMC0yLjA2WiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg0K")}
+.oi-web_studio{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNDQuNTIxIDUuNWE0LjQ3NyA0LjQ3NyAwIDAgMSAwIDYuMzMybC0zNC4xOSAzNC4xOUg0VjM5LjY5TDM4LjE5IDUuNWE0LjQ3NyA0LjQ3NyAwIDAgMSA2LjMzMSAwWiIgZmlsbD0iIzJFQkNGQSIvPjxwYXRoIGQ9Ik0xMC45IDE1LjEyMiA0Ljg5OCA5LjEyYTkuMDA0IDkuMDA0IDAgMCAwIDEwLjQ4IDEyLjU2OGwyMy4wMDEgMjNhNC40NzcgNC40NzcgMCAwIDAgNi4zMzEtNi4zM2wtMjMtMjMuMDAxQTkuMDA0IDkuMDA0IDAgMCAwIDkuMTQxIDQuODc3bDYuMDAyIDYuMDAyLTQuMjQzIDQuMjQzWiIgZmlsbD0iIzk4NTE4NCIvPjxwYXRoIGQ9Ik0yNS4wMjMgMTguNjcgMTguNjkgMjVsNi4zMzIgNi4zMzFMMzEuMzUyIDI1bC02LjMzLTYuMzMxWiIgZmlsbD0iIzE0NDQ5NiIvPjwvc3ZnPg0K")}
+.oi-website{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBjbGlwLXBhdGg9InVybCgjb19pY29uX3dlYnNpdGVfX2EpIj48cGF0aCBkPSJNMjYuMDAxIDM0LjVzLS44My0yLS45OTctMi4xNjdjMjAuNTAyLTkuODQgMjMuNTE4LTMuNTQgMjMuOTQtLjk1NS4wNjguNDE4LjAwNS44NDMtLjEyNCAxLjI0N0EyNC44NTcgMjQuODU3IDAgMCAxIDQ3IDM2Ljg5Yy0xLjUgMS41LTEwIDEuNjEtMTAgMS42MWwtMTEtNFoiIGZpbGw9IiMxNDQ0OTYiLz48cGF0aCBkPSJtMjEgMTQgNC4wMDQgMy42NjdjLTIwLjUwMiA5Ljg0LTIzLjUxOCAzLjU0LTIzLjk0Ljk1NS0uMDY4LS40MTgtLjAwNS0uODQzLjEyNC0xLjI0N2EyNC44NCAyNC44NCAwIDAgMSAxLjQyOC0zLjUxNEM2LjcxMyA1LjY0NCAxNC41MDEgMTEgMTQuNTAxIDExbDYuNSAzWiIgZmlsbD0iIzFBNkY2NiIvPjxwYXRoIGQ9Ik0xLjE4NyAzMi42MjVjLS4xMjktLjQwNC0uMTkyLS44MjktLjEyNC0xLjI0Ny40MjItMi41ODYgMy40MzgtOC44ODYgMjMuOTQuOTU1IDE0LjE5NyA2LjgxNSAyMC4wMSA1Ljg5IDIyLjM4MiAzLjgxOEM0My4yODYgNDQuMzYgMzQuODAzIDUwIDI1LjAwMyA1MCAxMy44NTUgNTAgNC40MTEgNDIuNzAzIDEuMTg3IDMyLjYyNVoiIGZpbGw9IiMyRUJDRkEiLz48cGF0aCBkPSJNNDguODE5IDE3LjM3NWMuMTI5LjQwNC4xOTIuODI5LjEyNCAxLjI0Ny0uNDIyIDIuNTg2LTMuNDM4IDguODg2LTIzLjk0LS45NTUtMTQuMTk3LTYuODE1LTIwLjAxLTUuODktMjIuMzgyLTMuODE4QzYuNzIgNS42NCAxNS4yMDMgMCAyNS4wMDMgMCAzNi4xNSAwIDQ1LjU5NCA3LjI5NyA0OC44MTkgMTcuMzc1WiIgZmlsbD0iIzFBRDNCQiIvPjwvZz48ZGVmcz48Y2xpcFBhdGggaWQ9Im9faWNvbl93ZWJzaXRlX19hIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDUwdjUwSDB6Ii8+PC9jbGlwUGF0aD48L2RlZnM+PC9zdmc+DQo=")}
+.oi-mass_mailing{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNDEuODQ1IDQuNDQ3IDUuMTggMjguNDg3Yy0xLjg0NCAxLjIxLTEuNDU1IDMuOTYxLjY1NSA0LjYzOEw0Mi41IDQ0Ljg3OGMxLjcyNS41NTMgMy41LS43MDIgMy41LTIuNDc1VjYuNjFjMC0yLjA4NC0yLjM4My0zLjMyNC00LjE1NS0yLjE2MloiIGZpbGw9IiMyRUJDRkEiLz48cGF0aCBkPSJtNDQuNjcxIDQuMzQ4LTE4LjE1IDM1LjQwOCAxNy43MyA1LjY4NGMuODYyLjI3NiAxLjc1LS4zNTEgMS43NS0xLjIzOEw0NiA2LjI4MXMtLjEyLS42ODgtLjQ2OS0xLjE3NWMtLjMxOC0uNDQ1LS44Ni0uNzU4LS44Ni0uNzU4WiIgZmlsbD0iIzk4NTE4NCIvPjxwYXRoIGQ9Ik0xMy44ODUgMzUuNjM0IDQ0LjY3IDQuMzQyIDIzLjMyMiA0NmwtOS40MzctMTAuMzY2WiIgZmlsbD0iIzE0NDQ5NiIvPjwvc3ZnPg0K")}
+.oi-marketing_automation{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIxLjg5NyAxN0g1di00YTQgNCAwIDAgMSA0LTRoMTUuODM3bDcuMzQ3IDhINDZhNCA0IDAgMCAxIDQgNHY0SDI5LjI0NGwtNy4zNDctOFoiIGZpbGw9IiNGQzg2OEIiLz48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTE2Ljc3MiAzM0gwdi00YTQgNCAwIDAgMSA0LTRoMTUuOTYybDcuMzQ3IDlINDFhNCA0IDAgMCAxIDQgNHY0SDI0LjEybC03LjM0OC05WiIgZmlsbD0iIzFBRDNCQiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMzEuMjI1IDI1SDUwdi00YTQgNCAwIDAgMC00LTRIMjcuOTU5bC04LjE2NCA4SDRhNCA0IDAgMCAwLTQgNHY0aDIzLjA2Mmw4LjE2My04WiIgZmlsbD0iIzk4NTE4NCIvPjxwYXRoIGQ9Ik0yNC45NjggMzEuMTMyIDE5Ljk2MiAyNUg0YTQuMDA1IDQuMDA1IDAgMCAwLTQgNHY0aDIzLjA2MmwxLjkwNi0xLjg2OFoiIGZpbGw9IiMwMDVFN0EiLz48L3N2Zz4NCg==")}
+.oi-sale{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNCAyNWE0IDQgMCAwIDEgNC00aDd2MjVINFYyNVoiIGZpbGw9IiM5ODUxODQiLz48cGF0aCBkPSJNMjYgOGMwLTIuMjEgMS44NzYtNCA0LjE5LTRINDZ2MzhjMCAyLjIxLTEuODc2IDQtNC4xOSA0SDI2VjhaIiBmaWxsPSIjRkJCOTQ1Ii8+PHBhdGggZD0iTTE1IDE3LjA2N0MxNSAxNC44MjEgMTYuODc2IDEzIDE5LjE5IDEzSDM1djI4LjkzM0MzNSA0NC4xNzkgMzMuMTI0IDQ2IDMwLjgxIDQ2SDE1VjE3LjA2N1oiIGZpbGw9IiNGQzg2OEIiLz48cGF0aCBkPSJNMjYgNDZoNC44MWMyLjMxNCAwIDQuMTktMS44MjEgNC4xOS00LjA2N1YxM2gtOXYzM1oiIGZpbGw9IiNGODYxMjYiLz48cGF0aCBkPSJtMTUgNDYgNC45OTUtLjAwMkE0LjAwNSA0LjAwNSAwIDAgMCAyNCA0MS45OTVWMjFoLTl2MjVaIiBmaWxsPSIjOTYyQjQ4Ii8+PC9zdmc+DQo=")}
+.oi-whatsapp{background-image:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNi4wLjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCA1MCA1MCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTAgNTA7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOiNCM0IzQjM7fQ0KCS5zdDF7ZmlsbDojRkZGRkZGO30NCgkuc3Qye2ZpbGw6bm9uZTt9DQoJLnN0M3tmaWxsOnVybCgjU1ZHSURfMV8pO30NCgkuc3Q0e2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6I0ZGRkZGRjt9DQo8L3N0eWxlPg0KPHBhdGggY2xhc3M9InN0MCIgZD0iTTE0LjUsNDAuNGwwLjcsMC40YzIuOSwxLjcsNi4yLDIuNiw5LjYsMi42aDBjMTAuNCwwLDE4LjktOC41LDE4LjktMTguOWMwLTUuMS0yLTkuOC01LjUtMTMuNA0KCWMtMy41LTMuNi04LjQtNS42LTEzLjQtNS42Yy0xMC40LDAtMTguOSw4LjUtMTguOSwxOC45YzAsMy42LDEsNy4xLDIuOSwxMC4xbDAuNSwwLjdsLTEuOSw3TDE0LjUsNDAuNHogTTEuOSw0Ny43bDMuMi0xMS44DQoJYy0yLTMuNS0zLTcuNC0zLTExLjRDMi4xLDEyLDEyLjMsMS44LDI0LjgsMS44YzYuMSwwLDExLjgsMi40LDE2LjEsNi43czYuNywxMCw2LjcsMTYuMWMwLDEyLjYtMTAuMiwyMi44LTIyLjgsMjIuOGgwDQoJYy0zLjgsMC03LjYtMS0xMC45LTIuOEwxLjksNDcuN3oiLz4NCjxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0xLjYsNDcuNWwzLjItMTEuOGMtMi0zLjUtMy03LjQtMy0xMS40QzEuOCwxMS43LDEyLDEuNSwyNC42LDEuNWM2LjEsMCwxMS44LDIuNCwxNi4xLDYuN3M2LjcsMTAsNi43LDE2LjENCgljMCwxMi42LTEwLjIsMjIuOC0yMi44LDIyLjhoMGMtMy44LDAtNy42LTEtMTAuOS0yLjhMMS42LDQ3LjV6Ii8+DQo8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjQuNiw1LjRjLTEwLjQsMC0xOC45LDguNS0xOC45LDE4LjljMCwzLjYsMSw3LjEsMi45LDEwLjFMOSwzNS4xbC0xLjksN2w3LjItMS45bDAuNywwLjQNCgljMi45LDEuNyw2LjIsMi42LDkuNiwyLjZoMGMxMC40LDAsMTguOS04LjUsMTguOS0xOC45YzAtNS0yLTkuOC01LjUtMTMuNEMzNC41LDcuNCwyOS42LDUuNCwyNC42LDUuNEwyNC42LDUuNHoiLz4NCjxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfMV8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMjQuNTAxNiIgeTE9IjQ0LjgwMzYiIHgyPSIyNC42OTM2IiB5Mj0iMTIuNDQyMyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDUyLjQ0OCkiPg0KCTxzdG9wICBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiM1N0QxNjMiLz4NCgk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMjNCMzNBIi8+DQo8L2xpbmVhckdyYWRpZW50Pg0KPHBhdGggY2xhc3M9InN0MyIgZD0iTTI0LjYsNS40Yy0xMC40LDAtMTguOSw4LjUtMTguOSwxOC45YzAsMy42LDEsNy4xLDIuOSwxMC4xTDksMzUuMWwtMS45LDdsNy4yLTEuOWwwLjcsMC40DQoJYzIuOSwxLjcsNi4yLDIuNiw5LjYsMi42aDBjMTAuNCwwLDE4LjktOC41LDE4LjktMTguOWMwLTUtMi05LjgtNS41LTEzLjRDMzQuNSw3LjQsMjkuNiw1LjQsMjQuNiw1LjR6Ii8+DQo8cGF0aCBjbGFzcz0ic3Q0IiBkPSJNMTguOSwxNC44Yy0wLjQtMC45LTAuOS0xLTEuMy0xbC0xLjEsMGMtMC40LDAtMSwwLjEtMS41LDAuN2MtMC41LDAuNi0yLDEuOS0yLDQuN3MyLDUuNSwyLjMsNS45DQoJYzAuMywwLjQsMy45LDYuMyw5LjcsOC42YzQuOCwxLjksNS44LDEuNSw2LjgsMS40YzEtMC4xLDMuNC0xLjQsMy44LTIuN2MwLjUtMS4zLDAuNS0yLjUsMC4zLTIuN2MtMC4xLTAuMi0wLjUtMC40LTEuMS0wLjcNCgljLTAuNi0wLjMtMy40LTEuNy0zLjktMS45Yy0wLjUtMC4yLTAuOS0wLjMtMS4zLDAuM2MtMC40LDAuNi0xLjUsMS45LTEuOCwyLjJjLTAuMywwLjQtMC43LDAuNC0xLjIsMC4xYy0wLjYtMC4zLTIuNC0wLjktNC42LTIuOA0KCWMtMS43LTEuNS0yLjgtMy40LTMuMi0zLjlzMC0wLjksMC4zLTEuMmMwLjMtMC4zLDAuNi0wLjcsMC45LTFjMC4zLTAuMywwLjQtMC42LDAuNi0wLjljMC4yLTAuNCwwLjEtMC43LDAtMQ0KCUMyMC41LDE4LjcsMTkuNCwxNS45LDE4LjksMTQuOCIvPg0KPC9zdmc+DQo=")}
+@media print{.lg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* logos:end */
+/* zoom:start */
+#cv{width:calc(100% + var(--pvx,0px));min-width:calc(1640px + var(--pvx,0px));padding-right:calc(72px + var(--pvx,0px))}
+html.zm-on .nav{position:fixed!important;top:0;left:0;right:0;width:auto}
+html.zm-on body{padding-top:var(--navh,0px)}
+.zm{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -18px rgba(31,31,61,.45)}
+.zm button{height:32px;min-width:32px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
+.zm button:hover{background:#EAF0FB;color:var(--blue)}
+.zm button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.zm button svg{width:16px;height:16px}
+.zm .zm-v{min-width:52px;font-variant-numeric:tabular-nums}
+.zm .zm-sep{width:1px;height:18px;background:var(--line);margin:0 2px}
+@media print{.zm{display:none}}
+/* zoom:end */
+/* preview:start */
+.nd[data-pv]{cursor:pointer}
+.nd[data-pv]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pv-hint{position:absolute;top:-11px;right:12px;z-index:6;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 8px;border-radius:999px;background:var(--blue);color:#fff;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 6px 14px -6px rgba(49,103,202,.7);opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;pointer-events:none}
+.pv-hint svg{width:11px;height:11px}
+.nd[data-pv]:hover:not(:has(.nd[data-pv]:hover))>.pv-hint,.nd[data-pv]:focus-visible>.pv-hint,.nd[data-pv].pv-open>.pv-hint{opacity:1;transform:none}
+.pv{position:fixed;top:0;right:0;bottom:0;width:max(560px,50vw);z-index:200;background:#fff;border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(31,31,61,.35);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.pv.on{transform:none;visibility:visible}
+.pv-head{padding:12px 16px 10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center}
+.pv-k{grid-column:1;margin:0;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.pv-t{grid-column:1;margin:0;font:800 16.5px/1.25 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);letter-spacing:-.01em;outline:0}
+.pv-u{display:none}
+.pv-act{grid-column:2;grid-row:1 / span 2;display:flex;gap:8px;align-items:center}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pv-btn svg{width:14px;height:14px}
+.pv-btn.ghost{background:#fff;color:var(--blue)}
+.pv-x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.pv-x:hover,.pv-btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.pv-x svg{width:16px;height:16px}
+.pv-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:7px 16px;border-bottom:1px solid var(--line);background:#FAF9FB}
+.pv-tabs:empty{display:none}
+.pv-tab{font:600 12px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.pv-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pv-note{margin:8px 16px 0;padding:7px 10px;border-radius:9px;background:#EAF0FB;color:#1E4691;font:12.5px/1.45 Inter,system-ui,sans-serif}
+.pv-note:empty{display:none}
+.pv-body{position:relative;flex:1;min-height:0;margin:8px 16px 14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#F6F8FC}
+.pv-body iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.pv-body .pv-img{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-in}
+.pv-body .pv-img img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 8px 24px -14px rgba(31,31,61,.45)}
+.pv-body .pv-img.z{display:block;padding:0;cursor:zoom-out}
+.pv-body .pv-img.z img{width:100%;max-height:none;border-radius:0;box-shadow:none}
+.pv-zh{position:absolute;right:10px;bottom:10px;z-index:2;padding:5px 9px;border-radius:999px;background:rgba(31,31,61,.72);color:#fff;font:600 11px/1 Inter,system-ui,sans-serif;pointer-events:none}
+.pv-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:13px Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.pv{transition:none}.pv-hint{transition:none}}
+@media print{.pv,.pv-hint{display:none!important}}
+/* preview:end */
+</style>
+<style>
+.nd .go{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font:700 12px/1 var(--font);color:var(--blue);text-decoration:none;border:1px solid #C9D9F4;background:#fff;border-radius:999px;padding:6px 10px;position:relative;z-index:3}
+.nd .go:hover{background:var(--blue-050)}
+.p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
+.nav .ext{border:1px solid var(--line);border-radius:10px}
+.hd .kpi{display:flex;gap:14px;margin-top:18px}
+.hd .kpi div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:170px}
+.hd .kpi b{display:block;font:800 24px/1.1 var(--display);color:var(--blue)}
+.hd .kpi span{font-size:12.5px;color:var(--muted)}
+.nd .price{display:inline-block;margin-top:8px;font:700 13px/1.3 var(--display);color:var(--ink);background:var(--blue-050);border-radius:8px;padding:5px 9px}
+</style><style>/* 22 Dec 2026: buying-flow flowchart, side panel shows step info + the sample screen */
+.pv{width:max(640px,54vw)}
+.pv-info{margin:8px 16px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.pv-info:empty{display:none}
+.pv-info h4{grid-column:1 / -1;margin:0 0 2px;font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pv-info ul{margin:0;padding:0 0 0 16px;font:13px/1.5 Inter,system-ui,sans-serif;color:var(--body)}
+.pv-info .who{font:12px/1.45 Inter,system-ui,sans-serif;color:var(--muted);text-align:right;white-space:nowrap}
+.pv-info .who b{display:block;color:var(--ink);font-weight:600}
+.nd .scr{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font:600 11.5px/1 var(--font);color:var(--blue-700);background:var(--blue-050);border:1px solid #C9D9F4;border-radius:999px;padding:5px 9px}
+.nd .scr svg{width:12px;height:12px}
+.nd.odoo .scr{color:var(--ok);background:#fff;border-color:#BFE3CF}
+.fr>.cl{flex:0 0 330px}
+.nd .scr.none{color:var(--muted);background:var(--alt);border-color:var(--line)}
+.pv-body .pv-empty{display:grid;place-items:center;height:100%;padding:40px;background:linear-gradient(180deg,#F5F8FE,#fff)}
+.pe-in{width:100%;max-width:560px;padding:32px 34px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 24px 48px -36px rgba(31,31,61,.35)}
+.pe-k{margin:0 0 8px;font:700 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.pe-in h3{margin:0 0 18px;font:800 26px/1.15 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.pe-in ol{margin:0 0 22px;padding:0;list-style:none;counter-reset:pe;display:flex;flex-direction:column;gap:12px}
+.pe-in li{position:relative;padding-left:40px;font:500 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);counter-increment:pe}
+.pe-in li::before{content:counter(pe);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--blue);color:#fff;font:700 12.5px/1 Inter,sans-serif}
+.pe-next{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;font:700 14px/1 Inter,sans-serif;border:0;cursor:pointer}
+.pe-next:hover{background:var(--blue-700)}
+.pe-n{margin:16px 0 0;font:13px/1.5 Inter,sans-serif;color:var(--muted)}
+.smp-strip{display:inline-flex;align-items:center;gap:8px;margin:0 0 0;padding:6px 11px;border-radius:999px;background:var(--amber-050);border:1px solid #F0DDB4;color:var(--amber);font:700 11px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase}
+
+/* 22 Dec 2026: Singapore soft launch v2. Panel = details (dates, question for Sky, evidence) + GTM pages where they overlap */
+.nd .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.nd .chips .scr{margin-top:0}
+.nd .scr.gtm{color:var(--muted);background:#fff;border-color:var(--line)}
+.nd.dc .scr{background:#fff}
+.nd h3{font-size:16px}
+.fr.eq>.nd{display:flex;flex-direction:column}
+.fr.eq>.nd .chips{margin-top:auto;padding-top:9px}
+.bl p{font-size:13.5px}
+.hd .kpi div{min-width:180px}
+
+/* panel details */
+.pv-body{background:#fff}
+.pv-doc{position:absolute;inset:0;overflow:auto;padding:16px 20px 22px;font:13.5px/1.5 var(--font);color:var(--body)}
+.pv-doc h5{margin:16px 0 8px;font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pv-doc h5:first-child{margin-top:0}
+.pv-when{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pv-when li{padding:7px 11px;border-radius:10px;background:var(--blue-050);border:1px solid #C9D9F4;color:var(--blue-700);font:600 13px/1.35 var(--font)}
+.pv-q{border:1.5px solid #C9D9F4;border-radius:14px;background:var(--blue-050);padding:14px 16px}
+.pv-q p{margin:0}
+.pv-q .qh{display:flex;align-items:center;gap:10px;font:700 13px/1.2 var(--font);color:var(--blue-700)}
+.pv-q .qh i,.pv-ql i,.qt .qn{font-style:normal;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:999px;background:var(--blue);color:#fff;font:700 11.5px/1 var(--font)}
+.pv-q .qh em{margin-left:auto;font-style:normal;font:600 12px/1 var(--font);color:var(--amber);background:var(--amber-050);border:1px solid #F0DDB4;border-radius:999px;padding:5px 9px}
+.pv-q .qa{margin-top:10px;font:700 17px/1.3 var(--display);color:var(--ink);letter-spacing:-.01em}
+.pv-q .qp{margin-top:10px;padding-top:10px;border-top:1px dashed #C9D9F4;font-size:14px;line-height:1.55}
+.pv-q .qp span{display:block;font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pv-ql{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pv-ql li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.pv-ql li span{font-size:13px}
+.pv-ql li em{font-style:normal;font:600 12px/1 var(--font);color:var(--amber)}
+.pv-ev{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.pv-ev li{position:relative;padding:8px 10px 8px 28px;border-radius:10px;background:var(--alt);border:1px solid var(--line);font-size:13px}
+.pv-ev li::before{content:"";position:absolute;left:11px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
+/* questions table */
+.ask{margin-top:34px;padding-top:34px;border-top:1px solid var(--line);position:relative;z-index:2;display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px}
+.ask-h h2{font-size:21px;line-height:1.2;font-weight:800;margin:10px 0 6px}
+.ask-h p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.qt{background:#fff;border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden;margin:0}
+.qt thead th{padding:12px 16px 10px!important;background:var(--alt)}
+.qt tbody th,.qt td{padding:11px 16px!important;vertical-align:top;font-size:13.5px}
+.qt td:nth-child(2) b{display:block;font:700 14px/1.3 var(--display);color:var(--ink)}
+.qt td:nth-child(2) span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.qt tr+tr th,.qt tr+tr td{border-top:1px solid var(--line)!important}
+.qt tbody tr:target{background:var(--blue-050)}
+.qt th:first-child{width:64px}
+.qt td:nth-child(2){width:290px}
+.qt td:nth-child(3) b{color:var(--ink);font-weight:700}
+.qt .due{white-space:nowrap;font-weight:600;color:var(--amber);width:110px}
+
+/* main plan merge */
+.fr.eq>.nd>.go,.fr.eq>.nd>.scr,.fr.eq>.nd>.price{align-self:flex-start}
+.band{scroll-margin-top:84px}html.embed .band{scroll-margin-top:0}
+.small a,.lede a{color:var(--blue);font-weight:600}
+html.embed .nav,html.embed .zm{display:none!important}
+html.embed body{padding-top:0!important}
+.nd h3{font-size:15.5px}
+.fr.five{gap:26px}.fr.five>.nd{flex:1 1 0;min-width:0;max-width:none}
+.nd .chips .scr{white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;width:100%}
+.tl>div{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff}
+.tl>div.on{background:var(--blue-050);border-color:#C9D9F4}
+.tl b{display:block;font:800 17px/1.2 var(--display);color:var(--ink)}
+.tl .g{display:inline-block;margin:7px 0 6px;font:700 11.5px/1.25 var(--font);color:var(--blue-700)}
+.tl p{margin:0;font-size:12.5px;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;width:100%;margin-top:18px}
+.bx{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px}
+.bx h3{margin:0 0 12px;font:700 15px/1.25 var(--display);color:var(--ink)}
+.bar{display:flex;gap:3px;height:34px}
+.bar i{display:grid;place-items:center;font:700 12px/1 var(--font);font-style:normal;color:#fff;border-radius:6px;min-width:0}
+.lg2{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:7px 18px;margin-top:12px;font-size:12.5px;color:var(--body)}
+.lg2 span{display:flex;align-items:center;gap:7px}.lg2 em{width:10px;height:10px;border-radius:3px}.lg2 b{color:var(--ink)}
+.tg{width:100%;border-collapse:collapse;font-size:13px}
+.tg th{font:600 13px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 0}
+.tg thead th{font:700 11.5px/1 var(--font);color:var(--muted);text-align:right}
+.tg td{text-align:right;font:700 15px/1.2 var(--display);color:var(--blue-700);padding:6px 0;font-variant-numeric:tabular-nums}
+.tg tbody tr{border-top:1px dashed #E6E4EC}
+.bx .nt{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.ad{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:var(--alt)}
+.ad b{display:block;font:800 18px/1.2 var(--display);color:var(--ink)}
+.ad span{display:block;margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--body)}
+/* Singapore ads page */
+.cp{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}.cp span{border:1px solid #C9D9F4;background:var(--blue-050);color:var(--blue-700);border-radius:8px;padding:5px 10px;font:600 12.5px/1.35 var(--font)}
+.cp.pl span{background:#fff;border-color:var(--line);color:var(--ink)}.cp.ng span{background:var(--amber-050);border-color:#EBD6AE;color:var(--amber)}
+.serp{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 18px}.serp p{margin:0}.serp .sp{font:700 12px/1.3 var(--font);color:var(--ink)}.serp .su{font-size:12.5px;color:var(--muted);margin-top:3px}
+.serp .st1{font:500 19px/1.3 Arial,sans-serif;color:#1A0DAB;margin-top:6px}.serp .sd{font:400 14px/1.5 Arial,sans-serif;color:var(--body);margin-top:4px}
+.pst{display:flex;flex-direction:column;gap:9px;border:1px solid #C9D9F4;border-radius:12px;background:linear-gradient(180deg,#F6F9FF,#EAF0FB);padding:13px;margin:4px 0 2px}
+.pst .ph{font:800 16px/1.18 var(--display);color:var(--ink);letter-spacing:-.01em;min-height:38px}.pst svg{display:block;width:100%;height:auto;font-family:var(--font)}
+.pst .pc{align-self:flex-start;background:var(--blue);color:#fff;border-radius:7px;padding:6px 9px;font:700 10.5px/1.2 var(--font);white-space:nowrap}
+.pst.big{padding:20px;gap:14px;margin:0;align-self:start}.pst.big .ph{font-size:27px;min-height:0}.pst.big .pc{font-size:13.5px;padding:10px 14px}
+.pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;margin-bottom:6px}.pw h5:first-child{margin-top:0}
+.ptx{margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 15px;font-size:14px;line-height:1.55;color:var(--ink)}
+.nt2{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.at{width:100%;border-collapse:collapse;font-size:13.5px}.at th{text-align:left;font:700 11.5px/1.3 var(--font);color:var(--muted);padding:7px 12px 7px 0}.at td{padding:8px 12px 8px 0;border-top:1px solid #EEEBF1;color:var(--ink);font-variant-numeric:tabular-nums}
+.bx .at td+td,.bx .at th+th{text-align:right;padding-right:0;padding-left:10px}
+.nd h3.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<script>if (window.self !== window.top) document.documentElement.classList.add("embed");</script></head>
+<body>
+<nav class="nav" aria-label="GTM engineering flows"><div class="nav-in">
+<a class="nav-logo" href="00-technext-gtm-engineering-map.html" aria-label="TechNext, GTM engineering map"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
+<ul><li><a href="00-technext-gtm-engineering-map.html">GTM Map</a></li><li><a href="01-technext-gtm-service-tiers.html">Service Tiers</a></li>
+<li class="has-dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-offer">Offer Flows <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dd" id="dd-offer"><li><a href="02-technext-gtm-lead-revival.html"><b>Lead Revival</b><span>New offer to old and lost Odoo leads (B7)</span></a></li><li><a href="03-technext-gtm-accountant-partners.html"><b>Accounting Partners</b><span>Accountant firms send warm introductions (B5)</span></a></li><li><a href="04-technext-gtm-ads-retargeting.html"><b>Ads Retargeting</b><span>Meta ads and warm audiences, straight to booking (B6)</span></a></li><li><a href="05-technext-gtm-signal-lists.html"><b>Signal Lists</b><span>Firms running ads or hiring sales staff (B2)</span></a></li><li><a href="06-technext-gtm-existing-clients.html"><b>Existing Clients</b><span>Offer the Sales Engine to clients first (B8)</span></a></li></ul></li>
+<li><a href="10-technext-gtm-singapore-campaign.html">Singapore</a></li><li><a href="07-technext-gtm-singapore-ads-campaign.html" aria-current="page">Singapore Ads</a></li><li><a href="08-technext-gtm-lead-desk.html">Lead Desk</a></li>
+<li><a class="ext" href="https://technextmarketing.github.io/technext-gtm-campaign-prep/recommended.html">Campaign Plan &#8599;</a></li></ul></div></nav><main id="cv" aria-label="Singapore Ads Campaign flowchart"><svg id="wires" aria-hidden="true"></svg><header class="hd"><div><p class="eb">Plan &middot; Singapore &middot; ads campaign</p><h1>Singapore ads campaign:<br><span class="hl">3 channels, 5 ads, 1 booking page</span></h1><p class="lede">What we run on Google, LinkedIn, Facebook and Instagram, who sees it, what it says, what it costs and when we stop it. <b>Click any card</b> for keywords, full ad text, settings and dates.</p><div class="kpi"><div><b>Tue 6 Apr</b><span>2027 ads go live (proposed)</span></div><div><b>S$2,600</b><span>ad money a month (proposed)</span></div><div><b>S$350</b><span>most we pay per qualified meeting, June</span></div><div><b>5</b><span>ads, first 2 in April</span></div></div></div></header><div class="leg"><span><i class="ln"></i>Path</span><span><i class="ln dash"></i>Side step or loop</span><i class="sep"></i><span><em class="pill p-live">Runs today</em>already works</span><span><em class="pill p-gap">To build</em>set up first</span><span><em class="pill p-plan">Plan</em>new, plan only</span><i class="sep"></i><span>Click a card = details on the side</span></div><section class="band" id="band1"><div class="bl"><span class="n">1</span><h2>Fix first</h2><p>Nothing goes live until these 5 work.</p></div><div class="fr five eq"><div class="nd " id="x_meta"><p class="k">Account</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Fix the Meta account</h3><p>Disabled on 21 Dec: the card hit its limit.</p><div class="chips"><span class="scr">Ask Sky &middot; Q3</span></div></div><div class="nd " id="x_li"><p class="k">Account</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Unlock LinkedIn ads</h3><p>Was on hold in October. Needs a new admin.</p><div class="chips"><span class="scr">Ask Sky &middot; Q3</span></div></div><div class="nd " id="x_goo"><p class="k">Account</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Clean up Google Ads</h3><p>Keep old paused ads off. Check currency and billing.</p><div class="chips"><span class="scr">Ask Sky &middot; Q3</span></div></div><div class="nd " id="x_page"><p class="k">Booking</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Singapore booking page</h3><p>New booking type in Singapore time. Ads open it directly.</p><div class="chips"><span class="scr">Ask Sky &middot; Q4</span></div></div><div class="nd " id="x_trk"><p class="k">Tracking</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Count every booking</h3><p>Each ad has its own link, so we know what worked.</p><div class="chips"></div></div></div></section><section class="band" id="band2"><div class="bl"><span class="n">2</span><h2>Google Search</h2><p>42% of the ad money.</p></div><div class="fr eq"><div class="nd key" id="g_camp"><p class="k">S$1,100 a month</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Google Search</h3><p>About S$36 a day. People already looking for a system.</p><div class="chips"><span class="scr">Ask Sky &middot; Q3</span></div></div><div class="nd " id="g_sys"><p class="k">Ad group 1</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Connected system</h3><p>&ldquo;business management software singapore&rdquo; and 5 more searches. 15 headlines ready.</p><div class="chips"></div></div><div class="nd " id="g_stk"><p class="k">Ad group 2 &middot; wholesale</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Stock and orders</h3><p>&ldquo;inventory and accounting system&rdquo; and 5 more searches. 15 headlines ready.</p><div class="chips"></div></div><div class="nd " id="g_job"><p class="k">Ad group 3 &middot; M&amp;E, renovation</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Job costing</h3><p>&ldquo;project costing software singapore&rdquo; and 5 more searches. 15 headlines ready.</p><div class="chips"></div></div></div></section><section class="band" id="band3"><div class="bl"><span class="n">3</span><h2>LinkedIn</h2><p>35% of the ad money.</p></div><div class="fr g110 eq"><div class="nd key" id="l_camp"><p class="k">S$900 a month</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>LinkedIn</h3><p>About S$30 a day. We choose the exact job titles.</p><div class="chips"><span class="scr">Ask Sky &middot; Q3</span></div></div><div class="nd " id="l_own"><p class="k">Audience 1 &middot; S$15 a day</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Owners and directors</h3><p>They sign, and they feel the mess.</p><div class="chips"><span class="scr">Ask Sky &middot; Q6</span></div></div><div class="nd " id="l_fin"><p class="k">Audience 2 &middot; S$15 a day</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Finance and operations heads</h3><p>They clean up the numbers every month.</p><div class="chips"><span class="scr">Ask Sky &middot; Q6</span></div></div></div></section><section class="band" id="band4"><div class="bl"><span class="n">4</span><h2>Facebook and Instagram</h2><p>23% of the ad money.</p></div><div class="fr g110 eq"><div class="nd key" id="f_camp"><p class="k">S$600 a month</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Facebook and Instagram</h3><p>About S$20 a day. Low cost reach, then bring people back.</p><div class="chips"><span class="scr">Ask Sky &middot; Q3</span></div></div><div class="nd " id="f_cold"><p class="k">Audience 1 &middot; S$14 a day</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Singapore, wide</h3><p>Age 28 to 60. The ad itself calls out the right owner.</p><div class="chips"><span class="scr">Ask Sky &middot; Q6</span></div></div><div class="nd side" id="f_warm"><p class="k">Audience 2 &middot; S$6 a day</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Bring back visitors</h3><p>Opened the booking page but did not book.</p><div class="chips"></div></div></div></section><section class="band" id="band5"><div class="bl"><span class="n">5</span><h2>The 5 ads</h2><p>Click one for the full text.</p></div><div class="fr five eq"><div class="nd " id="p_twice"><p class="k">Ad 1 &middot; April</p><p class="st"><em class="pill p-plan">Plan</em></p><h3 class="vh">Stop typing data twice</h3><div class="pst"><b class="ph">Stop typing data twice</b><svg viewBox="0 0 310 156" role="img" aria-label="Draft layout: Stop typing data twice"><rect x="14" y="12" width="88" height="74" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="25" y="31" font-size="10.5" font-weight="700" fill="#1E4691">Quote</text><rect x="111" y="12" width="88" height="74" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="122" y="31" font-size="10.5" font-weight="700" fill="#1E4691">Stock</text><rect x="208" y="12" width="88" height="74" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="219" y="31" font-size="10.5" font-weight="700" fill="#1E4691">Invoice</text><rect x="25" y="42" width="66" height="19" rx="5" fill="#FDF6E9" stroke="#A96B00"/><text x="58" y="55.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#A96B00">SO 1042</text><rect x="122" y="42" width="66" height="19" rx="5" fill="#FDF6E9" stroke="#A96B00"/><text x="155" y="55.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#A96B00">SO 1042</text><rect x="219" y="42" width="66" height="19" rx="5" fill="#FDF6E9" stroke="#A96B00"/><text x="252" y="55.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#A96B00">SO 1042</text><path d="M155 92v13" stroke="#3167CA" stroke-width="2.4"/><path d="M149 101l6 8 6-8z" fill="#3167CA"/><rect x="60" y="113" width="190" height="31" rx="9" fill="#3167CA" stroke="#C9D9F4" stroke-width="1.5"/><text x="155" y="133" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">SO 1042, typed once</text></svg><span class="pc">Talk to a TechNext Adviser</span></div></div><div class="nd " id="p_conn"><p class="k">Ad 2 &middot; April</p><p class="st"><em class="pill p-plan">Plan</em></p><h3 class="vh">Run one connected system</h3><div class="pst"><b class="ph">Run one connected system</b><svg viewBox="0 0 310 156" role="img" aria-label="Draft layout: Run one connected system"><rect x="14" y="50" width="62" height="44" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="45" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#1E4691">Quote</text><path d="M76 72h10" stroke="#3167CA" stroke-width="2.6"/><rect x="86" y="50" width="62" height="44" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="117" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#1E4691">Job</text><path d="M148 72h10" stroke="#3167CA" stroke-width="2.6"/><rect x="158" y="50" width="62" height="44" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="189" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#1E4691">Bill</text><path d="M220 72h10" stroke="#3167CA" stroke-width="2.6"/><rect x="230" y="50" width="62" height="44" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="261" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#1E4691">Books</text><rect x="14" y="108" width="278" height="24" rx="8" fill="#3167CA"/><text x="153" y="124.5" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">One system</text><rect x="14" y="20" width="126" height="8" rx="4" fill="#C9D9F4"/><rect x="14" y="34" width="80" height="6" rx="3" fill="#DDE7F8"/></svg><span class="pc">Talk to a TechNext Adviser</span></div></div><div class="nd " id="p_cost"><p class="k">Ad 3 &middot; May</p><p class="st"><em class="pill p-plan">Plan</em></p><h3 class="vh">Know your real job cost</h3><div class="pst"><b class="ph">Know your real job cost</b><svg viewBox="0 0 310 156" role="img" aria-label="Draft layout: Know your real job cost"><rect x="14" y="12" width="282" height="132" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="25" y="31" font-size="10.5" font-weight="700" fill="#1E4691">Job 218, office fit out</text><text x="26" y="52" font-size="10.5" fill="#4C4C63">Quoted</text><rect x="104" y="43" width="176" height="11" rx="5.5" fill="#EAF0FB"/><rect x="104" y="43" width="176" height="11" rx="5.5" fill="#6FA0F5"/><text x="26" y="76" font-size="10.5" fill="#4C4C63">Materials</text><rect x="104" y="67" width="176" height="11" rx="5.5" fill="#EAF0FB"/><rect x="104" y="67" width="92" height="11" rx="5.5" fill="#3167CA"/><text x="26" y="100" font-size="10.5" fill="#4C4C63">Labour</text><rect x="104" y="91" width="176" height="11" rx="5.5" fill="#EAF0FB"/><rect x="104" y="91" width="64" height="11" rx="5.5" fill="#3167CA"/><text x="26" y="124" font-size="10.5" fill="#4C4C63">Margin left</text><rect x="104" y="115" width="176" height="11" rx="5.5" fill="#EAF0FB"/><rect x="104" y="115" width="20" height="11" rx="5.5" fill="#A96B00"/></svg><span class="pc">Talk to a TechNext Adviser</span></div></div><div class="nd " id="p_own"><p class="k">Ad 4 &middot; May</p><p class="st"><em class="pill p-plan">Plan</em></p><h3 class="vh">Own your business data</h3><div class="pst"><b class="ph">Own your business data</b><svg viewBox="0 0 310 156" role="img" aria-label="Draft layout: Own your business data"><rect x="14" y="12" width="170" height="132" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="25" y="31" font-size="10.5" font-weight="700" fill="#1E4691">Your records</text><path d="M26 48h146" stroke="#EAF0FB" stroke-width="1.5"/><path d="M26 66h146" stroke="#EAF0FB" stroke-width="1.5"/><path d="M26 84h146" stroke="#EAF0FB" stroke-width="1.5"/><path d="M26 102h146" stroke="#EAF0FB" stroke-width="1.5"/><path d="M26 120h146" stroke="#EAF0FB" stroke-width="1.5"/><path d="M26 138h146" stroke="#EAF0FB" stroke-width="1.5"/><rect x="28" y="53" width="74" height="7" rx="3.5" fill="#C9D9F4"/><rect x="28" y="71" width="58" height="7" rx="3.5" fill="#C9D9F4"/><rect x="28" y="89" width="80" height="7" rx="3.5" fill="#C9D9F4"/><rect x="28" y="107" width="66" height="7" rx="3.5" fill="#C9D9F4"/><rect x="28" y="125" width="72" height="7" rx="3.5" fill="#C9D9F4"/><rect x="130" y="53" width="38" height="7" rx="3.5" fill="#6FA0F5"/><rect x="130" y="71" width="30" height="7" rx="3.5" fill="#6FA0F5"/><rect x="130" y="89" width="40" height="7" rx="3.5" fill="#6FA0F5"/><rect x="130" y="107" width="34" height="7" rx="3.5" fill="#6FA0F5"/><rect x="130" y="125" width="28" height="7" rx="3.5" fill="#6FA0F5"/><path d="M192 78h22" stroke="#137A4A" stroke-width="2.6"/><path d="M211 71l10 7-10 7z" fill="#137A4A"/><rect x="228" y="46" width="68" height="64" rx="9" fill="#F1F9F4" stroke="#C9D9F4" stroke-width="1.5"/><text x="262" y="74" font-size="11" font-weight="700" text-anchor="middle" fill="#137A4A">Export</text><text x="262" y="91" font-size="10.5" text-anchor="middle" fill="#137A4A">any time</text></svg><span class="pc">Talk to a TechNext Adviser</span></div></div><div class="nd side" id="p_edge"><p class="k">Ad 5 &middot; June, on hold</p><p class="st"><em class="pill p-ready">Sky decides</em></p><h3 class="vh">Check your EDGE support</h3><div class="pst"><b class="ph">Check your EDGE support</b><svg viewBox="0 0 310 156" role="img" aria-label="Draft layout: Check your EDGE support"><rect x="14" y="12" width="282" height="132" rx="9" fill="#fff" stroke="#C9D9F4" stroke-width="1.5"/><text x="25" y="31" font-size="10.5" font-weight="700" fill="#1E4691">Qualifying software cost</text><rect x="28" y="52" width="254" height="34" rx="8" fill="#EAF0FB"/><rect x="28" y="52" width="127" height="34" rx="8" fill="#3167CA"/><text x="91" y="73.5" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">up to 50%</text><text x="218" y="73.5" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E4691">you pay the rest</text><text x="28" y="112" font-size="10.5" fill="#4C4C63">May apply. Subject to approval by</text><text x="28" y="127" font-size="10.5" fill="#4C4C63">Enterprise Singapore.</text></svg><span class="pc">Talk to a TechNext Adviser</span></div></div></div></section><section class="band" id="band6"><div class="bl"><span class="n">6</span><h2>Click to deal</h2><p>Every ad ends here.</p></div><div class="fr eq"><div class="nd " id="c_book"><p class="k">Step 1</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Click opens booking</h3><p>No extra landing page. The page repeats the ad&rsquo;s words.</p><div class="chips"><span class="scr">Ask Sky &middot; Q4</span></div></div><div class="nd " id="c_reply"><p class="k">Step 2</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Reply in 5 minutes</h3><p>Confirm, remind, prepare the call.</p><div class="chips"></div></div><div class="nd dc" id="c_qual"><p class="k">Step 3</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Qualified meeting?</h3><p>This is the one number that judges every ad.</p><div class="chips"><span class="scr">Ask Sky &middot; Q8</span></div></div><div class="nd key" id="c_deal"><p class="k">Step 4</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Quotation, then deal</h3><p>Same steps as the Singapore campaign page.</p><div class="chips"></div></div></div></section><section class="band" id="band7"><div class="bl"><span class="n">7</span><h2>Run and decide</h2><p>Fixed dates, simple rules.</p></div><div class="fr five eq"><div class="nd " id="r_dry"><p class="k">16 to 26 Mar</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Dry run, S$500</h3><p>Google 250, LinkedIn 150, Meta 100.</p><div class="chips"><span class="scr">Ask Sky &middot; Q3</span></div></div><div class="nd " id="r_two"><p class="k">6 to 19 Apr</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>First 2 weeks: hands off</h3><p>Let the ads learn. Only fix what is broken.</p><div class="chips"></div></div><div class="nd dc" id="r_fri"><p class="k">Every Friday</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Stop or swap</h3><p>Three simple rules, no debate.</p><div class="chips"></div></div><div class="nd " id="r_may"><p class="k">Fri 14 May</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Move the money</h3><p>70% of ad money to the cheapest channel.</p><div class="chips"><span class="scr">Ask Sky &middot; Q8</span></div></div><div class="nd key" id="r_jun"><p class="k">Fri 25 Jun</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Hard launch or stop</h3><p>Sky decides on Q3 with real numbers.</p><div class="chips"><span class="scr">Ask Sky &middot; Q8</span></div></div></div></section><section class="band" id="band8"><div class="bl"><span class="n">8</span><h2>Money and targets</h2><p>All proposed until Sky says yes (Q3, Q8).</p></div><div><div class="two" style="margin-top:0"><div class="bx"><h3>Ad money in S$</h3><table class="tb w at"><thead><tr><th></th><th>Mar test</th><th>Apr</th><th>May</th><th>Jun</th><th>Total</th></tr></thead><tbody><tr><td>Google Search</td><td>250</td><td>1,100</td><td>1,100</td><td>1,100</td><td><b>3,550</b></td></tr><tr><td>LinkedIn</td><td>150</td><td>900</td><td>900</td><td>900</td><td><b>2,850</b></td></tr><tr><td>Facebook, Instagram</td><td>100</td><td>600</td><td>600</td><td>600</td><td><b>1,900</b></td></tr><tr><td><b>All ads, S$</b></td><td><b>500</b></td><td><b>2,600</b></td><td><b>2,600</b></td><td><b>2,600</b></td><td><b>8,300</b></td></tr></tbody></table><p class="nt">Ads only. The full S$3,500 a month also covers partners, events, tools and a reserve.</p></div><div class="bx"><h3>What the ads must bring</h3><table class="tb w at"><thead><tr><th></th><th>Apr</th><th>May</th><th>Jun</th></tr></thead><tbody><tr><td>Qualified meetings, all channels</td><td>4</td><td>8</td><td>12</td></tr><tr><td>Most we pay per meeting from ads</td><td>Measure</td><td>S$450</td><td>S$350</td></tr><tr><td>So ads must bring about</td><td>Measure</td><td><b>5 to 6</b></td><td><b>7</b></td></tr><tr><td>Partners, events, outreach bring</td><td>The rest</td><td>2 to 3</td><td>5</td></tr></tbody></table><p class="nt">S$2,600 at S$350 each is about 7 meetings. Ads alone cannot reach 12.</p></div></div></div></section><section class="ask"><div class="ask-h"><p class="eb">Ask Sky</p><h2>5 answers we need</h2><p>Same question numbers as the Singapore page.</p></div><table class="tb w qt"><thead><tr><th>#</th><th>Question</th><th>We propose for the ads</th><th>By</th></tr></thead><tbody><tr><th><i class="qn">Q3</i></th><td><b>Budget</b><span>Can we spend S$8,300 on ads to 30 June, and which card pays?</span></td><td>Yes: S$2,600 a month plus the S$500 test. Smaller option: Google and LinkedIn only.</td><td class="due">Fri 15 Jan</td></tr><tr><th><i class="qn">Q4</i></th><td><b>Singapore details</b><span>Which phone and call slots go on the Singapore booking page?</span></td><td>A Singapore number, and 4 hours a week of Sky&rsquo;s time in Singapore time.</td><td class="due">Fri 15 Jan</td></tr><tr><th><i class="qn">Q6</i></th><td><b>Who first</b><span>Which industries do the ads speak to first?</span></td><td>Wholesale, then M&amp;E and renovation. Precision engineering through LinkedIn only at first.</td><td class="due">Fri 29 Jan</td></tr><tr><th><i class="qn">Q7</i></th><td><b>Price and EDGE</b><span>Can we mention EDGE in an ad?</span></td><td>Only from June, only as &ldquo;may&rdquo; and &ldquo;subject to approval&rdquo;. If unsure, we leave it out.</td><td class="due">Fri 29 Jan</td></tr><tr><th><i class="qn">Q8</i></th><td><b>Approvals and target</b><span>Who approves the 5 ads?</span></td><td>Sky, within 48 hours. No reply means the ad waits.</td><td class="due">Fri 15 Jan</td></tr></tbody></table></section><p class="small">Plan &middot; 22 Dec 2026 &middot; Rules for every ad: English only, no people, no prices, no client names. Internal, desktop view. Figures marked proposed need Sky&rsquo;s yes. Part of the GTM Engineering Campaign plan (<a href="https://technextmarketing.github.io/technext-gtm-campaign-prep/recommended.html">campaign plan</a>). Offer rules: Drive 02 / 52.</p></main>
+<script>
+(function(){
+  var cv = document.getElementById('cv'), svg = document.getElementById('wires');
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
+  // [from, to, route, style, label, opts]
+  var W = [["x_meta", "x_li", "h", "main"], ["x_li", "x_goo", "h", "main"], ["x_goo", "x_page", "h", "main"], ["x_page", "x_trk", "h", "main"], ["x_trk", "g_camp", "v", "main", "ready"], ["g_camp", "g_sys", "h", "main"], ["g_sys", "g_stk", "h", "main"], ["g_stk", "g_job", "h", "main"], ["g_camp", "l_camp", "v", "dash"], ["l_camp", "l_own", "h", "main", "S$15"], ["l_own", "l_fin", "h", "main", "S$15"], ["l_camp", "f_camp", "v", "dash"], ["f_camp", "f_cold", "h", "main", "S$14"], ["f_cold", "f_warm", "h", "dash", "no booking"], ["f_camp", "p_twice", "v", "main"], ["p_twice", "p_conn", "h", "main"], ["p_conn", "p_cost", "h", "main"], ["p_cost", "p_own", "h", "main"], ["p_own", "p_edge", "h", "dash"], ["p_twice", "c_book", "v", "main", "click"], ["c_book", "c_reply", "h", "main"], ["c_reply", "c_qual", "h", "main"], ["c_qual", "c_deal", "h", "main", "yes"], ["c_qual", "r_fri", "v", "main", "counted"], ["r_dry", "r_two", "h", "main"], ["r_two", "r_fri", "h", "main"], ["r_fri", "r_may", "h", "main"], ["r_may", "r_jun", "h", "main"]];
+  function box(id){
+    var r = document.getElementById(id).getBoundingClientRect(), c = cv.getBoundingClientRect(), z = parseFloat(getComputedStyle(cv).zoom) || 1;   /* zoom-aware */
+    var l = (r.left - c.left) / z, t = (r.top - c.top) / z, w = r.width / z, h = r.height / z;
+    return { l:l, t:t, r:l + w, b:t + h, cx:l + w / 2, cy:t + h / 2, h:h };
+  }
+  function rounded(p, rad){
+    var d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length - 1; i++){
+      var a = p[i-1], b = p[i], c = p[i+1];
+      var l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]);
+      if (!l1 || !l2){ continue; }
+      var r = Math.min(rad, l1 / 2, l2 / 2);
+      var p1 = [b[0] + (a[0]-b[0]) * r / l1, b[1] + (a[1]-b[1]) * r / l1];
+      var p2 = [b[0] + (c[0]-b[0]) * r / l2, b[1] + (c[1]-b[1]) * r / l2];
+      d += ' L' + p1[0] + ' ' + p1[1] + ' Q' + b[0] + ' ' + b[1] + ' ' + p2[0] + ' ' + p2[1];
+    }
+    var e = p[p.length - 1];
+    return d + ' L' + e[0] + ' ' + e[1];
+  }
+  function midPoint(p){
+    var segs = [], tot = 0;
+    for (var i = 1; i < p.length; i++){ var L = Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]); segs.push(L); tot += L; }
+    var half = tot / 2;
+    for (var j = 0; j < segs.length; j++){
+      if (half <= segs[j]){ var f = segs[j] ? half / segs[j] : 0; return [p[j][0] + (p[j+1][0]-p[j][0]) * f, p[j][1] + (p[j+1][1]-p[j][1]) * f]; }
+      half -= segs[j];
+    }
+    return p[0];
+  }
+  function draw(){
+    svg.innerHTML = '';
+    [].forEach.call(cv.querySelectorAll('.wl'), function(n){ n.remove(); });
+    svg.setAttribute('width', cv.offsetWidth); svg.setAttribute('height', cv.offsetHeight);
+    var defs = document.createElementNS(NS, 'defs');
+    Object.keys(COL).forEach(function(k){
+      var m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', 'ah-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7'); m.setAttribute('orient', 'auto-start-reverse');
+      var pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', 'M0 0 L10 5 L0 10 z'); pa.setAttribute('fill', COL[k]);
+      m.appendChild(pa); defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    W.forEach(function(w, idx){
+      var A = box(w[0]), B = box(w[1]), route = w[2], st = w[3] || 'main', lab = w[4], o = w[5] || {}, p;
+      if (route === 'h'){
+        var srcR = o.fromEdge ? box(o.fromEdge).r : A.r;
+        var ty = o.ty === 'mid' ? B.cy : B.t + 34;
+        var fy = o.fy === 'to' ? ty : (o.fy === 'mid' ? A.cy : A.t + 34);
+        if (o.fy === 'to') ty = B.cy, fy = B.cy;
+        var x1 = o.fromEdge ? srcR : A.r, x2 = B.l - 2, xm = x1 + (x2 - x1) / 2;
+        p = Math.abs(fy - ty) < 1 ? [[x1, fy], [x2, ty]] : [[x1, fy], [xm, fy], [xm, ty], [x2, ty]];
+      } else if (route === 'v'){
+        var ym = A.b + (B.t - A.b) / 2 + (o.dy || 0);
+        p = [[A.cx, A.b], [A.cx, ym], [B.cx, ym], [B.cx, B.t - 2]];
+      } else if (route === 'd'){
+        p = [[A.cx, A.b], [B.cx, B.t - 2]];
+      } else if (route === 'side'){
+        var xs = A.l - 18;
+        p = [[A.l, A.b - 22], [xs, A.b - 22], [xs, B.cy], [B.l - 2, B.cy]];
+      } else if (route === 'back'){
+        p = [[A.l, A.cy], [B.cx, A.cy], [B.cx, B.b + 2]];
+      } else if (route === 'vr'){
+        var xr = A.r + 22, yb = (box(o.below).b + B.t) / 2;
+        p = [[A.r, A.cy], [xr, A.cy], [xr, yb], [B.cx, yb], [B.cx, B.t - 2]];
+      } else if (route === 'loop'){
+        var yl = Math.max(A.b, B.b) + 26;
+        p = [[A.cx, A.b], [A.cx, yl], [B.cx, yl], [B.cx, B.b + 2]];
+      }
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', rounded(p, 12)); path.setAttribute('fill', 'none'); path.setAttribute('stroke', COL[st]);
+      path.setAttribute('stroke-width', st === 'main' ? '2' : '1.6'); path.setAttribute('stroke-linecap', 'round');
+      if (st !== 'main') path.setAttribute('stroke-dasharray', '6 5');
+      path.setAttribute('marker-end', 'url(#ah-' + st + ')');
+      path.setAttribute('class', 'w'); path.setAttribute('data-a', w[0]); path.setAttribute('data-b', w[1]);
+      svg.appendChild(path);
+      var fl = document.createElementNS(NS, 'path');
+      fl.setAttribute('d', path.getAttribute('d')); fl.setAttribute('fill', 'none'); fl.setAttribute('stroke', COL[st]);
+      fl.setAttribute('class', 'fl'); fl.setAttribute('data-a', w[0]); fl.setAttribute('data-b', w[1]);
+      fl.style.animationDelay = (-(idx * 1.37) % 4.4) + 's';
+      svg.appendChild(fl);
+      if (lab){
+        var mp = midPoint(p), s = document.createElement('span');
+        s.className = 'wl' + (st === 'amb' ? ' amb' : st === 'grn' ? ' grn' : '');
+        s.setAttribute('data-a', w[0]); s.setAttribute('data-b', w[1]);
+        s.textContent = lab; s.style.left = mp[0] + 'px'; s.style.top = mp[1] + 'px';
+        cv.appendChild(s);
+      }
+    });
+  }
+  // highlight: hover previews, click locks, click again / empty space / Esc clears
+  var hover = null, sel = null;
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  function paint(){
+    var f = hover || sel;
+    cv.classList.toggle('is-focus', !!f);
+    [].forEach.call(cv.querySelectorAll('[data-card]'), function(el){ el.classList.remove('is-sel', 'is-link', 'has-sel'); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){ el.classList.remove('on'); });
+    if (!f) return;
+    var fe = document.getElementById(f); fe.classList.add('is-sel');
+    var par = fe.parentElement && fe.parentElement.closest('[data-card]'); if (par) par.classList.add('has-sel');
+    var ids = [f]; [].forEach.call(fe.querySelectorAll('[data-card]'), function(k){ ids.push(k.id); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b'), ia = ids.indexOf(a) > -1, ib = ids.indexOf(b) > -1;
+      if (ia || ib){ el.classList.add('on'); var o = document.getElementById(ia ? b : a); if (o && !(ia && ib)) o.classList.add('is-link'); }
+    });
+  }
+  function cardOf(t){ var c = t.closest && t.closest('[data-card]'); return c ? c.id : null; }
+  cv.addEventListener('mouseover', function(e){ var id = cardOf(e.target); if (id !== hover){ hover = id; paint(); } });
+  cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
+  cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
+  function go(){ draw(); paint(); requestAnimationFrame(function(){ draw(); paint(); }); }
+  // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
+  [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
+    var btn = li.querySelector('.dd-btn'), t, hov = false;
+    function set(on){ li.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    li.addEventListener('mouseenter', function(){ hov = true; clearTimeout(t); set(true); });
+    li.addEventListener('mouseleave', function(){ hov = false; t = setTimeout(function(){ set(false); }, 160); });
+    btn.addEventListener('click', function(){ set(hov ? true : !li.classList.contains('open')); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown'){ e.preventDefault(); set(true); var a = li.querySelector('.dd a[href]'); if (a) a.focus(); } });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ set(false); btn.focus(); } });
+    li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function(e){ if (!li.contains(e.target)) set(false); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  window.addEventListener('load', go); window.addEventListener('resize', go);
+})();
+</script>
+<script>/* zoom:start */
+(function(){
+  var cv = document.getElementById('cv'); if (!cv) return;
+  var MIN = .25, MAX = 1.6, Z = 1, PVW = 0, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.createElement('div'); bar.className = 'zm'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Zoom');
+  bar.innerHTML = '<button type="button" data-z="out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>'
+    + '<button type="button" class="zm-v" data-z="100" aria-label="Reset zoom to 100%">100%</button>'
+    + '<button type="button" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>'
+    + '<span class="zm-sep" aria-hidden="true"></span><button type="button" data-z="fit" aria-label="Fit the whole flow to the screen">Fit</button>';
+  document.body.appendChild(bar);
+  var val = bar.querySelector('.zm-v'), navEl = document.querySelector('.nav');
+  // pin the menu to the window so it stays put however far the canvas is moved or zoomed
+  function navh(){ if (navEl) document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px'); }
+  if (navEl){ document.documentElement.classList.add('zm-on'); navh(); window.addEventListener('resize', navh); }
+  function view(){ var top = 0, nav = document.querySelector('.nav'); if (nav) top = Math.max(0, nav.getBoundingClientRect().bottom);
+    return { l: 0, t: top, r: window.innerWidth - PVW, b: window.innerHeight }; }
+  function pad(){ cv.style.setProperty('--pvx', (PVW ? Math.ceil(PVW / Z) : 0) + 'px'); }
+  function zoom(z, ax, ay){
+    z = Math.round(Math.min(MAX, Math.max(MIN, z)) * 100) / 100;
+    var v = view(); if (ax == null){ ax = (v.l + v.r) / 2; ay = (v.t + v.b) / 2; }
+    var r = cv.getBoundingClientRect(), ux = (ax - r.left) / Z, uy = (ay - r.top) / Z;
+    Z = z; cv.style.zoom = z === 1 ? '' : z; pad();
+    var n = cv.getBoundingClientRect();
+    window.scrollBy(n.left + ux * z - ax, n.top + uy * z - ay);
+    val.textContent = Math.round(z * 100) + '%';
+    window.dispatchEvent(new Event('resize'));   // redraw wires, refit the preview
+  }
+  function fit(){   // whole flow on screen (not below 40%), then back to the top left
+    var v = view(), w = cv.offsetWidth - (PVW ? Math.ceil(PVW / Z) : 0), h = cv.offsetHeight;
+    zoom(Math.min(1, (v.r - v.l - 24) / w, (v.b - v.t - 12) / h)); window.scrollTo(0, 0);
+  }
+  var STEPS = [.25, .33, .4, .5, .6, .7, .8, .9, 1, 1.1, 1.25, 1.4, 1.6];
+  function step(d){ var i, s = STEPS; if (d > 0){ for (i = 0; i < s.length; i++) if (s[i] > Z + .001) return zoom(s[i]); }
+    else { for (i = s.length - 1; i >= 0; i--) if (s[i] < Z - .001) return zoom(s[i]); } }
+  bar.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+    var k = b.getAttribute('data-z'); if (k === 'in') step(1); else if (k === 'out') step(-1); else if (k === '100') zoom(1); else fit(); });
+  // Ctrl / Cmd + wheel and trackpad pinch zoom the canvas around the pointer
+  window.addEventListener('wheel', function(e){
+    if (!(e.ctrlKey || e.metaKey) || (e.target.closest && e.target.closest('.pv'))) return;
+    e.preventDefault(); zoom(Z * Math.exp(-e.deltaY * .0015), e.clientX, e.clientY);
+  }, { passive: false });
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); step(1); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); step(-1); }
+    else if (e.key === '0') { e.preventDefault(); zoom(1); }
+  });
+  // move the canvas so a card sits in the free space left of the preview panel
+  var home = null, moved = false;
+  function userMoved(){ if (home) moved = true; }
+  window.addEventListener('wheel', function(e){ if (!(e.target.closest && e.target.closest('.pv'))) userMoved(); }, { passive: true });
+  window.addEventListener('pointerdown', function(e){ var t = e.target; if (!(t.closest && (t.closest('.pv') || t.closest('[data-card]')))) userMoved(); }, true);
+  window.addEventListener('touchstart', function(e){ var t = e.target; if (!(t.closest && t.closest('.pv'))) userMoved(); }, { passive: true, capture: true });
+  document.addEventListener('keydown', function(e){ if (/^(Arrow|Page|Home|End| |\+|=|-|_|0)/.test(e.key) && !(e.target.closest && (e.target.closest('.pv') || e.target.closest('[data-card]')))) userMoved(); }, true);
+  function reveal(card, drawerW){
+    PVW = drawerW || 0;
+    if (!card){   // panel closed: back to the view from before the first card, unless the user moved the canvas since
+      var h = home, stay = moved; home = null; moved = false; pad();
+      if (h && !stay){ if (Math.abs(Z - h.z) > .001) zoom(h.z); window.scrollTo({ left: h.x, top: h.y, behavior: reduce ? 'auto' : 'smooth' }); }
+      return;
+    }
+    if (!home){ home = { x: window.scrollX, y: window.scrollY, z: Z }; moved = false; }
+    pad();
+    var v = view(), m = 28, r = card.getBoundingClientRect(), aw = v.r - v.l - 2 * m, ah = v.b - v.t - 2 * m;
+    var k = Math.min(aw / r.width, ah / r.height);   // card bigger than the free space: zoom out to fit it (not below 50%)
+    if (k < 1 && Z > .5){ zoom(Math.max(.5, Z * k)); r = card.getBoundingClientRect(); }
+    var dx = r.width <= aw ? (r.left + r.width / 2) - (v.l + v.r) / 2 : r.left - (v.l + m), dy = 0;
+    if (r.top < v.t + m || r.bottom > v.b - m) dy = r.height <= ah ? (r.top + r.height / 2) - (v.t + v.b) / 2 : r.top - (v.t + m);
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) window.scrollBy({ left: dx, top: dy, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  window.tnCanvas = { zoom: zoom, get: function(){ return Z; }, reveal: reveal, fit: fit };
+})();
+/* zoom:end */</script>
+<script>/* pan:start */
+(function(){
+  var root = document.documentElement, cv = document.getElementById('cv'), hint;
+  function wide(){ return root.scrollWidth > window.innerWidth + 2; }
+  function check(){
+    root.classList.toggle('can-pan', true);
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    if (wide() && !sessionStorage.getItem('panHintSeen')){
+      if (!hint){
+        hint = document.createElement('div'); hint.className = 'pan-hint'; hint.setAttribute('role', 'status');
+        hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M3 8l2.5-2.5M3 8l2.5 2.5M13 8l-2.5-2.5M13 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the canvas to move sideways';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(function(){ hint.classList.add('on'); });
+      setTimeout(function(){ if (hint) hint.classList.remove('on'); }, 4200);
+      sessionStorage.setItem('panHintSeen', '1');
+    }
+  }
+  var down = null, moved = false;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('[data-card],a,button,input,select,textarea,.wl')) return;
+    down = { x:e.clientX, y:e.clientY, sx:window.scrollX, sy:window.scrollY }; moved = false;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved){ moved = true; root.classList.add('is-panning'); var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+    window.scrollTo(down.sx - dx, down.sy - dy);
+    e.preventDefault();
+  });
+  function end(){ if (!down) return; down = null; root.classList.remove('is-panning'); }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end); window.addEventListener('blur', end);
+  // a drag must not also count as a click (it would clear a selected card)
+  cv.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cv.addEventListener('dragstart', function(e){ if (!e.target.closest('a')) e.preventDefault(); });
+  check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+})();
+/* pan:end */</script>
+<script>(function(){
+  var PV = {"x_meta": {"title": "Fix the Meta account", "kick": "Account", "info": ["Raise the card limit or change the card", "Pay the open balance, then check the account is active", "Set an account spending limit in Ads Manager"], "who": ["Rico", "Sky for the card"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Fixed by Fri 12 Mar</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q3</i>Budget<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">How much do we spend to 30 June?</p><p class=\"qp\"><span>We propose</span><b>S$3,500 a month</b> plus a S$500 March dry run: <b>S$11,000</b>. Smaller option: S$2,000 a month, Google and LinkedIn only.</p></div>", "note": "", "links": []}, "x_li": {"title": "Unlock LinkedIn ads", "kick": "Account", "info": ["Last checked 28 Oct: account on hold", "Add another TechNext page admin as account and billing manager", "Then remove the restricted user"], "who": ["Sky or Neil", "with Rico"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Fixed by Fri 12 Mar</li><li>If not: move the S$900 to Google</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q3</i>Budget<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">How much do we spend to 30 June?</p><p class=\"qp\"><span>We propose</span><b>S$3,500 a month</b> plus a S$500 March dry run: <b>S$11,000</b>. Smaller option: S$2,000 a month, Google and LinkedIn only.</p></div>", "note": "", "links": []}, "x_goo": {"title": "Clean up Google Ads", "kick": "Account", "info": ["One old paused ad has a client claim we cannot prove: keep it off", "Create one new Singapore search campaign, saved paused", "Turn off Display and search partners"], "who": ["Rico", "Google Ads"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Draft ready by Fri 12 Mar</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q3</i>Budget<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">How much do we spend to 30 June?</p><p class=\"qp\"><span>We propose</span><b>S$3,500 a month</b> plus a S$500 March dry run: <b>S$11,000</b>. Smaller option: S$2,000 a month, Google and LinkedIn only.</p></div>", "note": "", "links": []}, "x_page": {"title": "Singapore booking page", "kick": "Booking", "info": ["Sky’s call slots in Singapore time", "Asks: company, staff size, tools used today, main problem", "Our current booking page is not changed"], "who": ["Jett + Rico", "Odoo"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Live by Fri 12 Mar</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q4</i>Singapore details<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Which Singapore details do we publish?</p><p class=\"qp\"><span>We propose</span>Office address, a Singapore phone for booking and WhatsApp, GST status, who signs, payment in S$.</p></div>", "note": "", "links": []}, "x_trk": {"title": "Count every booking", "kick": "Tracking", "info": ["Google, LinkedIn and Meta tags on the booking page, after consent", "One tracked link per ad", "Rico marks “qualified” in Odoo every Friday"], "who": ["Rico + Jett", "Odoo + ad accounts"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Tested in the dry run, 16 to 26 Mar</li></ul><h5>Link names</h5><table class=\"tb w at\"><thead><tr><th>Channel</th><th>Source and medium</th><th>Campaign</th><th>Content</th></tr></thead><tbody><tr><td>Google</td><td>google / cpc</td><td>sg-search-apr27</td><td>system, stock, jobcost</td></tr><tr><td>LinkedIn</td><td>linkedin / paid</td><td>sg-owners-apr27</td><td>twice, connected</td></tr><tr><td>Meta</td><td>facebook / paid</td><td>sg-meta-apr27</td><td>twice, connected</td></tr></tbody></table><h5>Good to know</h5><ul class=\"pv-ev\"><li>No # in LinkedIn links: it breaks the tracking</li><li>We count bookings that really happened, not clicks</li></ul>", "note": "", "links": []}, "g_camp": {"title": "Google Search", "kick": "S$1,100 a month", "info": ["One campaign, three ad groups, one shared budget", "Singapore only, English, people located in Singapore", "Search only, all day. Calls answered in office hours"], "who": ["Rico", "Google Ads"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Dry run 16 to 26 Mar</li><li>Live Tue 6 Apr</li></ul><h5>Settings</h5><table class=\"tb w at\"><thead><tr><th>Setting</th><th>Choice</th></tr></thead><tbody><tr><td>Goal</td><td>Booking submitted</td></tr><tr><td>Bidding at start</td><td>Maximise clicks with a top price per click</td></tr><tr><td>Bidding later</td><td>Maximise conversions, after about 15 bookings in 30 days</td></tr><tr><td>Networks</td><td>Google Search only</td></tr><tr><td>Ads</td><td>1 responsive ad per group, 15 headlines</td></tr></tbody></table><h5>Words we block</h5><div class=\"cp ng\"><span>odoo</span><span>erp</span><span>free</span><span>jobs</span><span>hiring</span><span>salary</span><span>course</span><span>training</span><span>template</span><span>download</span><span>login</span><span>student</span></div><h5>Callouts under the ad</h5><div class=\"cp \"><span>Written scope</span><span>Support after go live</span><span>Export your data any time</span><span>20 minute adviser call</span><span>Built on your process</span></div><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q3</i>Budget<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">How much do we spend to 30 June?</p><p class=\"qp\"><span>We propose</span><b>S$3,500 a month</b> plus a S$500 March dry run: <b>S$11,000</b>. Smaller option: S$2,000 a month, Google and LinkedIn only.</p></div><h5>Good to know</h5><ul class=\"pv-ev\"><li>Check click prices in Keyword Planner before Gate 2 (Fri 26 Feb)</li><li>Block &ldquo;jobs&rdquo;, not &ldquo;job&rdquo;: blocking &ldquo;job&rdquo; also stops &ldquo;job costing&rdquo;</li><li>We do not name Xero in Google ad text</li></ul>", "note": "", "links": []}, "g_sys": {"title": "Connected system", "kick": "Ad group 1", "info": ["For any SME that has outgrown separate apps", "The broadest group, so it gets most of the clicks", "Read the search terms every Friday and block bad ones"], "who": ["Rico", "ad text ready"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Copy approved by Fri 19 Mar</li></ul><h5>How the ad looks</h5><div class=\"serp\"><p class=\"sp\">Sponsored</p><p class=\"su\">TechNext &middot; Singapore booking page</p><p class=\"st1\">Run One Connected System | Talk to a TechNext Adviser</p><p class=\"sd\">Quotes, sales, stock, billing and accounts in one system. Enter each order only once.</p></div><h5>Keywords: exact in [ ], phrase in &ldquo; &rdquo;</h5><div class=\"cp \"><span>[business management software singapore]</span><span>&quot;business management system&quot;</span><span>&quot;integrated business system&quot;</span><span>&quot;all in one business software&quot;</span><span>&quot;accounting and inventory software&quot;</span><span>&quot;accounting and sales system&quot;</span></div><h5>15 headlines, 30 letters or less</h5><div class=\"cp pl\"><span>Run One Connected System</span><span>Sales, Stock and Accounts</span><span>One System, Not Five Apps</span><span>Outgrown Your Spreadsheets?</span><span>Enter It Once, Use Everywhere</span><span>Business Management Software</span><span>Quote to Invoice in One Place</span><span>Talk to a TechNext Adviser</span><span>Written Scope Before You Start</span><span>Support After You Go Live</span><span>Your Data Stays Yours</span><span>Stop Typing Data Twice</span><span>For Growing Singapore SMEs</span><span>Book a 20 Minute Call</span><span>See It With Your Own Process</span></div><h5>4 descriptions, 90 letters or less</h5><ul class=\"pv-ev\"><li>Quotes, sales, stock, billing and accounts in one system. Enter each order only once.</li><li>Outgrown spreadsheets and separate apps? See one system run your own process.</li><li>Talk to a TechNext Adviser. Get a written scope before you decide anything.</li><li>Support in writing after you go live. Your data stays yours, export it any time.</li></ul>", "note": "", "links": []}, "g_stk": {"title": "Stock and orders", "kick": "Ad group 2 · wholesale", "info": ["For wholesale and trading firms", "Pain: the same order typed into three tools", "Matches poster 1"], "who": ["Rico", "ad text ready"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Copy approved by Fri 19 Mar</li></ul><h5>How the ad looks</h5><div class=\"serp\"><p class=\"sp\">Sponsored</p><p class=\"su\">TechNext &middot; Singapore booking page</p><p class=\"st1\">Stock and Accounts Together | Talk to a TechNext Adviser</p><p class=\"sd\">One order flows from quote to delivery to invoice. Stock and accounts update together.</p></div><h5>Keywords: exact in [ ], phrase in &ldquo; &rdquo;</h5><div class=\"cp \"><span>[inventory management system singapore]</span><span>&quot;inventory and accounting system&quot;</span><span>&quot;wholesale distribution software&quot;</span><span>&quot;order management system singapore&quot;</span><span>&quot;stock control software&quot;</span><span>&quot;purchase order system&quot;</span></div><h5>15 headlines, 30 letters or less</h5><div class=\"cp pl\"><span>Stock and Accounts Together</span><span>Inventory and Accounting</span><span>Wholesale Order Software</span><span>Know Your Stock Every Day</span><span>Order to Invoice, No Retyping</span><span>Stock in Several Locations?</span><span>Orders, Stock, Credit Control</span><span>Talk to a TechNext Adviser</span><span>Written Scope Before You Start</span><span>Support After You Go Live</span><span>Your Data Stays Yours</span><span>Stop Typing Data Twice</span><span>For Growing Singapore SMEs</span><span>Book a 20 Minute Call</span><span>See It With Your Own Process</span></div><h5>4 descriptions, 90 letters or less</h5><ul class=\"pv-ev\"><li>One order flows from quote to delivery to invoice. Stock and accounts update together.</li><li>Stock in several places? See what you have, what you owe and who owes you.</li><li>Talk to a TechNext Adviser. Get a written scope before you decide anything.</li><li>Support in writing after you go live. Your data stays yours, export it any time.</li></ul>", "note": "", "links": []}, "g_job": {"title": "Job costing", "kick": "Ad group 3 · M&E, renovation", "info": ["For M&E and renovation firms", "Pain: nobody knows the real margin until the job ends", "Matches poster 3"], "who": ["Rico", "ad text ready"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Copy approved by Fri 19 Mar</li></ul><h5>How the ad looks</h5><div class=\"serp\"><p class=\"sp\">Sponsored</p><p class=\"su\">TechNext &middot; Singapore booking page</p><p class=\"st1\">Know Your Real Job Cost | Talk to a TechNext Adviser</p><p class=\"sd\">See quotes, materials, labour and claims for every job. Know the margin before the end.</p></div><h5>Keywords: exact in [ ], phrase in &ldquo; &rdquo;</h5><div class=\"cp \"><span>[project costing software singapore]</span><span>&quot;job costing software&quot;</span><span>&quot;construction management software singapore&quot;</span><span>&quot;progress claim software&quot;</span><span>&quot;renovation project management software&quot;</span><span>&quot;field service software singapore&quot;</span></div><h5>15 headlines, 30 letters or less</h5><div class=\"cp pl\"><span>Know Your Real Job Cost</span><span>Project Costing Software</span><span>Quotes, Jobs, Claims, Costs</span><span>Track Progress Claims</span><span>For M&amp;E and Renovation Firms</span><span>From Quote to Final Claim</span><span>Every Job Cost in One Place</span><span>Talk to a TechNext Adviser</span><span>Written Scope Before You Start</span><span>Support After You Go Live</span><span>Your Data Stays Yours</span><span>Stop Typing Data Twice</span><span>For Growing Singapore SMEs</span><span>Book a 20 Minute Call</span><span>See It With Your Own Process</span></div><h5>4 descriptions, 90 letters or less</h5><ul class=\"pv-ev\"><li>See quotes, materials, labour and claims for every job. Know the margin before the end.</li><li>For M&amp;E and renovation firms that track jobs in spreadsheets and chat groups.</li><li>Talk to a TechNext Adviser. Get a written scope before you decide anything.</li><li>Support in writing after you go live. Your data stays yours, export it any time.</li></ul>", "note": "", "links": []}, "l_camp": {"title": "LinkedIn", "kick": "S$900 a month", "info": ["One campaign, two audiences at S$15 a day each", "Single image ads that open the booking page", "No lead forms: a booking is the lead"], "who": ["Rico", "Campaign Manager"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Live Tue 6 Apr</li></ul><h5>Settings</h5><table class=\"tb w at\"><thead><tr><th>Setting</th><th>Choice</th></tr></thead><tbody><tr><td>Goal</td><td>Website visits first, booking conversions later</td></tr><tr><td>Location</td><td>Singapore</td></tr><tr><td>Company size</td><td>11 to 200 staff</td></tr><tr><td>Industries</td><td>Wholesale, construction, machinery and precision parts</td></tr><tr><td>Audience expansion</td><td>Off</td></tr><tr><td>LinkedIn Audience Network</td><td>Off</td></tr></tbody></table><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q3</i>Budget<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">How much do we spend to 30 June?</p><p class=\"qp\"><span>We propose</span><b>S$3,500 a month</b> plus a S$500 March dry run: <b>S$11,000</b>. Smaller option: S$2,000 a month, Google and LinkedIn only.</p></div><h5>Good to know</h5><ul class=\"pv-ev\"><li>S$15 a day per audience is close to the lowest LinkedIn allows, so no third audience</li></ul>", "note": "", "links": []}, "l_own": {"title": "Owners and directors", "kick": "Audience 1 · S$15 a day", "info": ["Titles: Owner, Founder, Managing Director, General Manager", "11 to 200 staff in our three industries", "Leave out: students, software firms, our own staff"], "who": ["Rico", "LinkedIn"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Audience saved by Fri 26 Feb</li></ul><h5>Ads they see</h5><div class=\"cp \"><span>1 Stop typing data twice</span><span>2 Run one connected system</span></div><h5>Text above the image</h5><p class=\"ptx\">Your team typed that order three times today: once in the quote, once in the stock sheet, once in the invoice. One connected system carries it all the way. Talk to a TechNext Adviser and see it with your own process.</p><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q6</i>Who first<em>Answer by Fri 29 Jan</em></p><p class=\"qa\">Which industries and partners first?</p><p class=\"qp\"><span>We propose</span><b>Wholesale</b>, <b>M&amp;E and renovation</b>, <b>precision engineering</b>. 2 or 3 accounting firms from Sky&rsquo;s network, one chamber, 2 events in April and May.</p></div>", "note": "", "links": []}, "l_fin": {"title": "Finance and operations heads", "kick": "Audience 2 · S$15 a day", "info": ["Titles: Finance Manager, Financial Controller, Operations Manager", "Same company size and industries", "They bring the owner into the call"], "who": ["Rico", "LinkedIn"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Audience saved by Fri 26 Feb</li></ul><h5>Ads they see</h5><div class=\"cp \"><span>1 Stop typing data twice</span><span>4 Own your business data (from May)</span></div><h5>Text above the image</h5><p class=\"ptx\">Month end should not be a hunt through spreadsheets. When sales, stock and accounts share one system, the numbers already match. Talk to a TechNext Adviser. You get a written scope before you decide.</p><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q6</i>Who first<em>Answer by Fri 29 Jan</em></p><p class=\"qa\">Which industries and partners first?</p><p class=\"qp\"><span>We propose</span><b>Wholesale</b>, <b>M&amp;E and renovation</b>, <b>precision engineering</b>. 2 or 3 accounting firms from Sky&rsquo;s network, one chamber, 2 events in April and May.</p></div><h5>Good to know</h5><ul class=\"pv-ev\"><li>The switch to invoice data with the customer&rsquo;s GST number starts 1 Dec 2027: a reason for finance to act early</li></ul>", "note": "", "links": []}, "f_camp": {"title": "Facebook and Instagram", "kick": "S$600 a month", "info": ["Post on the TechNext Page first, then run that post as the ad", "Two new posts with a link each month: the Page limit", "The picture and first line do the targeting"], "who": ["Rico", "Ads Manager"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Live Tue 6 Apr</li><li>Needs the account fixed first</li></ul><h5>Settings</h5><table class=\"tb w at\"><thead><tr><th>Setting</th><th>Choice</th></tr></thead><tbody><tr><td>Goal</td><td>Leads on our website (booking)</td></tr><tr><td>Placements</td><td>Facebook and Instagram feed, Stories, Reels</td></tr><tr><td>Ad type</td><td>Use existing post</td></tr><tr><td>Button</td><td>Book now</td></tr></tbody></table><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q3</i>Budget<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">How much do we spend to 30 June?</p><p class=\"qp\"><span>We propose</span><b>S$3,500 a month</b> plus a S$500 March dry run: <b>S$11,000</b>. Smaller option: S$2,000 a month, Google and LinkedIn only.</p></div><h5>Good to know</h5><ul class=\"pv-ev\"><li>Editing an ad later can reset its likes, so we make a new post instead</li></ul>", "note": "", "links": []}, "f_cold": {"title": "Singapore, wide", "kick": "Audience 1 · S$14 a day", "info": ["All of Singapore, no narrow interests", "First line names the business: wholesaler, M&E firm", "Leave out people who already booked"], "who": ["Rico", "Ads Manager"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Live Tue 6 Apr</li></ul><h5>Ads they see</h5><div class=\"cp \"><span>1 Stop typing data twice (wholesale)</span><span>2 Run one connected system (M&amp;E, renovation)</span></div><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q6</i>Who first<em>Answer by Fri 29 Jan</em></p><p class=\"qa\">Which industries and partners first?</p><p class=\"qp\"><span>We propose</span><b>Wholesale</b>, <b>M&amp;E and renovation</b>, <b>precision engineering</b>. 2 or 3 accounting firms from Sky&rsquo;s network, one chamber, 2 events in April and May.</p></div>", "note": "", "links": []}, "f_warm": {"title": "Bring back visitors", "kick": "Audience 2 · S$6 a day", "info": ["Booking page visitors, last 30 days", "People who watched half of a video or reacted to a post", "They see a different ad: Own your business data"], "who": ["Rico", "Ads Manager"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Turn on when about 1,000 people are in it</li><li>Until then all S$20 goes to audience 1</li></ul><h5>Ad they see</h5><div class=\"cp \"><span>4 Own your business data</span></div>", "note": "", "links": []}, "p_twice": {"title": "Stop typing data twice", "kick": "Ad 1 · April", "info": ["For wholesale and trading", "Main pain: retyping the same order", "Our first ad on every channel"], "who": ["Rico", "Sky approves in 48 h"], "doc": "<div class=\"pw\"><div class=\"pst big\"><b class=\"ph\">Stop typing data twice</b><svg viewBox=\"0 0 310 156\" role=\"img\" aria-label=\"Draft layout: Stop typing data twice\"><rect x=\"14\" y=\"12\" width=\"88\" height=\"74\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"25\" y=\"31\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1E4691\">Quote</text><rect x=\"111\" y=\"12\" width=\"88\" height=\"74\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"122\" y=\"31\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1E4691\">Stock</text><rect x=\"208\" y=\"12\" width=\"88\" height=\"74\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"219\" y=\"31\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1E4691\">Invoice</text><rect x=\"25\" y=\"42\" width=\"66\" height=\"19\" rx=\"5\" fill=\"#FDF6E9\" stroke=\"#A96B00\"/><text x=\"58\" y=\"55.5\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#A96B00\">SO 1042</text><rect x=\"122\" y=\"42\" width=\"66\" height=\"19\" rx=\"5\" fill=\"#FDF6E9\" stroke=\"#A96B00\"/><text x=\"155\" y=\"55.5\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#A96B00\">SO 1042</text><rect x=\"219\" y=\"42\" width=\"66\" height=\"19\" rx=\"5\" fill=\"#FDF6E9\" stroke=\"#A96B00\"/><text x=\"252\" y=\"55.5\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#A96B00\">SO 1042</text><path d=\"M155 92v13\" stroke=\"#3167CA\" stroke-width=\"2.4\"/><path d=\"M149 101l6 8 6-8z\" fill=\"#3167CA\"/><rect x=\"60\" y=\"113\" width=\"190\" height=\"31\" rx=\"9\" fill=\"#3167CA\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"155\" y=\"133\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">SO 1042, typed once</text></svg><span class=\"pc\">Talk to a TechNext Adviser</span></div><div><h5>Text above the image</h5><p class=\"ptx\">Run a wholesale business in Singapore? Count how many times one order gets typed: the quote, the stock sheet, the delivery note, the invoice. Every retype is a chance for a wrong price or a missed item.<br><br>One connected system carries the order from quote to stock to invoice. Your team types it once.<br><br>Talk to a TechNext Adviser. We look at how your orders move today and give you a written scope before you decide.</p><h5>Where it runs</h5><div class=\"cp \"><span>LinkedIn</span><span>Facebook</span><span>Instagram</span></div><h5>Link button</h5><div class=\"cp \"><span>Meta: Book now</span><span>LinkedIn: Learn more</span></div><p class=\"nt2\">Draft layout. The final poster is designed by Rico and approved by Sky.</p></div></div><h5>Dates</h5><ul class=\"pv-when\"><li>Poster by Fri 19 Feb</li><li>Live Tue 6 Apr</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q8</i>Approvals and target<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Who approves, and what is a good soft launch?</p><p class=\"qp\"><span>We propose</span>Sky approves copy, creative and spend within 48 hours. Target: <b>12 qualified meetings</b> in June at S$350 or less each, <b>2 signed deals</b> by 30 June.</p></div>", "note": "", "links": []}, "p_conn": {"title": "Run one connected system", "kick": "Ad 2 · April", "info": ["For M&E and renovation firms", "Main pain: quotes, jobs and accounts in separate places", "Tests against ad 1"], "who": ["Rico", "Sky approves in 48 h"], "doc": "<div class=\"pw\"><div class=\"pst big\"><b class=\"ph\">Run one connected system</b><svg viewBox=\"0 0 310 156\" role=\"img\" aria-label=\"Draft layout: Run one connected system\"><rect x=\"14\" y=\"50\" width=\"62\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"45\" y=\"76\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1E4691\">Quote</text><path d=\"M76 72h10\" stroke=\"#3167CA\" stroke-width=\"2.6\"/><rect x=\"86\" y=\"50\" width=\"62\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"117\" y=\"76\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1E4691\">Job</text><path d=\"M148 72h10\" stroke=\"#3167CA\" stroke-width=\"2.6\"/><rect x=\"158\" y=\"50\" width=\"62\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"189\" y=\"76\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1E4691\">Bill</text><path d=\"M220 72h10\" stroke=\"#3167CA\" stroke-width=\"2.6\"/><rect x=\"230\" y=\"50\" width=\"62\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"261\" y=\"76\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1E4691\">Books</text><rect x=\"14\" y=\"108\" width=\"278\" height=\"24\" rx=\"8\" fill=\"#3167CA\"/><text x=\"153\" y=\"124.5\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">One system</text><rect x=\"14\" y=\"20\" width=\"126\" height=\"8\" rx=\"4\" fill=\"#C9D9F4\"/><rect x=\"14\" y=\"34\" width=\"80\" height=\"6\" rx=\"3\" fill=\"#DDE7F8\"/></svg><span class=\"pc\">Talk to a TechNext Adviser</span></div><div><h5>Text above the image</h5><p class=\"ptx\">M&amp;E or renovation firm? The quote is in a file, the job is in a chat group, the claim is in a spreadsheet, and accounts sits somewhere else.<br><br>Run quotes, jobs, billing and accounts in one connected system. Everyone sees the same job and the same numbers.<br><br>Talk to a TechNext Adviser. Written scope first, support after you go live.</p><h5>Where it runs</h5><div class=\"cp \"><span>LinkedIn</span><span>Facebook</span><span>Instagram</span></div><h5>Link button</h5><div class=\"cp \"><span>Meta: Book now</span><span>LinkedIn: Learn more</span></div><p class=\"nt2\">Draft layout. The final poster is designed by Rico and approved by Sky.</p></div></div><h5>Dates</h5><ul class=\"pv-when\"><li>Poster by Fri 19 Feb</li><li>Live Tue 6 Apr</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q8</i>Approvals and target<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Who approves, and what is a good soft launch?</p><p class=\"qp\"><span>We propose</span>Sky approves copy, creative and spend within 48 hours. Target: <b>12 qualified meetings</b> in June at S$350 or less each, <b>2 signed deals</b> by 30 June.</p></div>", "note": "", "links": []}, "p_cost": {"title": "Know your real job cost", "kick": "Ad 3 · May", "info": ["For M&E and renovation firms", "Main pain: margin is a surprise at the end", "Replaces the weaker April ad"], "who": ["Rico", "Sky approves in 48 h"], "doc": "<div class=\"pw\"><div class=\"pst big\"><b class=\"ph\">Know your real job cost</b><svg viewBox=\"0 0 310 156\" role=\"img\" aria-label=\"Draft layout: Know your real job cost\"><rect x=\"14\" y=\"12\" width=\"282\" height=\"132\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"25\" y=\"31\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1E4691\">Job 218, office fit out</text><text x=\"26\" y=\"52\" font-size=\"10.5\" fill=\"#4C4C63\">Quoted</text><rect x=\"104\" y=\"43\" width=\"176\" height=\"11\" rx=\"5.5\" fill=\"#EAF0FB\"/><rect x=\"104\" y=\"43\" width=\"176\" height=\"11\" rx=\"5.5\" fill=\"#6FA0F5\"/><text x=\"26\" y=\"76\" font-size=\"10.5\" fill=\"#4C4C63\">Materials</text><rect x=\"104\" y=\"67\" width=\"176\" height=\"11\" rx=\"5.5\" fill=\"#EAF0FB\"/><rect x=\"104\" y=\"67\" width=\"92\" height=\"11\" rx=\"5.5\" fill=\"#3167CA\"/><text x=\"26\" y=\"100\" font-size=\"10.5\" fill=\"#4C4C63\">Labour</text><rect x=\"104\" y=\"91\" width=\"176\" height=\"11\" rx=\"5.5\" fill=\"#EAF0FB\"/><rect x=\"104\" y=\"91\" width=\"64\" height=\"11\" rx=\"5.5\" fill=\"#3167CA\"/><text x=\"26\" y=\"124\" font-size=\"10.5\" fill=\"#4C4C63\">Margin left</text><rect x=\"104\" y=\"115\" width=\"176\" height=\"11\" rx=\"5.5\" fill=\"#EAF0FB\"/><rect x=\"104\" y=\"115\" width=\"20\" height=\"11\" rx=\"5.5\" fill=\"#A96B00\"/></svg><span class=\"pc\">Talk to a TechNext Adviser</span></div><div><h5>Text above the image</h5><p class=\"ptx\">The job looked good on the quote. Then came extra materials, extra labour and a late claim.<br><br>See quoted, spent and claimed for every job while it is still running, not after it ends.<br><br>Talk to a TechNext Adviser. Bring one real job and we will show you how it looks in one system.</p><h5>Where it runs</h5><div class=\"cp \"><span>LinkedIn</span><span>Facebook</span><span>Instagram</span></div><h5>Link button</h5><div class=\"cp \"><span>Meta: Book now</span><span>LinkedIn: Learn more</span></div><p class=\"nt2\">Draft layout. The final poster is designed by Rico and approved by Sky.</p></div></div><h5>Dates</h5><ul class=\"pv-when\"><li>Poster by Fri 16 Apr</li><li>Live Mon 3 May</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q8</i>Approvals and target<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Who approves, and what is a good soft launch?</p><p class=\"qp\"><span>We propose</span>Sky approves copy, creative and spend within 48 hours. Target: <b>12 qualified meetings</b> in June at S$350 or less each, <b>2 signed deals</b> by 30 June.</p></div>", "note": "", "links": []}, "p_own": {"title": "Own your business data", "kick": "Ad 4 · May", "info": ["For people who looked but did not book", "Answers the worry: will we be locked in?", "Runs in the bring back audience"], "who": ["Rico", "Sky approves in 48 h"], "doc": "<div class=\"pw\"><div class=\"pst big\"><b class=\"ph\">Own your business data</b><svg viewBox=\"0 0 310 156\" role=\"img\" aria-label=\"Draft layout: Own your business data\"><rect x=\"14\" y=\"12\" width=\"170\" height=\"132\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"25\" y=\"31\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1E4691\">Your records</text><path d=\"M26 48h146\" stroke=\"#EAF0FB\" stroke-width=\"1.5\"/><path d=\"M26 66h146\" stroke=\"#EAF0FB\" stroke-width=\"1.5\"/><path d=\"M26 84h146\" stroke=\"#EAF0FB\" stroke-width=\"1.5\"/><path d=\"M26 102h146\" stroke=\"#EAF0FB\" stroke-width=\"1.5\"/><path d=\"M26 120h146\" stroke=\"#EAF0FB\" stroke-width=\"1.5\"/><path d=\"M26 138h146\" stroke=\"#EAF0FB\" stroke-width=\"1.5\"/><rect x=\"28\" y=\"53\" width=\"74\" height=\"7\" rx=\"3.5\" fill=\"#C9D9F4\"/><rect x=\"28\" y=\"71\" width=\"58\" height=\"7\" rx=\"3.5\" fill=\"#C9D9F4\"/><rect x=\"28\" y=\"89\" width=\"80\" height=\"7\" rx=\"3.5\" fill=\"#C9D9F4\"/><rect x=\"28\" y=\"107\" width=\"66\" height=\"7\" rx=\"3.5\" fill=\"#C9D9F4\"/><rect x=\"28\" y=\"125\" width=\"72\" height=\"7\" rx=\"3.5\" fill=\"#C9D9F4\"/><rect x=\"130\" y=\"53\" width=\"38\" height=\"7\" rx=\"3.5\" fill=\"#6FA0F5\"/><rect x=\"130\" y=\"71\" width=\"30\" height=\"7\" rx=\"3.5\" fill=\"#6FA0F5\"/><rect x=\"130\" y=\"89\" width=\"40\" height=\"7\" rx=\"3.5\" fill=\"#6FA0F5\"/><rect x=\"130\" y=\"107\" width=\"34\" height=\"7\" rx=\"3.5\" fill=\"#6FA0F5\"/><rect x=\"130\" y=\"125\" width=\"28\" height=\"7\" rx=\"3.5\" fill=\"#6FA0F5\"/><path d=\"M192 78h22\" stroke=\"#137A4A\" stroke-width=\"2.6\"/><path d=\"M211 71l10 7-10 7z\" fill=\"#137A4A\"/><rect x=\"228\" y=\"46\" width=\"68\" height=\"64\" rx=\"9\" fill=\"#F1F9F4\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"262\" y=\"74\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#137A4A\">Export</text><text x=\"262\" y=\"91\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#137A4A\">any time</text></svg><span class=\"pc\">Talk to a TechNext Adviser</span></div><div><h5>Text above the image</h5><p class=\"ptx\">Worried about being locked into another system? Fair question.<br><br>Your records stay yours. Export them any time. The scope is in writing before you start, and so is the support after you go live.<br><br>Talk to a TechNext Adviser and ask us the hard questions.</p><h5>Where it runs</h5><div class=\"cp \"><span>Facebook</span><span>Instagram</span><span>LinkedIn finance heads</span></div><h5>Link button</h5><div class=\"cp \"><span>Meta: Book now</span><span>LinkedIn: Learn more</span></div><p class=\"nt2\">Draft layout. The final poster is designed by Rico and approved by Sky.</p></div></div><h5>Dates</h5><ul class=\"pv-when\"><li>Poster by Fri 16 Apr</li><li>Live Mon 3 May</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q8</i>Approvals and target<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Who approves, and what is a good soft launch?</p><p class=\"qp\"><span>We propose</span>Sky approves copy, creative and spend within 48 hours. Target: <b>12 qualified meetings</b> in June at S$350 or less each, <b>2 signed deals</b> by 30 June.</p></div>", "note": "", "links": []}, "p_edge": {"title": "Check your EDGE support", "kick": "Ad 5 · June, on hold", "info": ["Runs only after Sky clears the EDGE wording", "Always “may” and “subject to approval”", "Never “pre-approved” while we are not listed"], "who": ["Sky decides", "then Rico"], "doc": "<div class=\"pw\"><div class=\"pst big\"><b class=\"ph\">Check your EDGE support</b><svg viewBox=\"0 0 310 156\" role=\"img\" aria-label=\"Draft layout: Check your EDGE support\"><rect x=\"14\" y=\"12\" width=\"282\" height=\"132\" rx=\"9\" fill=\"#fff\" stroke=\"#C9D9F4\" stroke-width=\"1.5\"/><text x=\"25\" y=\"31\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1E4691\">Qualifying software cost</text><rect x=\"28\" y=\"52\" width=\"254\" height=\"34\" rx=\"8\" fill=\"#EAF0FB\"/><rect x=\"28\" y=\"52\" width=\"127\" height=\"34\" rx=\"8\" fill=\"#3167CA\"/><text x=\"91\" y=\"73.5\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">up to 50%</text><text x=\"218\" y=\"73.5\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1E4691\">you pay the rest</text><text x=\"28\" y=\"112\" font-size=\"10.5\" fill=\"#4C4C63\">May apply. Subject to approval by</text><text x=\"28\" y=\"127\" font-size=\"10.5\" fill=\"#4C4C63\">Enterprise Singapore.</text></svg><span class=\"pc\">Talk to a TechNext Adviser</span></div><div><h5>Text above the image</h5><p class=\"ptx\">Planning a new business system? Eligible Singapore SMEs may get support for up to 50% of qualifying software costs under the EDGE grant, subject to approval.<br><br>One thing to know: apply before you sign or pay.<br><br>Talk to a TechNext Adviser. We check the fit with you first.</p><h5>Where it runs</h5><div class=\"cp \"><span>LinkedIn</span><span>Google callout</span></div><h5>Link button</h5><div class=\"cp \"><span>LinkedIn: Learn more</span></div><p class=\"nt2\">Draft layout. The final poster is designed by Rico and approved by Sky.</p></div></div><h5>Dates</h5><ul class=\"pv-when\"><li>Sky answers by Fri 29 Jan</li><li>Earliest start Tue 1 Jun</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q7</i>Price and EDGE<em>Answer by Fri 29 Jan</em></p><p class=\"qa\">How do we price, and how do we handle EDGE?</p><p class=\"qp\"><span>We propose</span>Quote each client in S$, no prices in ads. Client&rsquo;s own-vendor EDGE route first; decide in Q2 on a pre-approved listing. Check the InvoiceNow-Ready list.</p></div>", "note": "", "links": []}, "c_book": {"title": "Click opens booking", "kick": "Step 1", "info": ["The ad opens the Singapore booking page directly", "Same headline as the ad, same button words", "Works on a phone: most ad clicks are on phones"], "who": ["Buyer", "Odoo booking page"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>From Tue 6 Apr</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q4</i>Singapore details<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Which Singapore details do we publish?</p><p class=\"qp\"><span>We propose</span>Office address, a Singapore phone for booking and WhatsApp, GST status, who signs, payment in S$.</p></div>", "note": "", "links": []}, "c_reply": {"title": "Reply in 5 minutes", "kick": "Step 2", "info": ["Hot leads alert Rico at once", "Reminders 1 day, 3 hours and 1 hour before", "AI research note is ready for Sky"], "who": ["Rico", "Lead Desk"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Office hours, Monday to Friday</li></ul>", "note": "", "links": [{"t": "Flow: Lead Desk", "u": "08-technext-gtm-lead-desk.html", "w": 1640}]}, "c_qual": {"title": "Qualified meeting?", "kick": "Step 3", "info": ["Singapore firm with about 10 or more staff", "Owner or decision maker is on the call", "Has a real problem and wants to act within 6 months", "All three: we count it. If not: monthly email"], "who": ["Sky", "marks it after the call"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Rico totals it every Friday</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q8</i>Approvals and target<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Who approves, and what is a good soft launch?</p><p class=\"qp\"><span>We propose</span>Sky approves copy, creative and spend within 48 hours. Target: <b>12 qualified meetings</b> in June at S$350 or less each, <b>2 signed deals</b> by 30 June.</p></div>", "note": "", "links": []}, "c_deal": {"title": "Quotation, then deal", "kick": "Step 4", "info": ["Each client gets their own quotation in S$", "EDGE first if the client wants the grant", "Goal: 2 signed deals by Wed 30 June, all channels together"], "who": ["Sky + Sales", "Odoo Sales"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Review Fri 25 Jun</li></ul>", "note": "", "links": [{"t": "Flow: Singapore campaign", "u": "10-technext-gtm-singapore-campaign.html", "w": 1640}]}, "r_dry": {"title": "Dry run, S$500", "kick": "16 to 26 Mar", "info": ["Test every link, tag, reminder and reply", "Fix what breaks before real money goes in", "Go or no go on Fri 26 Mar (Gate 3)"], "who": ["Rico", "Sky decides"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Tue 16 to Fri 26 Mar</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q3</i>Budget<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">How much do we spend to 30 June?</p><p class=\"qp\"><span>We propose</span><b>S$3,500 a month</b> plus a S$500 March dry run: <b>S$11,000</b>. Smaller option: S$2,000 a month, Google and LinkedIn only.</p></div>", "note": "", "links": []}, "r_two": {"title": "First 2 weeks: hands off", "kick": "6 to 19 Apr", "info": ["Check daily that ads run and links work", "Block bad Google search words", "No budget or audience changes"], "who": ["Rico", "10 minutes a day"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Tue 6 to Mon 19 Apr</li></ul>", "note": "", "links": []}, "r_fri": {"title": "Stop or swap", "kick": "Every Friday", "info": ["Ad spent S$150 with no booking: swap the ad", "Channel spent S$1,000 with no qualified meeting: pause it", "One change per channel per week, written in the change log"], "who": ["Rico", "30 minutes"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Every Friday from 23 Apr</li></ul><h5>Good to know</h5><ul class=\"pv-ev\"><li>S$150 is our starting guess. We reset it with real numbers on 14 May</li></ul>", "note": "", "links": []}, "r_may": {"title": "Move the money", "kick": "Fri 14 May", "info": ["Compare cost per qualified meeting, not clicks", "70% of S$2,600 goes to the best channel", "Raise a budget by 20% to 30% at a time"], "who": ["Rico + Sky", "1 hour review"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Fri 14 May</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q8</i>Approvals and target<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Who approves, and what is a good soft launch?</p><p class=\"qp\"><span>We propose</span>Sky approves copy, creative and spend within 48 hours. Target: <b>12 qualified meetings</b> in June at S$350 or less each, <b>2 signed deals</b> by 30 June.</p></div>", "note": "", "links": []}, "r_jun": {"title": "Hard launch or stop", "kick": "Fri 25 Jun", "info": ["Go bigger if a qualified meeting costs S$350 or less", "Hold if it costs up to S$450", "Stop paid ads if it costs more, keep partners and outreach"], "who": ["Sky", "with Rico’s report"], "doc": "<h5>Dates</h5><ul class=\"pv-when\"><li>Fri 25 Jun</li></ul><h5>Question for Sky</h5><div class=\"pv-q\"><p class=\"qh\"><i>Q8</i>Approvals and target<em>Answer by Fri 15 Jan</em></p><p class=\"qa\">Who approves, and what is a good soft launch?</p><p class=\"qp\"><span>We propose</span>Sky approves copy, creative and spend within 48 hours. Target: <b>12 qualified meetings</b> in June at S$350 or less each, <b>2 signed deals</b> by 30 June.</p></div>", "note": "", "links": []}};
+  var WR = [["x_meta", "x_li", "h", "main"], ["x_li", "x_goo", "h", "main"], ["x_goo", "x_page", "h", "main"], ["x_page", "x_trk", "h", "main"], ["x_trk", "g_camp", "v", "main", "ready"], ["g_camp", "g_sys", "h", "main"], ["g_sys", "g_stk", "h", "main"], ["g_stk", "g_job", "h", "main"], ["g_camp", "l_camp", "v", "dash"], ["l_camp", "l_own", "h", "main", "S$15"], ["l_own", "l_fin", "h", "main", "S$15"], ["l_camp", "f_camp", "v", "dash"], ["f_camp", "f_cold", "h", "main", "S$14"], ["f_cold", "f_warm", "h", "dash", "no booking"], ["f_camp", "p_twice", "v", "main"], ["p_twice", "p_conn", "h", "main"], ["p_conn", "p_cost", "h", "main"], ["p_cost", "p_own", "h", "main"], ["p_own", "p_edge", "h", "dash"], ["p_twice", "c_book", "v", "main", "click"], ["c_book", "c_reply", "h", "main"], ["c_reply", "c_qual", "h", "main"], ["c_qual", "c_deal", "h", "main", "yes"], ["c_qual", "r_fri", "v", "main", "counted"], ["r_dry", "r_two", "h", "main"], ["r_two", "r_fri", "h", "main"], ["r_fri", "r_may", "h", "main"], ["r_may", "r_jun", "h", "main"]];
+  var cv = document.getElementById('cv'); if (!cv || document.documentElement.classList.contains('embed')) return;
+  var ICON_EYE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>';
+  var ICON_OUT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  Object.keys(PV).forEach(function(id){
+    var el = document.getElementById(id); if (!el) return;
+    el.setAttribute('data-pv', ''); el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');
+    var h = document.createElement('span'); h.className = 'pv-hint'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = ICON_EYE + 'Open details';
+    el.insertBefore(h, el.firstChild);
+  });
+  var pv = document.createElement('aside');
+  pv.className = 'pv'; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-modal', 'false'); pv.setAttribute('aria-labelledby', 'pvT');
+  pv.innerHTML = '<div class="pv-head"><p class="pv-k">Preview</p><h2 class="pv-t" id="pvT" tabindex="-1"></h2><p class="pv-u"></p>'
+    + '<div class="pv-act"><a class="pv-btn" target="_blank" rel="noopener">' + ICON_OUT + 'Open in new tab</a><button type="button" class="pv-x" aria-label="Close preview">' + ICON_X + '</button></div></div>'
+    + '<div class="pv-info"></div><div class="pv-tabs" role="tablist" aria-label="Screens"></div><p class="pv-note"></p><div class="pv-body"></div>';
+  document.body.appendChild(pv);
+  var kk = pv.querySelector('.pv-k'), tT = pv.querySelector('.pv-t'), tA = pv.querySelector('.pv-btn'), tabs = pv.querySelector('.pv-tabs'),
+      info = pv.querySelector('.pv-info'), note = pv.querySelector('.pv-note'), body = pv.querySelector('.pv-body'), cur = null;
+  function fit(){
+    var f = body.querySelector('iframe'); if (!f) return;
+    var w = +f.getAttribute('data-w') || 1440, bw = body.clientWidth, bh = body.clientHeight, s = Math.min(1, bw / w);
+    f.style.width = w + 'px'; f.style.height = Math.ceil(bh / s) + 'px'; f.style.transform = 'scale(' + s + ')';
+  }
+  function show(link){
+    [].forEach.call(tabs.children, function(b){ b.setAttribute('aria-selected', b._l === link ? 'true' : 'false'); });
+    if (link.doc != null){ tA.style.display = 'none'; body.innerHTML = '<div class="pv-doc">' + link.doc + '</div>'; return; }
+    tA.style.display = ''; tA.href = link.u;
+    [].forEach.call(tabs.children, function(b){ b.setAttribute('aria-selected', b._l === link ? 'true' : 'false'); });
+    body.innerHTML = '<div class="pv-load">Loading screen…</div>';
+    var f = document.createElement('iframe');
+    f.title = link.t; f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms'); f.setAttribute('data-w', link.w || 1440);
+    f.src = link.u; f.onload = function(){ var l = body.querySelector('.pv-load'); if (l) l.remove(); };
+    body.appendChild(f); fit();
+  }
+  function open(id){
+    var d = PV[id]; if (!d) return close(true);
+    var card = document.getElementById(id);
+    if (cur && cur !== card) cur.classList.remove('pv-open');
+    cur = card; card.classList.add('pv-open');
+    tT.textContent = d.title; kk.textContent = d.kick;
+    var all = (d.doc ? [{ t: 'Details', doc: d.doc }] : []).concat(d.links || []);
+    info.style.display = all.length ? '' : 'none';
+    info.innerHTML = '<h4>What happens</h4><ul>' + d.info.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+      + '<p class="who"><b>' + esc(d.who[0]) + '</b>' + esc(d.who[1]) + '</p>';
+    note.textContent = d.note || '';
+    tabs.innerHTML = '';
+    if (all.length > 1) all.forEach(function(l){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pv-tab'; b.setAttribute('role', 'tab');
+      b.textContent = l.t; b._l = l; b.addEventListener('click', function(){ show(l); }); tabs.appendChild(b);
+    });
+    var wasOn = pv.classList.contains('on');
+    pv.classList.add('on');
+    if (all.length) show(all[0]);
+    else { tA.style.display = 'none';
+      var nx = WR.filter(function(w){ return w[0] === id && w[3] !== 'amb' && w[3] !== 'dash' && PV[w[1]]; })[0];
+      body.innerHTML = '<div class="pv-empty"><div class="pe-in"><p class="pe-k">' + esc(d.who[0]) + ' &middot; ' + esc(d.who[1]) + '</p><h3>' + esc(d.title) + '</h3><ol>'
+        + d.info.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'
+        + (nx ? '<button type="button" class="pe-next" data-next="' + nx[1] + '">Next step: ' + esc(PV[nx[1]].title) + ' &rarr;</button>' : '')
+        + (d.empty ? '<p class="pe-n">' + esc(d.empty) + '</p>' : '') + '</div></div>';
+      var nb = body.querySelector('.pe-next'); if (nb) nb.addEventListener('click', function(){ window.tnOpenStep(nb.getAttribute('data-next')); }); }
+    if (window.tnCanvas) tnCanvas.reveal(card, pv.offsetWidth);
+    if (!wasOn) setTimeout(function(){ tT.focus({preventScroll:true}); }, 60);
+  }
+  function close(silent){
+    if (!pv.classList.contains('on')) return;
+    pv.classList.remove('on'); body.innerHTML = '';
+    if (window.tnCanvas) tnCanvas.reveal(null, 0);
+    if (cur) cur.classList.remove('pv-open');
+    var back = cur; cur = null;
+    if (!silent && back) back.focus({preventScroll:true});
+  }
+  cv.addEventListener('click', function(e){
+    if (e.target.closest('a[href]')) return;
+    setTimeout(function(){ var s = cv.querySelector('.nd.is-sel'); if (s && PV[s.id]) open(s.id); else close(true); }, 0);
+  });
+  cv.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute && e.target.hasAttribute('data-pv')){ e.preventDefault(); e.target.click(); }
+  });
+  pv.querySelector('.pv-x').addEventListener('click', function(){
+    var c = cur; close(); if (c && c.classList.contains('is-sel')) c.click();
+    if (c) c.focus({preventScroll:true});
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pv.classList.contains('on')){ var c = cur; close(); if (c) c.focus({preventScroll:true}); } });
+  window.addEventListener('resize', fit);
+  window.tnOpenStep = function(id){ var el = document.getElementById(id); if (el) el.click(); };
+})();
+</script>
+</body></html>
