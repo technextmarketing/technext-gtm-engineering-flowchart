@@ -163,54 +163,51 @@ h1,h2,h3,h4{text-wrap:balance}
 .p-odoo{background:#F6F0F4;color:var(--odoo);border:1px solid #E6D6E1}
 .ph{color:var(--muted);font-weight:600;letter-spacing:.02em}
 
-/* ---------- step 1: plans ---------- */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.plan{position:relative;display:flex;flex-direction:column;text-align:left;padding:20px 18px 18px;border:1px solid var(--line);border-radius:16px;background:var(--paper);
-  box-shadow:0 1px 2px rgba(31,31,61,.06),0 8px 24px -18px rgba(31,31,61,.25);transition:transform .25s var(--out),border-color .2s,box-shadow .25s}
-.plan:hover{transform:translateY(-3px);border-color:var(--blue-300);box-shadow:0 18px 30px -20px rgba(49,103,202,.6)}
-.plan.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-050),var(--shadow-blue);transform:none}
-.plan .k{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font:700 12px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .25s var(--out)}
-.plan .rd svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.9,.5,1)}
-.plan.sel .rd{border-color:var(--blue);background:var(--blue)}
-.plan.sel .rd svg{transform:none}
-.plan h3{font:800 1.15rem/1.25 var(--display);color:var(--ink);letter-spacing:-.01em;margin:0 0 6px}
-.plan .fit{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--body)}
-.plan ul{list-style:none;margin:0 0 16px;padding:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:9px}
-.plan li{display:flex;gap:9px;font:500 13.5px/1.4 var(--font);color:var(--ink)}
-.plan li svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.plan .pr{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--alt);border:1px solid var(--line)}
-.plan .pr small{display:block;font:600 11.5px/1.2 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.plan .pr b{display:block;font:700 14.5px/1.3 var(--display);color:var(--ink)}
-.plan .pr span{display:block;margin-top:3px;font-size:12.5px;color:var(--body)}
-.plan.sel .pr{background:var(--blue-050);border-color:#C9D9F4}
-.goal{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--blue-050)}
-.goal svg{width:26px;height:26px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.goal p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
-.goal p b{font-weight:700}
-.goal .pill{margin-left:auto}
-
-
-/* step 1 extras: what every plan includes + FAQ (live lander pattern) */
-.incl{margin:56px 0 0}
-.incl-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:22px 0 0}
-.incl-g div{padding-top:18px;border-top:2px solid var(--blue-100)}
-.incl-g svg{width:30px;height:30px;margin:0 0 12px;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.motion .st.on .incl-g svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--out) .2s forwards}
-.incl-g b{display:block;margin:0 0 6px;font:700 16.5px/1.3 var(--display);color:var(--ink)}
-.incl-g span{display:block;font-size:14.5px;line-height:1.55}
-.faq{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;margin:64px 0 0}
-.faq h2{margin:0 0 12px;font:800 2.1rem/1.08 var(--display);letter-spacing:-.035em;color:var(--ink)}
-.faq h2 .hl{color:var(--blue)}
-.faq > div > p{margin:0;font-size:15.5px;line-height:1.6}
-.qa{display:flex;flex-direction:column;gap:10px}
-.qa details{border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s}
-.qa details[open]{border-color:var(--blue-100);box-shadow:0 14px 30px -26px rgba(49,103,202,.7)}
-.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;list-style:none;font:700 16px/1.35 var(--display);color:var(--ink)}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233167CA' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .3s var(--out)}
-.qa details[open] summary::after{transform:rotate(180deg)}
-.qa details p{margin:0;padding:0 22px 18px;font-size:15px;line-height:1.6}
+/* ---------- step 1: plan picker, Odoo appointment page look (owner 22 Dec, v3): a page of its own, no site header,
+   hero, band or footer; light background; 3 plan cards in the tier list deck style (technext-presentations tiers.css .tr) ---------- */
+/* all 8 screens: Odoo appointment page look (owner 22 Dec): no site header, hero art, step bar, band or footer;
+   light background; a short title per screen; small booking footer */
+body.bk{background:#F8F9FC}
+body.bk .hdr,body.bk .band,body.bk .ftr,body.bk .crumb,body.bk .hk .tag,body.bk .steps{display:none}
+body.bk .hero{background:none;border-bottom:0;overflow:visible}
+body.bk .hero::before,body.bk .hero::after{display:none}
+body.bk .hero .wrap{padding-top:56px;padding-bottom:0}
+body.bk .hk{margin:0 0 10px}
+body.bk .hero h1{max-width:900px;margin:0 0 8px;font-size:2rem;line-height:1.15;letter-spacing:-.025em}
+body.bk .hero .lede{max-width:760px;font-size:15.5px;line-height:1.55}
+body.bk .flow{flex:0 0 auto;padding:28px 0 0}
+body.on1 .hero{display:none}
+body.on1 .flow{padding:72px 0 0}
+.bk-ftr{display:flex;justify-content:center;gap:18px;margin:0;padding:48px 0 40px;font-size:13.5px;color:var(--muted)}
+.bk-ftr a{text-decoration:none}
+.bk-ftr a:hover{color:var(--blue)}
+.bk1-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 28px}
+.bk1-h{display:flex;align-items:center;gap:12px;margin:0;font:800 2rem/1.15 var(--display);letter-spacing:-.025em;color:var(--ink)}
+.bk1-h svg{width:28px;height:28px;flex:none;color:var(--blue)}
+.bk1-top .open-days{margin:0 0 4px}
+.tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.tr{position:relative;display:flex;flex-direction:column;text-align:left;padding:24px 24px 20px;border-radius:22px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(31,31,61,.05),0 10px 28px -14px rgba(31,31,61,.22);transition:box-shadow .3s var(--out),border-color .25s,transform .3s var(--out)}
+.tr:hover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(31,31,61,.06),0 30px 60px -28px rgba(31,31,61,.36)}
+.tr.sel{border:2px solid var(--blue);padding:23px 23px 19px;transform:none;box-shadow:0 0 0 6px rgba(49,103,202,.08),0 30px 60px -28px rgba(31,31,61,.36);background:linear-gradient(180deg,#F5F8FE,#fff 38%)}
+.tr-n{font:800 12.5px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.tr h3{margin:10px 0 6px;font:800 28px/1.1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.tr-tag{margin:0;min-height:44px;font-size:15.5px;line-height:1.4;color:var(--body)}
+.tr-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:14px 0 16px;padding:11px 13px;border-radius:12px;background:var(--alt);border:1px solid var(--line)}
+.tr-price b{font:800 19px/1.15 var(--display);color:var(--ink)}
+.tr-price small{font-size:13px;color:var(--muted)}
+.tr.sel .tr-price{background:var(--blue-050);border-color:var(--blue-100)}
+.tr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.tr li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--ink)}
+.tr li svg{width:17px;height:17px;flex:none;margin-top:2px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tr-go{display:flex;justify-content:center;align-items:center;gap:8px;height:48px;margin:20px 0 0;border-radius:12px;border:1px solid var(--line);background:#fff;font:700 15px/1 var(--display);color:var(--ink);transition:border-color .2s,color .2s,background .2s}
+.tr-go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tr:hover .tr-go{border-color:#A9C4F5;color:var(--blue-700)}
+.tr.sel .tr-go{background:var(--blue);border-color:var(--blue);color:#fff}
+.bk1-go{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:32px 0 0}
+.bk1-go .hint{font-size:14.5px;color:var(--body)}
+.bk1-go .hint small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.bk1-go .btn{height:52px;padding:0 28px;font-size:16px}
 
 /* ---------- step 2: options ---------- */
 .grp{margin:0 0 20px}
@@ -506,7 +503,7 @@ html.embed .rv{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="bk">
 <script>document.documentElement.classList.add('motion');if(window.top!==window)document.documentElement.classList.add('embed')</script>
 
 <div class="smp"><div class="wrap"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>Sample</b>For review only. Nothing is sent to Odoo. <span>Amounts are placeholders (XX,XXX): each client gets their own quotation.</span><em id="smpStep"></em></div></div>
@@ -527,33 +524,16 @@ html.embed .rv{display:none}
 
 <main class="flow" id="bk" aria-label="Get your Sales Engine quotation"><div class="wrap">
 
-  <!-- 1 pricing page -->
-  <section class="st" data-s="1" aria-labelledby="h1s">
-    <div class="plans" id="plans"></div>
-    <div class="goal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>
-      <p><b>Trial goal: 20% lower cost per sales signal.</b> We track it with you in Odoo over the first 90 days. A target we work to, not a guarantee.</p><span class="pill p-smp">Proposed</span></div>
-    <div class="foot"><span class="hint" id="h1hint">Pick a plan to continue.</span>
-      <button type="button" class="btn primary" id="n1" disabled>Get my quotation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  
-    <div class="incl">
-      <p class="sec-k">In every plan</p>
-      <h2 class="sec-h">What you get, <span class="hl">whichever plan you pick.</span></h2>
-      <div class="incl-g">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3" pathLength="1"/><path d="M3.5 9h17M8 13h4M8 16.5h7" pathLength="1"/></svg><b>Your own Odoo CRM</b><span>Every lead, reply and deal in one place you own. If you already run Odoo, we work in yours.</span></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" pathLength="1"/><path d="M12 7.5V12l3 2" pathLength="1"/></svg><b>Replies within 5 minutes</b><span>The Lead Desk answers new leads in office hours, Monday to Friday, 9 AM to 6 PM (Manila time).</span></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" pathLength="1"/></svg><b>A report you can read</b><span>Leads, replies, booked calls and cost per sales signal, sent on the date we agree at kick-off.</span></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z" pathLength="1"/><path d="m8.8 12.2 2.3 2.3 4.2-4.5" pathLength="1"/></svg><b>One named team</b><span>Your TechNext delivery team runs it with you, and you see every step in the Odoo portal.</span></div>
-      </div>
+  <!-- 1 pricing page: Odoo appointment page look, own page, 3 plan cards (tier list style) -->
+  <section class="st" data-s="1" aria-labelledby="p1h">
+    <div class="bk1-top">
+      <h1 class="bk1-h" id="p1h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Choose your Sales Engine plan</h1>
+      <span class="open-days">Quoted per client</span>
     </div>
-    <div class="faq">
-      <div><p class="sec-k">Questions</p><h2>Before you <span class="hl">pick a plan.</span></h2><p>Short answers to what buyers ask first. Anything else, ask your adviser on the kick-off call.</p></div>
-      <div class="qa">
-        <details open><summary>How much does it cost?</summary><p>Every plan is quoted for your business, so there is no fixed price on this page. Your Odoo quotation shows every line before you sign anything.</p></details>
-        <details><summary>Do I need Odoo already?</summary><p>No. If you have Odoo CRM we work in yours. If not, we set it up as part of the plan. Odoo subscription costs, if any, are billed by Odoo, not by TechNext.</p></details>
-        <details><summary>What is the 20% trial goal?</summary><p>A target to lower your cost per sales signal by 20% over the first 90 days, measured with you in Odoo from the numbers we take on the kick-off call. It is a goal we work to, not a guarantee.</p></details>
-        <details><summary>How do I pay?</summary><p>After you sign, pay the first amount online in the Odoo portal, or ask for a proforma invoice and pay by bank transfer. Work starts once the first payment is received.</p></details>
-        <details><summary>Can I change plan later?</summary><p>Yes. On Plan B you can move up or down a tier, or stop with 30 days&rsquo; notice. Plans A and C can add parts at any time through a new quotation.</p></details>
-      </div>
+    <div class="tr-grid" id="plans" role="group" aria-label="Plans"></div>
+    <div class="bk1-go">
+      <span class="hint"><span id="h1hint">Pick a plan to continue.</span><small>Trial goal (proposed): 20% lower cost per sales signal in the first 90 days. A target, not a guarantee.</small></span>
+      <button type="button" class="btn primary" id="n1" disabled>Get my quotation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
 
@@ -735,6 +715,7 @@ html.embed .rv{display:none}
 
 <nav class="rv" aria-label="Review: jump to a step">Review: jump to step <span id="rv"></span><button type="button" id="rvReset">Start over</button></nav>
 </div></main>
+<p class="bk-ftr"><span>TechNext, Taguig City</span><a href="#" data-toast="Sample: privacy policy">Privacy</a><a href="#" data-toast="Sample: terms of service">Terms</a></p>
 
 <section class="band" id="band"><div class="wrap"><div class="in">
   <div><h2>Not sure which plan fits?</h2><p>A short call with a TechNext adviser is enough to pick a plan, see what the first month looks like and what it will take.</p></div>
@@ -757,13 +738,13 @@ html.embed .rv{display:none}
   // plans: names and contents from 01-technext-gtm-service-tiers.html (22 Dec 2026)
   var PLANS = {
     A:{k:'Plan A', name:'Whole system in one go', fit:'For firms that want it all live fast.',
-       li:['CRM set-up and lead scoring','AI replies and follow-up drafts','Booking page, ads and reports','One project, set scope and timeline'],
+       li:['CRM set-up and lead scoring','AI replies and follow-up drafts','Booking page, ads and reports'],
        pay:'Deposit, then milestones', price:'Quoted per project'},
     B:{k:'Plan B', name:'Monthly tier list', fit:'Start small, add more each month.',
-       li:['Engine: CRM upkeep, AI research and drafts','Ads and monthly reports','Engine + SDR: we follow up and book calls for you','Move up a tier when you are ready'],
+       li:['Engine: CRM upkeep, AI drafts, ads, reports','Engine + SDR: we also book calls for you','Move up or down a tier each month'],
        pay:'Monthly, first month upfront', price:'Monthly fee per tier'},
     C:{k:'Plan C', name:'Custom plan', fit:'For firms with their own tools or unusual needs.',
-       li:['Only the parts you need, in your order','Mix of one-off and monthly work','Works with the tools you already have','Full scope set in the discussion'],
+       li:['Only the parts you need, in your order','One-off and monthly work mixed','Works with the tools you already have'],
        pay:'Deposit, then as agreed', price:'Custom quotation'}
   };
   var TIERS = {engine:{b:'Engine', s:'CRM upkeep, AI research and drafts, ads and reports.'}, sdr:{b:'Engine + SDR', s:'Everything in Engine, plus we follow up your leads and book calls for you.'}};
@@ -809,7 +790,7 @@ html.embed .rv{display:none}
 
   // ---------- progress ----------
   var HERO = {
-    1:{k:'Step 1 of 8 \u00b7 Plan', h:'Choose your <span class="hl">Sales Engine</span> plan.', p:'Three ways to start. Your leads, follow-up and reports run in your own <b>Odoo CRM</b>, with TechNext doing the work. Every plan is quoted for your business.'},
+    1:{k:'Step 1 of 8 \u00b7 Plan', h:'Choose your <span class="hl">Sales Engine</span> plan.', p:'Three ways to start. Each runs in your own <b>Odoo CRM</b>, with TechNext doing the work, and is quoted for your business.'},
     2:{k:'Step 2 of 8 \u00b7 Options', h:'Shape <span class="hl">your plan.</span>', p:'A few quick choices so your quotation fits. You can change all of this on the kick-off call.'},
     3:{k:'Step 3 of 8 \u00b7 Details', h:'Where can we <span class="hl">reach you?</span>', p:'We send your <b>Odoo quotation</b> here. A TechNext adviser replies within 5 minutes, Monday to Friday, 9 AM to 6 PM (Manila time).'},
     '3r':{k:'Step 3 of 8 \u00b7 Details', h:'Request <span class="hl">received.</span>', p:'Your request is now a lead in our <b>Odoo CRM</b>, with your plan and options on it. Here is what happens next.'},
@@ -839,13 +820,14 @@ html.embed .rv{display:none}
 
   // ---------- step 1 ----------
   function plans(){
-    $('plans').innerHTML = ['A','B','C'].map(function(k){ var p = PLANS[k];
-      return '<button type="button" class="plan' + (S.plan === k ? ' sel' : '') + '" data-plan="' + k + '" aria-pressed="' + (S.plan === k) + '">' +
-        '<span class="k">' + p.k + '<span class="rd">' + CHECK + '</span></span><h3>' + p.name + '</h3><p class="fit">' + p.fit + '</p>' +
+    $('plans').innerHTML = ['A','B','C'].map(function(k){ var p = PLANS[k], on = S.plan === k;
+      return '<button type="button" class="tr' + (on ? ' sel' : '') + '" data-plan="' + k + '" aria-pressed="' + on + '">' +
+        '<span class="tr-n">' + p.k + '</span><h3>' + p.name + '</h3><span class="tr-tag">' + p.fit + '</span>' +
+        '<span class="tr-price"><b>' + p.price + '</b><small>' + p.pay + '</small></span>' +
         '<ul>' + p.li.map(function(l){ return '<li>' + CHECK + l + '</li>'; }).join('') + '</ul>' +
-        '<span class="pr"><small>Price</small><b>' + p.price + '</b><span>' + p.pay + '</span></span></button>'; }).join('');
+        '<span class="tr-go">' + (on ? CHECK + p.k + ' selected' : 'Choose ' + p.k) + '</span></button>'; }).join('');
     $('n1').disabled = !S.plan;
-    $('h1hint').textContent = S.plan ? PLANS[S.plan].k + ' picked. Next: a few quick choices.' : 'Pick a plan to continue.';
+    $('h1hint').textContent = S.plan ? PLANS[S.plan].k + ' selected. Next: a few quick choices.' : 'Pick a plan to continue.';
   }
 
   // ---------- step 2 ----------
@@ -1070,6 +1052,7 @@ html.embed .rv{display:none}
     n = Math.max(1, Math.min(8, n));
     S.step = n; S.max = Math.max(S.max, n);
     [].forEach.call(document.querySelectorAll('.st'), function(s){ s.classList.toggle('on', +s.dataset.s === n); });
+    document.body.classList.toggle('on1', n === 1);
     if (n === 1) plans();
     if (n === 2) options();
     if (n === 3){ $('w3').textContent = planLabel(); if (!S.sent){ $('reqForm').hidden = false; $('reqSend').hidden = true; $('reqDone').hidden = true; fillForm(); } }
