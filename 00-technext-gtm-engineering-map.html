@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1640">
-
+<link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <title>GTM Engineering Map | TechNext GTM Engineering (flowchart)</title><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -318,29 +318,128 @@ html.zm-on body{padding-top:var(--navh,0px)}
 .hd .kpi b{display:block;font:800 24px/1.1 var(--display);color:var(--blue)}
 .hd .kpi span{font-size:12.5px;color:var(--muted)}
 .nd .price{display:inline-block;margin-top:8px;font:700 13px/1.3 var(--display);color:var(--ink);background:var(--blue-050);border-radius:8px;padding:5px 9px}
-</style></head>
+</style><style>/* 22 Dec 2026: buying-flow flowchart, side panel shows step info + the sample screen */
+.pv{width:max(640px,54vw)}
+.pv-info{margin:8px 16px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.pv-info:empty{display:none}
+.pv-info h4{grid-column:1 / -1;margin:0 0 2px;font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pv-info ul{margin:0;padding:0 0 0 16px;font:13px/1.5 Inter,system-ui,sans-serif;color:var(--body)}
+.pv-info .who{font:12px/1.45 Inter,system-ui,sans-serif;color:var(--muted);text-align:right;white-space:nowrap}
+.pv-info .who b{display:block;color:var(--ink);font-weight:600}
+.nd .scr{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font:600 11.5px/1 var(--font);color:var(--blue-700);background:var(--blue-050);border:1px solid #C9D9F4;border-radius:999px;padding:5px 9px}
+.nd .scr svg{width:12px;height:12px}
+.nd.odoo .scr{color:var(--ok);background:#fff;border-color:#BFE3CF}
+.fr>.cl{flex:0 0 330px}
+.nd .scr.none{color:var(--muted);background:var(--alt);border-color:var(--line)}
+.pv-body .pv-empty{display:grid;place-items:center;height:100%;padding:40px;background:linear-gradient(180deg,#F5F8FE,#fff)}
+.pe-in{width:100%;max-width:560px;padding:32px 34px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 24px 48px -36px rgba(31,31,61,.35)}
+.pe-k{margin:0 0 8px;font:700 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.pe-in h3{margin:0 0 18px;font:800 26px/1.15 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.pe-in ol{margin:0 0 22px;padding:0;list-style:none;counter-reset:pe;display:flex;flex-direction:column;gap:12px}
+.pe-in li{position:relative;padding-left:40px;font:500 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);counter-increment:pe}
+.pe-in li::before{content:counter(pe);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--blue);color:#fff;font:700 12.5px/1 Inter,sans-serif}
+.pe-next{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;font:700 14px/1 Inter,sans-serif;border:0;cursor:pointer}
+.pe-next:hover{background:var(--blue-700)}
+.pe-n{margin:16px 0 0;font:13px/1.5 Inter,sans-serif;color:var(--muted)}
+.smp-strip{display:inline-flex;align-items:center;gap:8px;margin:0 0 0;padding:6px 11px;border-radius:999px;background:var(--amber-050);border:1px solid #F0DDB4;color:var(--amber);font:700 11px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase}
+
+/* 22 Dec 2026: Singapore soft launch v2. Panel = details (dates, question for Sky, evidence) + GTM pages where they overlap */
+.nd .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.nd .chips .scr{margin-top:0}
+.nd .scr.gtm{color:var(--muted);background:#fff;border-color:var(--line)}
+.nd.dc .scr{background:#fff}
+.nd h3{font-size:16px}
+.fr.eq>.nd{display:flex;flex-direction:column}
+.fr.eq>.nd .chips{margin-top:auto;padding-top:9px}
+.bl p{font-size:13.5px}
+.hd .kpi div{min-width:180px}
+
+/* panel details */
+.pv-body{background:#fff}
+.pv-doc{position:absolute;inset:0;overflow:auto;padding:16px 20px 22px;font:13.5px/1.5 var(--font);color:var(--body)}
+.pv-doc h5{margin:16px 0 8px;font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pv-doc h5:first-child{margin-top:0}
+.pv-when{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pv-when li{padding:7px 11px;border-radius:10px;background:var(--blue-050);border:1px solid #C9D9F4;color:var(--blue-700);font:600 13px/1.35 var(--font)}
+.pv-q{border:1.5px solid #C9D9F4;border-radius:14px;background:var(--blue-050);padding:14px 16px}
+.pv-q p{margin:0}
+.pv-q .qh{display:flex;align-items:center;gap:10px;font:700 13px/1.2 var(--font);color:var(--blue-700)}
+.pv-q .qh i,.pv-ql i,.qt .qn{font-style:normal;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:999px;background:var(--blue);color:#fff;font:700 11.5px/1 var(--font)}
+.pv-q .qh em{margin-left:auto;font-style:normal;font:600 12px/1 var(--font);color:var(--amber);background:var(--amber-050);border:1px solid #F0DDB4;border-radius:999px;padding:5px 9px}
+.pv-q .qa{margin-top:10px;font:700 17px/1.3 var(--display);color:var(--ink);letter-spacing:-.01em}
+.pv-q .qp{margin-top:10px;padding-top:10px;border-top:1px dashed #C9D9F4;font-size:14px;line-height:1.55}
+.pv-q .qp span{display:block;font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pv-ql{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pv-ql li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.pv-ql li span{font-size:13px}
+.pv-ql li em{font-style:normal;font:600 12px/1 var(--font);color:var(--amber)}
+.pv-ev{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.pv-ev li{position:relative;padding:8px 10px 8px 28px;border-radius:10px;background:var(--alt);border:1px solid var(--line);font-size:13px}
+.pv-ev li::before{content:"";position:absolute;left:11px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
+/* questions table */
+.ask{margin-top:34px;padding-top:34px;border-top:1px solid var(--line);position:relative;z-index:2;display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px}
+.ask-h h2{font-size:21px;line-height:1.2;font-weight:800;margin:10px 0 6px}
+.ask-h p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.qt{background:#fff;border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden;margin:0}
+.qt thead th{padding:12px 16px 10px!important;background:var(--alt)}
+.qt tbody th,.qt td{padding:11px 16px!important;vertical-align:top;font-size:13.5px}
+.qt td:nth-child(2) b{display:block;font:700 14px/1.3 var(--display);color:var(--ink)}
+.qt td:nth-child(2) span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.qt tr+tr th,.qt tr+tr td{border-top:1px solid var(--line)!important}
+.qt tbody tr:target{background:var(--blue-050)}
+.qt th:first-child{width:64px}
+.qt td:nth-child(2){width:290px}
+.qt td:nth-child(3) b{color:var(--ink);font-weight:700}
+.qt .due{white-space:nowrap;font-weight:600;color:var(--amber);width:110px}
+
+/* main plan merge */
+.fr.eq>.nd>.go,.fr.eq>.nd>.scr,.fr.eq>.nd>.price{align-self:flex-start}
+.band{scroll-margin-top:84px}html.embed .band{scroll-margin-top:0}
+.small a,.lede a{color:var(--blue);font-weight:600}
+html.embed .nav,html.embed .zm{display:none!important}
+html.embed body{padding-top:0!important}
+.nd h3{font-size:15.5px}
+.fr.five{gap:26px}.fr.five>.nd{flex:1 1 0;min-width:0;max-width:none}
+.nd .chips .scr{white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;width:100%}
+.tl>div{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff}
+.tl>div.on{background:var(--blue-050);border-color:#C9D9F4}
+.tl b{display:block;font:800 17px/1.2 var(--display);color:var(--ink)}
+.tl .g{display:inline-block;margin:7px 0 6px;font:700 11.5px/1.25 var(--font);color:var(--blue-700)}
+.tl p{margin:0;font-size:12.5px;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;width:100%;margin-top:18px}
+.bx{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px}
+.bx h3{margin:0 0 12px;font:700 15px/1.25 var(--display);color:var(--ink)}
+.bar{display:flex;gap:3px;height:34px}
+.bar i{display:grid;place-items:center;font:700 12px/1 var(--font);font-style:normal;color:#fff;border-radius:6px;min-width:0}
+.lg2{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:7px 18px;margin-top:12px;font-size:12.5px;color:var(--body)}
+.lg2 span{display:flex;align-items:center;gap:7px}.lg2 em{width:10px;height:10px;border-radius:3px}.lg2 b{color:var(--ink)}
+.tg{width:100%;border-collapse:collapse;font-size:13px}
+.tg th{font:600 13px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 0}
+.tg thead th{font:700 11.5px/1 var(--font);color:var(--muted);text-align:right}
+.tg td{text-align:right;font:700 15px/1.2 var(--display);color:var(--blue-700);padding:6px 0;font-variant-numeric:tabular-nums}
+.tg tbody tr{border-top:1px dashed #E6E4EC}
+.bx .nt{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.ad{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:var(--alt)}
+.ad b{display:block;font:800 18px/1.2 var(--display);color:var(--ink)}
+.ad span{display:block;margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--body)}
+</style>
+<script>if (window.self !== window.top) document.documentElement.classList.add("embed");</script></head>
 <body>
 <nav class="nav" aria-label="GTM engineering flows"><div class="nav-in">
 <a class="nav-logo" href="00-technext-gtm-engineering-map.html" aria-label="TechNext, GTM engineering map"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
 <ul><li><a href="00-technext-gtm-engineering-map.html" aria-current="page">GTM Map</a></li><li><a href="01-technext-gtm-service-tiers.html">Service Tiers</a></li>
 <li class="has-dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-offer">Offer Flows <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dd" id="dd-offer"><li><a href="02-technext-gtm-lead-revival.html"><b>Lead Revival</b><span>New offer to old and lost Odoo leads (B7)</span></a></li><li><a href="03-technext-gtm-accountant-partners.html"><b>Accounting Partners</b><span>Accountant firms send warm introductions (B5)</span></a></li><li><a href="04-technext-gtm-ads-retargeting.html"><b>Ads Retargeting</b><span>Meta ads and warm audiences, straight to booking (B6)</span></a></li><li><a href="05-technext-gtm-signal-lists.html"><b>Signal Lists</b><span>Firms running ads or hiring sales staff (B2)</span></a></li><li><a href="06-technext-gtm-existing-clients.html"><b>Existing Clients</b><span>Offer the Sales Engine to clients first (B8)</span></a></li></ul></li>
-<li><a href="07-technext-gtm-sky-linkedin.html">Personal Visibility</a></li><li><a href="08-technext-gtm-lead-desk.html">Lead Desk</a></li>
-<li><a class="ext" href="https://technextmarketing.github.io/technext-gtm-campaign-prep/recommended.html">Campaign Plan &#8599;</a></li></ul></div></nav>
-<main id="cv" aria-label="GTM Engineering Map flowchart"><svg id="wires" aria-hidden="true"></svg>
-<header class="hd"><div><p class="eb">Plan &middot; GTM engineering &middot; the whole map</p><h1>Every way we find buyers <span class="hl">ends in one Lead Desk and one offer</span></h1><p class="lede">Six ways to find buyers feed one Lead Desk in Odoo. Qualified buyers go to the pricing page, pick one of three plans, purchase, then meet the team. Click any card to follow its lines, or open its own flow.</p><div class="kpi"><div><b>6</b><span>ways to find buyers</span></div><div><b>1</b><span>Lead Desk in Odoo</span></div><div><b>3</b><span>pricing plans</span></div><div><b>A B C</b><span>one go, monthly, custom</span></div></div></div></header>
-<div class="leg"><span><i class="ln"></i>Path</span><span><i class="ln dash"></i>Side step or loop</span><span><i class="ln amb"></i>Drop-off</span><i class="sep"></i><span><em class="pill p-live">Runs today</em>already works</span><span><em class="pill p-gap">To build</em>set up first</span><span><em class="pill p-plan">Plan</em>new, plan only</span><span>Green dashed box = Odoo does it</span></div>
-<section class="band"><div class="bl"><span class="n">1</span><h2>Find</h2><p>Five offer flows plus Sky&rsquo;s own visibility.</p></div><div class="fr six eq"><div class="nd " id="m_rev"><p class="k">B7 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Lead revival</h3><p>New offer to old and lost Odoo leads.</p><a class="go" href="02-technext-gtm-lead-revival.html">Open flow &rarr;</a></div><div class="nd " id="m_par"><p class="k">B5 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Accounting partners</h3><p>5 firms send warm introductions.</p><a class="go" href="03-technext-gtm-accountant-partners.html">Open flow &rarr;</a></div><div class="nd " id="m_ads"><p class="k">B6 &middot; Offer flow</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Ads retargeting</h3><p>Meta ads and demo viewers, straight to booking.</p><a class="go" href="04-technext-gtm-ads-retargeting.html">Open flow &rarr;</a></div><div class="nd " id="m_sig"><p class="k">B2 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Signal lists</h3><p>Firms running ads or hiring sales staff.</p><a class="go" href="05-technext-gtm-signal-lists.html">Open flow &rarr;</a></div><div class="nd " id="m_cli"><p class="k">B8 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Existing clients</h3><p>Offer the Sales Engine to clients first.</p><a class="go" href="06-technext-gtm-existing-clients.html">Open flow &rarr;</a></div><div class="nd " id="m_li"><p class="k">B4 &middot; Visibility</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Sky on LinkedIn</h3><p>2 posts a week with our real numbers.</p><a class="go" href="07-technext-gtm-sky-linkedin.html">Open flow &rarr;</a></div></div></section>
-<section class="band"><div class="bl"><span class="n">2</span><h2>Lead Desk</h2><p>Every lead lands in Odoo, gets scored and a reply in 5 minutes.</p></div><div class="fr g110 eq"><div class="nd odoo" id="m_odoo"><p class="k">Odoo CRM</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Lead lands in Odoo</h3><p>Owner and to-do set by rules. Source tagged B2 to B8.</p></div><div class="nd " id="m_desk"><p class="k">B1 + B9</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Score and 5 minute reply</h3><p>Hot leads alert Rico at once. AI drafts, Rico sends.</p><a class="go" href="08-technext-gtm-lead-desk.html">Open flow &rarr;</a></div><div class="nd dc" id="m_q"><p class="k">Decision</p><h3>Qualified?</h3><p>Runs ads or has sales staff, and we reach the owner or GM.</p></div><div class="nd side" id="m_nur"><p class="k">Not yet</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Monthly email</h3><p>Odoo Email Marketing keeps them warm until they are ready.</p></div></div></section>
-<section class="band"><div class="bl"><span class="n">3</span><h2>Service tiers</h2><p>Pricing page to discussion.</p></div><div class="fr g110 eq"><div class="nd " id="m_t0"><p class="k">Step 1</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Pricing page</h3><p>New page: plans A, B, C side by side.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div><div class="nd " id="m_t1"><p class="k">Step 2</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Pick a plan</h3><p>A: whole system in one go. B: monthly tier list. C: custom plan.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div><div class="nd " id="m_t2"><p class="k">Step 3</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Purchase</h3><p>Sign the Odoo quotation, pay the proforma.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div><div class="nd " id="m_t3"><p class="k">Steps 4 + 5</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Meet the team, discuss</h3><p>Agree the details, then work starts.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div></div></section>
-<section class="band"><div class="bl"><span class="n">4</span><h2>Learn</h2><p>Results feed the next round.</p></div><div class="fr g110 eq"><div class="nd " id="m_case"><p class="k">Proof</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Our case and Friday review</h3><p>Every Friday: cost per qualified meeting, keep one thing, drop one thing. Wins become Sky&rsquo;s posts.</p></div></div></section>
-<div class="fn"><div><h4>Runs today</h4><ul><li>Meta ads straight to the Odoo booking page</li><li>Odoo CRM rules, Meta Conversions API, Odoo Email Marketing</li><li>Our meetings: 14 gave 11 proposals in Nov</li></ul></div><div><h4>Set up first (January)</h4><ul><li>New Sales Engine booking page with Sky and Rico</li><li>Lead scoring rule and AI reply drafts in Odoo</li><li>Fund the ad account (disabled 21 Dec)</li></ul></div><div><h4>How we keep score</h4><ul><li>One number: cost per qualified meeting</li><li>Lead to meeting rate from 3% to 10% (proposed)</li><li>First 2 paying clients by end of March</li></ul></div></div><p class="small">Plan &middot; 22 Dec 2026 &middot; Internal, desktop view. Figures marked proposed need Sky&rsquo;s yes. Part of the GTM Engineering Campaign plan (<a href="https://technextmarketing.github.io/technext-gtm-campaign-prep/recommended.html">campaign plan</a>). Offer rules: Drive 02 / 52.</p></main>
+<li><a href="10-technext-gtm-singapore-campaign.html">Singapore</a></li><li><a href="07-technext-gtm-sky-linkedin.html">Personal Visibility</a></li><li><a href="08-technext-gtm-lead-desk.html">Lead Desk</a></li>
+<li><a class="ext" href="https://technextmarketing.github.io/technext-gtm-campaign-prep/recommended.html">Campaign Plan &#8599;</a></li></ul></div></nav><main id="cv" aria-label="GTM Engineering Map flowchart"><svg id="wires" aria-hidden="true"></svg><header class="hd"><div><p class="eb">Main plan &middot; GTM engineering &middot; the whole map</p><h1>One plan: find buyers, sell the tiers, <span class="hl">then launch Singapore</span></h1><p class="lede">Six ways to find buyers feed one Lead Desk in Odoo. Qualified buyers pick a plan, sign, pay and start. The Philippines goes first; Singapore soft launches in April on the same engine. <b>Click any card</b> to open its details on the side.</p><div class="kpi"><div><b>6</b><span>ways to find buyers</span></div><div><b>3</b><span>plans: A one go, B monthly, C custom</span></div><div><b>Mar</b><span>first 2 paying clients (target)</span></div><div><b>6 Apr</b><span>Singapore soft launch (proposed)</span></div></div></div></header><div class="leg"><span><i class="ln"></i>Path</span><span><i class="ln dash"></i>Side step or loop</span><span><i class="ln amb"></i>Drop-off</span><i class="sep"></i><span><em class="pill p-live">Runs today</em>already works</span><span><em class="pill p-gap">To build</em>set up first</span><span><em class="pill p-plan">Plan</em>new, plan only</span><span>Green dashed box = Odoo does it</span><i class="sep"></i><span>Click a card = details on the side</span></div><section class="band" id="band1"><div class="bl"><span class="n">1</span><h2>Find</h2><p>Five offer flows plus Sky&rsquo;s own visibility.</p></div><div class="fr six eq"><div class="nd " id="m_rev"><p class="k">B7 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Lead revival</h3><p>New offer to old and lost Odoo leads.</p><a class="go" href="02-technext-gtm-lead-revival.html">Open flow &rarr;</a></div><div class="nd " id="m_par"><p class="k">B5 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Accounting partners</h3><p>5 firms send warm introductions.</p><a class="go" href="03-technext-gtm-accountant-partners.html">Open flow &rarr;</a></div><div class="nd " id="m_ads"><p class="k">B6 &middot; Offer flow</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Ads retargeting</h3><p>Meta ads and demo viewers, straight to booking.</p><a class="go" href="04-technext-gtm-ads-retargeting.html">Open flow &rarr;</a></div><div class="nd " id="m_sig"><p class="k">B2 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Signal lists</h3><p>Firms running ads or hiring sales staff.</p><a class="go" href="05-technext-gtm-signal-lists.html">Open flow &rarr;</a></div><div class="nd " id="m_cli"><p class="k">B8 &middot; Offer flow</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Existing clients</h3><p>Offer the Sales Engine to clients first.</p><a class="go" href="06-technext-gtm-existing-clients.html">Open flow &rarr;</a></div><div class="nd " id="m_li"><p class="k">B4 &middot; Visibility</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Sky on LinkedIn</h3><p>2 posts a week with our real numbers.</p><a class="go" href="07-technext-gtm-sky-linkedin.html">Open flow &rarr;</a></div></div></section><section class="band" id="band2"><div class="bl"><span class="n">2</span><h2>Lead Desk</h2><p>Every lead lands in Odoo, gets scored and a reply in 5 minutes.</p></div><div class="fr eq"><div class="nd odoo" id="m_odoo"><p class="k">Odoo CRM</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Lead lands in Odoo</h3><p>Owner and to-do set by rules. Source tagged B2 to B8.</p></div><div class="nd " id="m_desk"><p class="k">B1 + B9</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Score and 5 minute reply</h3><p>Hot leads alert Rico at once. AI drafts, Rico sends.</p><a class="go" href="08-technext-gtm-lead-desk.html">Open flow &rarr;</a></div><div class="nd dc" id="m_q"><p class="k">Decision</p><h3>Qualified?</h3><p>Runs ads or has sales staff, and we reach the owner or GM.</p></div><div class="nd side" id="m_nur"><p class="k">Not yet</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Monthly email</h3><p>Odoo Email Marketing keeps them warm until they are ready.</p></div></div></section><section class="band" id="band3"><div class="bl"><span class="n">3</span><h2>Service tiers</h2><p>Pricing page to the 90 day check. 23 steps in the full flow.</p></div><div class="fr five eq"><div class="nd " id="m_t0"><p class="k">Step 1</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Pricing page</h3><p>New page: plans A, B, C side by side.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div><div class="nd " id="m_t1"><p class="k">Steps 2 + 3</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Pick a plan, send request</h3><p>A: one go. B: monthly. C: custom.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div><div class="nd " id="m_t2"><p class="k">Steps 4 + 5</p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Sign and pay</h3><p>Odoo quotation, then proforma or online.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div><div class="nd " id="m_t3"><p class="k">Steps 6 + 7</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Kick-off and discussion</h3><p>Goals, scope, who does what.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div><div class="nd " id="m_t4"><p class="k">Step 8 on</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Work, report, day 90</h3><p>Keep, move tier or stop.</p><a class="go" href="01-technext-gtm-service-tiers.html">Open flow &rarr;</a></div></div></section><section class="band" id="band4"><div class="bl"><span class="n">4</span><h2>Learn</h2><p>Results feed the next round and Singapore.</p></div><div class="fr g110 eq"><div class="nd " id="m_case"><p class="k">Proof</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Our case and Friday review</h3><p>Every Friday: cost per qualified meeting, keep one thing, drop one thing. Wins become Sky&rsquo;s posts.</p></div></div></section><section class="band" id="band5"><div class="bl"><span class="n">5</span><h2>Singapore campaign</h2><p>Same engine, second market. Soft launch Tue 6 Apr 2027.</p></div><div class="fr five eq"><div class="nd " id="m_s0"><p class="k">15 Jan to 26 Mar</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Prep and 3 gates</h3><p>Sky&rsquo;s 8 answers, setup, S$500 dry run.</p><a class="go" href="10-technext-gtm-singapore-campaign.html">Open flow &rarr;</a></div><div class="nd " id="m_s1"><p class="k">Offers</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>One system, Odoo rescue</h3><p>Sales Engine tiers as a small test.</p><a class="go" href="10-technext-gtm-singapore-campaign.html">Open flow &rarr;</a></div><div class="nd " id="m_s2"><p class="k">Who</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>3 industries first</h3><p>Wholesale, M&amp;E and renovation, precision engineering.</p><a class="go" href="10-technext-gtm-singapore-campaign.html">Open flow &rarr;</a></div><div class="nd " id="m_s3"><p class="k">From 6 Apr</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>5 channels live</h3><p>Google, LinkedIn, Meta, partners, Sky. S$3,500 a month.</p><a class="go" href="10-technext-gtm-singapore-campaign.html">Open flow &rarr;</a></div><div class="nd key" id="m_s4"><p class="k">Goal &middot; 30 Jun</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>2 signed deals</h3><p>From 12 qualified meetings in June.</p><a class="go" href="10-technext-gtm-singapore-campaign.html">Open flow &rarr;</a></div></div></section><div class="fn"><div><h4>Runs today</h4><ul><li>Meta ads straight to the Odoo booking page</li><li>Odoo CRM rules, Meta Conversions API, Odoo Email Marketing</li><li>Our meetings: 14 gave 11 proposals in Nov</li></ul></div><div><h4>Set up first (January)</h4><ul><li>New Sales Engine booking page with Sky and Rico</li><li>Lead scoring rule and AI reply drafts in Odoo</li><li>Fund the ad account (disabled 21 Dec)</li><li>Sky&rsquo;s 8 Singapore answers by Fri 15 Jan</li></ul></div><div><h4>How we keep score</h4><ul><li>One number: cost per qualified meeting</li><li>Lead to meeting rate from 3% to 10% (proposed)</li><li>Philippines: first 2 paying clients by end of March</li><li>Singapore: 2 signed deals by 30 June (proposed)</li></ul></div></div><p class="small">Plan &middot; 22 Dec 2026 &middot; Internal, desktop view. Figures marked proposed need Sky&rsquo;s yes. Part of the GTM Engineering Campaign plan (<a href="https://technextmarketing.github.io/technext-gtm-campaign-prep/recommended.html">campaign plan</a>). Offer rules: Drive 02 / 52.</p></main>
 <script>
 (function(){
   var cv = document.getElementById('cv'), svg = document.getElementById('wires');
   var NS = 'http://www.w3.org/2000/svg';
   var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
   // [from, to, route, style, label, opts]
-  var W = [['m_rev', 'm_odoo', 'v', 'main'], ['m_par', 'm_odoo', 'v', 'main'], ['m_ads', 'm_odoo', 'v', 'main'], ['m_sig', 'm_odoo', 'v', 'main'], ['m_cli', 'm_odoo', 'v', 'main'], ['m_li', 'm_odoo', 'v', 'main'], ['m_odoo', 'm_desk', 'h', 'main'], ['m_desk', 'm_q', 'h', 'main'], ['m_q', 'm_t0', 'v', 'main', 'yes'], ['m_q', 'm_nur', 'h', 'dash', 'not yet'], ['m_t0', 'm_t1', 'h', 'main'], ['m_t1', 'm_t2', 'h', 'main'], ['m_t2', 'm_t3', 'h', 'main', 'paid'], ['m_t3', 'm_case', 'v', 'main']];
+  var W = [["m_rev", "m_odoo", "v", "main"], ["m_par", "m_odoo", "v", "main"], ["m_ads", "m_odoo", "v", "main"], ["m_sig", "m_odoo", "v", "main"], ["m_cli", "m_odoo", "v", "main"], ["m_li", "m_odoo", "v", "main"], ["m_odoo", "m_desk", "h", "main"], ["m_desk", "m_q", "h", "main"], ["m_q", "m_t0", "v", "main", "yes"], ["m_q", "m_nur", "h", "dash", "not yet"], ["m_t0", "m_t1", "h", "main"], ["m_t1", "m_t2", "h", "main"], ["m_t2", "m_t3", "h", "main"], ["m_t3", "m_t4", "h", "main"], ["m_t4", "m_case", "v", "main", "results"], ["m_case", "m_s0", "v", "main", "proof reused"], ["m_s0", "m_s1", "h", "main"], ["m_s1", "m_s2", "h", "main"], ["m_s2", "m_s3", "h", "main"], ["m_s3", "m_s4", "h", "main"]];
   function box(id){
     var r = document.getElementById(id).getBoundingClientRect(), c = cv.getBoundingClientRect(), z = parseFloat(getComputedStyle(cv).zoom) || 1;   /* zoom-aware */
     var l = (r.left - c.left) / z, t = (r.top - c.top) / z, w = r.width / z, h = r.height / z;
@@ -582,4 +681,95 @@ html.zm-on body{padding-top:var(--navh,0px)}
   check(); window.addEventListener('load', check); window.addEventListener('resize', check);
 })();
 /* pan:end */</script>
+<script>(function(){
+  var PV = {"m_rev": {"title": "Lead revival", "kick": "B7 · Offer flow", "info": ["Filter old leads that fit the Sales Engine", "Two short emails, then a note from Sky to the top 20", "No ad cost"], "who": ["Rico", "starts Feb"], "links": [{"t": "Full flow: Lead Revival", "u": "02-technext-gtm-lead-revival.html", "w": 1640}], "note": ""}, "m_par": {"title": "Accounting partners", "kick": "B5 · Offer flow", "info": ["Brief 5 accounting firms", "Each gets its own booking link", "Referral fee when a referral buys (proposed)"], "who": ["Sky", "starts March"], "links": [{"t": "Full flow: Accounting Partners", "u": "03-technext-gtm-accountant-partners.html", "w": 1640}], "note": ""}, "m_ads": {"title": "Ads retargeting", "kick": "B6 · Offer flow", "info": ["Ads go straight to the booking page", "Retarget demo viewers and visitors who did not book", "Pause an ad that costs too much per meeting"], "who": ["Rico", "paid launch April"], "links": [{"t": "Full flow: Ads Retargeting", "u": "04-technext-gtm-ads-retargeting.html", "w": 1640}], "note": ""}, "m_sig": {"title": "Signal lists", "kick": "B2 · Offer flow", "info": ["Find firms running ads or hiring sales staff", "AI research, Rico checks", "One email and one follow up, no more"], "who": ["Rico + AI", "starts March"], "links": [{"t": "Full flow: Signal Lists", "u": "05-technext-gtm-signal-lists.html", "w": 1640}], "note": ""}, "m_cli": {"title": "Existing clients", "kick": "B8 · Offer flow", "info": ["Sky and Jeric pick 10 clients", "Offer a short Sales Engine check", "Most likely source of the first 2 paying clients"], "who": ["Sky + Jeric", "starts March"], "links": [{"t": "Full flow: Existing Clients", "u": "06-technext-gtm-existing-clients.html", "w": 1640}], "note": ""}, "m_li": {"title": "Sky on LinkedIn", "kick": "B4 · Visibility", "info": ["Rico drafts, Sky posts twice a week", "Our real numbers, screen clips, lessons", "Comments and messages go to the Lead Desk"], "who": ["Sky + Rico", "starts Feb"], "links": [{"t": "Full flow: Sky on LinkedIn", "u": "07-technext-gtm-sky-linkedin.html", "w": 1640}], "note": ""}, "m_odoo": {"title": "Lead lands in Odoo", "kick": "Odoo CRM", "info": ["Every booking, form, reply and message becomes an Odoo lead", "Owner and to-do are set by rules", "The source code shows which flow it came from"], "who": ["Odoo", "automatic"], "links": [], "note": ""}, "m_desk": {"title": "Score and 5 minute reply", "kick": "B1 + B9", "info": ["Odoo scores the lead", "Hot leads alert Rico at once", "AI drafts the reply, Rico sends it within 5 minutes"], "who": ["Rico", "office hours"], "links": [{"t": "Full flow: Lead Desk", "u": "08-technext-gtm-lead-desk.html", "w": 1640}], "note": ""}, "m_q": {"title": "Qualified?", "kick": "Decision", "info": ["Yes: runs ads or has sales staff, and we reach the owner or GM", "Yes goes to the pricing page", "Not yet goes to the monthly email"], "who": ["Lead Desk", "decision"], "links": [], "note": ""}, "m_nur": {"title": "Monthly email", "kick": "Not yet", "info": ["One useful email a month", "A reply or click brings them back to the Lead Desk", "Unsubscribe is always honoured"], "who": ["Odoo", "Email Marketing"], "links": [], "note": ""}, "m_t0": {"title": "Pricing page", "kick": "Step 1", "info": ["Buyer compares plans A, B and C", "No amounts: every plan is quoted per client", "Our existing pages are not changed"], "who": ["Buyer", "new page"], "links": [{"t": "Buyer screen", "u": "09-technext-gtm-buyer-screens-sample.html#s=1", "w": 1440}, {"t": "Full flow: Service Tiers", "u": "01-technext-gtm-service-tiers.html", "w": 1640}], "note": ""}, "m_t1": {"title": "Pick a plan, send request", "kick": "Steps 2 + 3", "info": ["Buyer picks plan, options and start month", "Sends contact details", "The request lands in Odoo CRM"], "who": ["Buyer", "new page"], "links": [{"t": "Choose options", "u": "09-technext-gtm-buyer-screens-sample.html#s=2&plan=B", "w": 1440}, {"t": "Request form", "u": "09-technext-gtm-buyer-screens-sample.html#s=3", "w": 1440}, {"t": "Full flow: Service Tiers", "u": "01-technext-gtm-service-tiers.html", "w": 1640}], "note": ""}, "m_t2": {"title": "Sign and pay", "kick": "Steps 4 + 5", "info": ["Odoo quotation is signed online", "Pay the proforma by bank transfer", "Online payment later, if Sky turns it on"], "who": ["Buyer", "Odoo portal"], "links": [{"t": "Sign", "u": "09-technext-gtm-buyer-screens-sample.html#s=4", "w": 1440}, {"t": "Pay by proforma", "u": "09-technext-gtm-buyer-screens-sample.html#s=5&pay=proforma", "w": 1440}, {"t": "Full flow: Service Tiers", "u": "01-technext-gtm-service-tiers.html", "w": 1640}], "note": ""}, "m_t3": {"title": "Kick-off and discussion", "kick": "Steps 6 + 7", "info": ["The receipt carries the kick-off link", "60 minute call, confirmed automatically", "Agree goals, scope, owners and first report date"], "who": ["Sky + delivery lead", "Google Meet"], "links": [{"t": "Kick-off booking", "u": "09-technext-gtm-buyer-screens-sample.html#s=6", "w": 1440}, {"t": "Call agenda", "u": "09-technext-gtm-buyer-screens-sample.html#s=7", "w": 1440}, {"t": "Full flow: Service Tiers", "u": "01-technext-gtm-service-tiers.html", "w": 1640}], "note": ""}, "m_t4": {"title": "Work, report, day 90", "kick": "Step 8 on", "info": ["Month one starts from the signed quotation", "A Sales Engine report every month", "Day 90: compare with the start, then decide"], "who": ["Delivery team", "Odoo"], "links": [{"t": "Confirmation", "u": "09-technext-gtm-buyer-screens-sample.html#s=8", "w": 1440}, {"t": "Full flow: Service Tiers", "u": "01-technext-gtm-service-tiers.html", "w": 1640}], "note": ""}, "m_case": {"title": "Our case and Friday review", "kick": "Proof", "info": ["Every Friday we read cost per qualified meeting", "Keep one thing, drop one thing", "Wins become Sky’s posts and the Singapore proof"], "who": ["Rico + Sky", "every Friday"], "links": [], "note": ""}, "m_s0": {"title": "Prep and 3 gates", "kick": "15 Jan to 26 Mar", "info": ["Sky answers 8 questions", "Gates: Fri 29 Jan, Fri 26 Feb, Fri 26 Mar", "S$500 dry run from 16 to 26 March"], "who": ["Sky + Rico", "15 Jan to 26 Mar"], "links": [{"t": "Full flow: Singapore campaign", "u": "10-technext-gtm-singapore-campaign.html#band1", "w": 1640}], "note": ""}, "m_s1": {"title": "One system, Odoo rescue", "kick": "Offers", "info": ["Lead 1: one connected system, may fit EDGE", "Lead 2: Odoo rescue, no grant to wait for", "Sales Engine tiers: 1 or 2 test clients"], "who": ["Sky decides", "by Fri 15 Jan"], "links": [{"t": "Full flow: Singapore campaign", "u": "10-technext-gtm-singapore-campaign.html#band2", "w": 1640}], "note": ""}, "m_s2": {"title": "3 industries first", "kick": "Who", "info": ["Wholesale, then M&E and renovation, then precision engineering", "Message: when Xero and spreadsheets stop working", "Accounting firms refer their clients"], "who": ["Rico + AI", "by Fri 26 Feb"], "links": [{"t": "Full flow: Singapore campaign", "u": "10-technext-gtm-singapore-campaign.html#band3", "w": 1640}], "note": ""}, "m_s3": {"title": "5 channels live", "kick": "From 6 Apr", "info": ["Google S$1,100, LinkedIn S$900, Meta S$600", "Partners and events S$500, tools S$200, reserve S$200", "Every channel ends at one Singapore booking page"], "who": ["Rico + Sky", "from Tue 6 Apr"], "links": [{"t": "Full flow: Singapore campaign", "u": "10-technext-gtm-singapore-campaign.html#band5", "w": 1640}], "note": ""}, "m_s4": {"title": "2 signed deals", "kick": "Goal · 30 Jun", "info": ["Qualified meetings: 4 in April, 8 in May, 12 in June", "Reviews on Fri 14 May and Fri 25 Jun", "Then decide on a hard launch in Q3"], "who": ["Sky + Rico", "by Wed 30 Jun"], "links": [{"t": "Full flow: Singapore campaign", "u": "10-technext-gtm-singapore-campaign.html#band6", "w": 1640}], "note": ""}};
+  var WR = [["m_rev", "m_odoo", "v", "main"], ["m_par", "m_odoo", "v", "main"], ["m_ads", "m_odoo", "v", "main"], ["m_sig", "m_odoo", "v", "main"], ["m_cli", "m_odoo", "v", "main"], ["m_li", "m_odoo", "v", "main"], ["m_odoo", "m_desk", "h", "main"], ["m_desk", "m_q", "h", "main"], ["m_q", "m_t0", "v", "main", "yes"], ["m_q", "m_nur", "h", "dash", "not yet"], ["m_t0", "m_t1", "h", "main"], ["m_t1", "m_t2", "h", "main"], ["m_t2", "m_t3", "h", "main"], ["m_t3", "m_t4", "h", "main"], ["m_t4", "m_case", "v", "main", "results"], ["m_case", "m_s0", "v", "main", "proof reused"], ["m_s0", "m_s1", "h", "main"], ["m_s1", "m_s2", "h", "main"], ["m_s2", "m_s3", "h", "main"], ["m_s3", "m_s4", "h", "main"]];
+  var cv = document.getElementById('cv'); if (!cv || document.documentElement.classList.contains('embed')) return;
+  var ICON_EYE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>';
+  var ICON_OUT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  Object.keys(PV).forEach(function(id){
+    var el = document.getElementById(id); if (!el) return;
+    el.setAttribute('data-pv', ''); el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');
+    var h = document.createElement('span'); h.className = 'pv-hint'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = ICON_EYE + 'Open details';
+    el.insertBefore(h, el.firstChild);
+  });
+  var pv = document.createElement('aside');
+  pv.className = 'pv'; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-modal', 'false'); pv.setAttribute('aria-labelledby', 'pvT');
+  pv.innerHTML = '<div class="pv-head"><p class="pv-k">Preview</p><h2 class="pv-t" id="pvT" tabindex="-1"></h2><p class="pv-u"></p>'
+    + '<div class="pv-act"><a class="pv-btn" target="_blank" rel="noopener">' + ICON_OUT + 'Open in new tab</a><button type="button" class="pv-x" aria-label="Close preview">' + ICON_X + '</button></div></div>'
+    + '<div class="pv-info"></div><div class="pv-tabs" role="tablist" aria-label="Screens"></div><p class="pv-note"></p><div class="pv-body"></div>';
+  document.body.appendChild(pv);
+  var kk = pv.querySelector('.pv-k'), tT = pv.querySelector('.pv-t'), tA = pv.querySelector('.pv-btn'), tabs = pv.querySelector('.pv-tabs'),
+      info = pv.querySelector('.pv-info'), note = pv.querySelector('.pv-note'), body = pv.querySelector('.pv-body'), cur = null;
+  function fit(){
+    var f = body.querySelector('iframe'); if (!f) return;
+    var w = +f.getAttribute('data-w') || 1440, bw = body.clientWidth, bh = body.clientHeight, s = Math.min(1, bw / w);
+    f.style.width = w + 'px'; f.style.height = Math.ceil(bh / s) + 'px'; f.style.transform = 'scale(' + s + ')';
+  }
+  function show(link){
+    [].forEach.call(tabs.children, function(b){ b.setAttribute('aria-selected', b._l === link ? 'true' : 'false'); });
+    if (link.doc != null){ tA.style.display = 'none'; body.innerHTML = '<div class="pv-doc">' + link.doc + '</div>'; return; }
+    tA.style.display = ''; tA.href = link.u;
+    [].forEach.call(tabs.children, function(b){ b.setAttribute('aria-selected', b._l === link ? 'true' : 'false'); });
+    body.innerHTML = '<div class="pv-load">Loading screen…</div>';
+    var f = document.createElement('iframe');
+    f.title = link.t; f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms'); f.setAttribute('data-w', link.w || 1440);
+    f.src = link.u; f.onload = function(){ var l = body.querySelector('.pv-load'); if (l) l.remove(); };
+    body.appendChild(f); fit();
+  }
+  function open(id){
+    var d = PV[id]; if (!d) return close(true);
+    var card = document.getElementById(id);
+    if (cur && cur !== card) cur.classList.remove('pv-open');
+    cur = card; card.classList.add('pv-open');
+    tT.textContent = d.title; kk.textContent = d.kick;
+    var all = (d.doc ? [{ t: 'Details', doc: d.doc }] : []).concat(d.links || []);
+    info.style.display = all.length ? '' : 'none';
+    info.innerHTML = '<h4>What happens</h4><ul>' + d.info.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+      + '<p class="who"><b>' + esc(d.who[0]) + '</b>' + esc(d.who[1]) + '</p>';
+    note.textContent = d.note || '';
+    tabs.innerHTML = '';
+    if (all.length > 1) all.forEach(function(l){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pv-tab'; b.setAttribute('role', 'tab');
+      b.textContent = l.t; b._l = l; b.addEventListener('click', function(){ show(l); }); tabs.appendChild(b);
+    });
+    var wasOn = pv.classList.contains('on');
+    pv.classList.add('on');
+    if (all.length) show(all[0]);
+    else { tA.style.display = 'none';
+      var nx = WR.filter(function(w){ return w[0] === id && w[3] !== 'amb' && w[3] !== 'dash' && PV[w[1]]; })[0];
+      body.innerHTML = '<div class="pv-empty"><div class="pe-in"><p class="pe-k">' + esc(d.who[0]) + ' &middot; ' + esc(d.who[1]) + '</p><h3>' + esc(d.title) + '</h3><ol>'
+        + d.info.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'
+        + (nx ? '<button type="button" class="pe-next" data-next="' + nx[1] + '">Next step: ' + esc(PV[nx[1]].title) + ' &rarr;</button>' : '')
+        + (d.empty ? '<p class="pe-n">' + esc(d.empty) + '</p>' : '') + '</div></div>';
+      var nb = body.querySelector('.pe-next'); if (nb) nb.addEventListener('click', function(){ window.tnOpenStep(nb.getAttribute('data-next')); }); }
+    if (window.tnCanvas) tnCanvas.reveal(card, pv.offsetWidth);
+    if (!wasOn) setTimeout(function(){ tT.focus({preventScroll:true}); }, 60);
+  }
+  function close(silent){
+    if (!pv.classList.contains('on')) return;
+    pv.classList.remove('on'); body.innerHTML = '';
+    if (window.tnCanvas) tnCanvas.reveal(null, 0);
+    if (cur) cur.classList.remove('pv-open');
+    var back = cur; cur = null;
+    if (!silent && back) back.focus({preventScroll:true});
+  }
+  cv.addEventListener('click', function(e){
+    if (e.target.closest('a[href]')) return;
+    setTimeout(function(){ var s = cv.querySelector('.nd.is-sel'); if (s && PV[s.id]) open(s.id); else close(true); }, 0);
+  });
+  cv.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute && e.target.hasAttribute('data-pv')){ e.preventDefault(); e.target.click(); }
+  });
+  pv.querySelector('.pv-x').addEventListener('click', function(){
+    var c = cur; close(); if (c && c.classList.contains('is-sel')) c.click();
+    if (c) c.focus({preventScroll:true});
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pv.classList.contains('on')){ var c = cur; close(); if (c) c.focus({preventScroll:true}); } });
+  window.addEventListener('resize', fit);
+  window.tnOpenStep = function(id){ var el = document.getElementById(id); if (el) el.click(); };
+})();
+</script>
 </body></html>

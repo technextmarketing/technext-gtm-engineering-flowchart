@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,"><title>Get your Sales Engine quotation | TechNext (sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* SAMPLE 22 Dec 2026: GTM engineering "Sales Engine" buying flow, 8 steps, in the booking page v2 look
+   (samples/booking-ai-quote + tn-booking-v2.extra.css). Nothing is sent to Odoo. Desktop review only.
+   Prices are placeholders: TechNext quotes per client, no fixed price. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --faint:#C2BFCC; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --amber-050:#FDF6E9; --ok:#137A4A; --ok-050:#F1F9F4; --green:#1E9E5A; --odoo:#714B67;
+  --shadow:0 2px 6px rgba(31,31,61,.05),0 24px 48px -30px rgba(31,31,61,.32);
+  --shadow-blue:0 12px 28px -12px rgba(49,103,202,.55);
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--body);background:#fff;-webkit-font-smoothing:antialiased;min-height:100vh;min-width:1280px;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
+::selection{background:var(--blue-100);color:var(--ink)}
+h1,h2,h3,h4{text-wrap:balance}
+.wrap{width:100%;max-width:1216px;margin:0 auto;padding:0 32px}
+
+/* top bar (same place and look as the live site's amber deadline bar): sample note, review only */
+.smp{background:var(--amber-050);border-bottom:1px solid #F0DDB4;font:500 13.5px/1.3 var(--font);color:var(--ink)}
+.smp .wrap{display:flex;align-items:center;gap:12px;height:44px}
+.smp b{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#7A4D00;color:#fff;font:700 11.5px/1 var(--font);letter-spacing:.02em}
+.smp b svg{width:13px;height:13px}
+.smp span{color:var(--muted)}
+.smp em{margin-left:auto;font-style:normal;font-weight:600;color:var(--ink)}
+
+/* site header (technext.asia) */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;height:74px;gap:24px}
+.hdr .logo{display:block;width:166px;height:auto}
+.hdr nav{display:flex;gap:34px;margin:0 auto}
+.hdr nav a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font:500 16px/1 var(--font);color:var(--ink)}
+.hdr nav a svg{width:15px;height:15px;color:var(--muted)}
+.hdr nav a:hover{color:var(--blue)}
+.hbtn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font:700 15.5px/1 var(--display);letter-spacing:-.01em;box-shadow:var(--shadow-blue);transition:background .2s}
+.hbtn:hover{background:var(--blue-700)}
+.hbtn svg{width:19px;height:19px}
+
+/* hero: light grid + blue glow, breadcrumb, big headline (changes per step), dot stepper */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#F5F8FE 0%,#FBFCFF 70%,#fff 100%);border-bottom:1px solid #EEF1F8}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(49,103,202,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(49,103,202,.055) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 70%,transparent 100%)}
+.hero::after{content:"";position:absolute;width:620px;height:620px;right:-120px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(111,160,245,.38),rgba(111,160,245,0) 68%);filter:blur(10px);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-60px,40px) scale(1.08)}}
+.hero .wrap{position:relative;z-index:1;padding-top:34px;padding-bottom:34px}
+.crumb{display:flex;align-items:center;gap:10px;margin:0 0 20px;font:500 14px/1 var(--font);color:var(--body)}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--blue)}
+.crumb i{color:var(--faint);font-style:normal}
+.crumb b{font-weight:500;color:var(--muted)}
+.hk{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.hk .tag{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:999px;background:var(--blue-700);color:#fff;font:700 13px/1 var(--display)}
+.hk .tag svg{width:14px;height:14px}
+.hk .k{font:700 12.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hero h1{max-width:980px;margin:0 0 14px;font:800 3.25rem/1.06 var(--display);letter-spacing:-.04em;color:var(--ink)}
+.hero h1 .hl{color:var(--blue)}
+.hero .lede{max-width:760px;margin:0;font-size:18px;line-height:1.6;color:var(--body)}
+.hero .lede b{color:var(--ink);font-weight:600}
+.hero.swap h1,.hero.swap .lede{animation:rise .5s var(--out) both}
+.hero.swap .lede{animation-delay:.06s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+/* stepper (live site's day stepper: rings on a line, small caps label, bold name) */
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.steps li{position:relative}
+.steps li::before{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps li.done::before{background:var(--blue)}
+.steps button{display:block;text-align:left;cursor:default;position:relative;z-index:1;padding-right:10px}
+.steps button.can{cursor:pointer}
+.steps i{display:grid;place-items:center;width:44px;height:44px;margin:0 0 12px;border-radius:50%;border:2px dashed #B9CCEF;background:#fff;font:700 15px/1 var(--display);font-style:normal;color:var(--blue-300);transition:all .3s var(--out)}
+.steps i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.steps li.done i{border:0;background:var(--blue);box-shadow:0 6px 14px -8px rgba(49,103,202,.8)}
+.steps li.cur i{border:2px solid var(--blue);color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12)}
+.steps small{display:block;font:700 11.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.steps b{display:block;font:700 15.5px/1.2 var(--display);color:var(--faint);letter-spacing:-.01em}
+.steps li.done b{color:var(--ink)}
+.steps li.cur small{color:var(--blue)}
+.steps li.cur b{color:var(--blue-700)}
+.steps button.can:hover b{color:var(--blue)}
+
+/* steps on the open page, no card frame */
+.flow{flex:1;padding:40px 0 64px}
+.st{display:none}
+.st.on{display:block;animation:rise .5s var(--out) both}
+.narrow{max-width:860px}
+.kwin{display:grid;grid-template-columns:minmax(0,1fr) 360px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(31,31,61,.05),0 24px 48px -36px rgba(31,31,61,.3);overflow:hidden}
+.kwin .cal{padding:26px 28px}
+.kwin .times{padding:26px 28px;border-left:1px solid var(--line);background:var(--alt);display:flex;flex-direction:column}
+.ico{width:20px;height:20px;flex:none;color:var(--blue);overflow:visible}
+.ico path,.ico rect,.ico circle,.ico polyline{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sec-h{margin:0 0 6px;font:800 1.6rem/1.2 var(--display);letter-spacing:-.025em;color:var(--ink)}
+.sec-h .hl{color:var(--blue)}
+.sec-k{margin:0 0 10px;font:700 12.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+
+/* CTA band (live site) */
+.band{padding:0 0 64px}
+.band .in{position:relative;overflow:hidden;display:flex;align-items:center;gap:40px;padding:52px 56px;border-radius:22px;color:#fff;
+  background:radial-gradient(circle at 88% 20%,rgba(96,140,230,.75),rgba(96,140,230,0) 45%),linear-gradient(120deg,#1C1F47 0%,#22306B 55%,#2B4FA3 100%);box-shadow:0 30px 60px -40px rgba(31,35,80,.8)}
+.band .in::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.band h2{position:relative;margin:0 0 12px;font:800 2.3rem/1.08 var(--display);letter-spacing:-.035em;color:#fff}
+.band p{position:relative;margin:0;max-width:580px;font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.86)}
+.band .bb{position:relative;margin-left:auto;display:flex;flex-direction:column;gap:12px;flex:none}
+.band .b1{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:10px;background:#fff;color:var(--blue);text-decoration:none;font:700 16px/1 var(--display)}
+.band .b2{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 26px;border-radius:10px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font:700 16px/1 var(--display)}
+.band svg{width:18px;height:18px}
+.band.off{display:none}
+
+/* site footer */
+.ftr{border-top:1px solid var(--line);background:#fff}
+.ftr .wrap{display:flex;align-items:center;gap:24px;padding-top:24px;padding-bottom:8px;font-size:15px;color:var(--body)}
+.ftr nav{margin-left:auto;display:flex;gap:26px}
+.ftr nav a{text-decoration:none}
+.ftr nav a:hover{color:var(--blue)}
+.ftr .legal{display:block;padding-top:4px;padding-bottom:24px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+/* step headings */
+.st h2{font:800 1.6rem/1.2 var(--display);color:var(--ink);letter-spacing:-.025em;margin:0 0 6px}
+.st h2 span{color:var(--blue)}
+.sub{margin:0 0 22px;font-size:15px;line-height:1.55}
+.sub b{color:var(--ink);font-weight:600}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 0}
+.foot .hint{font-size:13px;color:var(--muted)}
+.btn{height:46px;padding:0 20px;border-radius:12px;font:600 15px/1 var(--font);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s,transform .2s var(--out),opacity .2s;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--alt)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:var(--shadow-blue)}
+.btn.primary:hover{background:var(--blue-700)}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;background:var(--blue)}
+.btn.line{border:1px solid var(--line);height:40px;padding:0 14px;font-size:14px;color:var(--ink);background:var(--paper)}
+.btn.line:hover{border-color:var(--blue);color:var(--blue)}
+.btn svg{width:18px;height:18px}
+.btn.line svg{width:16px;height:16px}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.when{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px;padding:12px 16px;border-radius:12px;background:var(--blue-050)}
+.when p{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
+.when span{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+.when strong{font-weight:700}
+.change{font:600 14px/1 var(--font);color:var(--blue);padding:8px 10px;border-radius:8px}
+.change:hover{background:var(--paper)}
+.pill{display:inline-flex;align-items:center;gap:5px;font:700 10.5px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.p-smp{background:var(--amber-050);color:var(--amber);border:1px solid #F0DDB4}
+.p-odoo{background:#F6F0F4;color:var(--odoo);border:1px solid #E6D6E1}
+.ph{color:var(--muted);font-weight:600;letter-spacing:.02em}
+
+/* ---------- step 1: plans ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{position:relative;display:flex;flex-direction:column;text-align:left;padding:20px 18px 18px;border:1px solid var(--line);border-radius:16px;background:var(--paper);
+  box-shadow:0 1px 2px rgba(31,31,61,.06),0 8px 24px -18px rgba(31,31,61,.25);transition:transform .25s var(--out),border-color .2s,box-shadow .25s}
+.plan:hover{transform:translateY(-3px);border-color:var(--blue-300);box-shadow:0 18px 30px -20px rgba(49,103,202,.6)}
+.plan.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-050),var(--shadow-blue);transform:none}
+.plan .k{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font:700 12px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .25s var(--out)}
+.plan .rd svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.9,.5,1)}
+.plan.sel .rd{border-color:var(--blue);background:var(--blue)}
+.plan.sel .rd svg{transform:none}
+.plan h3{font:800 1.15rem/1.25 var(--display);color:var(--ink);letter-spacing:-.01em;margin:0 0 6px}
+.plan .fit{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--body)}
+.plan ul{list-style:none;margin:0 0 16px;padding:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:9px}
+.plan li{display:flex;gap:9px;font:500 13.5px/1.4 var(--font);color:var(--ink)}
+.plan li svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.plan .pr{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--alt);border:1px solid var(--line)}
+.plan .pr small{display:block;font:600 11.5px/1.2 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.plan .pr b{display:block;font:700 14.5px/1.3 var(--display);color:var(--ink)}
+.plan .pr span{display:block;margin-top:3px;font-size:12.5px;color:var(--body)}
+.plan.sel .pr{background:var(--blue-050);border-color:#C9D9F4}
+.goal{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--blue-050)}
+.goal svg{width:26px;height:26px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.goal p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.goal p b{font-weight:700}
+.goal .pill{margin-left:auto}
+
+
+/* step 1 extras: what every plan includes + FAQ (live lander pattern) */
+.incl{margin:56px 0 0}
+.incl-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:22px 0 0}
+.incl-g div{padding-top:18px;border-top:2px solid var(--blue-100)}
+.incl-g svg{width:30px;height:30px;margin:0 0 12px;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.motion .st.on .incl-g svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--out) .2s forwards}
+.incl-g b{display:block;margin:0 0 6px;font:700 16.5px/1.3 var(--display);color:var(--ink)}
+.incl-g span{display:block;font-size:14.5px;line-height:1.55}
+.faq{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;margin:64px 0 0}
+.faq h2{margin:0 0 12px;font:800 2.1rem/1.08 var(--display);letter-spacing:-.035em;color:var(--ink)}
+.faq h2 .hl{color:var(--blue)}
+.faq > div > p{margin:0;font-size:15.5px;line-height:1.6}
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa details{border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.qa details[open]{border-color:var(--blue-100);box-shadow:0 14px 30px -26px rgba(49,103,202,.7)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;list-style:none;font:700 16px/1.35 var(--display);color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233167CA' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .3s var(--out)}
+.qa details[open] summary::after{transform:rotate(180deg)}
+.qa details p{margin:0;padding:0 22px 18px;font-size:15px;line-height:1.6}
+
+/* ---------- step 2: options ---------- */
+.grp{margin:0 0 20px}
+.grp > p{margin:0 0 9px;font:600 14px/1.3 var(--font);color:var(--ink)}
+.grp > p i{font-style:normal;font-weight:500;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tier{display:flex;gap:12px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:border-color .2s,box-shadow .2s,background .2s}
+.tier:hover{border-color:var(--blue-300)}
+.tier[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-050);box-shadow:0 0 0 3px var(--blue-050)}
+.tier .rd{width:20px;height:20px;flex:none;margin-top:1px;border-radius:50%;border:2px solid var(--line);background:#fff;transition:all .2s}
+.tier[aria-pressed="true"] .rd{border:6px solid var(--blue)}
+.tier b{display:block;font:700 15px/1.3 var(--display);color:var(--ink);margin:0 0 3px}
+.tier span{display:block;font-size:13px;line-height:1.45;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:36px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:600 13px/1.25 var(--font);color:var(--ink);text-align:left;
+  transition:border-color .2s,color .2s,background-color .2s,transform .2s var(--out)}
+.opt:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{background:var(--blue-050);border-color:var(--blue);color:var(--blue)}
+.opt[aria-pressed="true"]::before{content:"\2713\00a0"}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--alt);border:1px solid var(--line)}
+.seg button{padding:8px 14px;border-radius:7px;font:600 13px/1 var(--font);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(31,31,61,.12)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+
+/* fields (booking v2) */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.fields .wide{grid-column:1 / -1}
+label{display:block;font:600 14px/1.3 var(--font);color:var(--ink);margin:0 0 7px}
+label i{font-style:normal;color:var(--muted);font-weight:500}
+label b{color:#D93A30;font-weight:600}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background-color:var(--paper);padding:12px 14px;font:500 15px/1.4 var(--font);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea{min-height:84px;resize:vertical}
+select{appearance:none;padding-right:38px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2377778F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat;cursor:pointer}
+select:invalid{color:var(--faint)}
+select option{color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-050)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+.err{grid-column:1 / -1;margin:0;color:#D93A30;font-size:14px}
+.err:empty{display:none}
+[aria-invalid="true"]{border-color:#D93A30!important}
+/* once a field is right, the red * spins away and a green check badge pops in; the field turns green (v2, 18 Dec 2026) */
+.fields label b{display:inline-block;max-width:1em;overflow:hidden;vertical-align:top;transform-origin:center;
+  transition:transform .4s cubic-bezier(.5,-0.6,.6,1),opacity .3s ease .05s,max-width .25s ease .3s,margin .25s ease .3s}
+.fields label.ok b{transform:scale(1.9) rotate(270deg);opacity:0;max-width:0;margin:0}
+.fields label::after{content:"";display:inline-block;width:0;height:17px;margin-left:0;vertical-align:-3px;border-radius:50%;
+  background:#1E9E5A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+  transform:scale(0) rotate(-180deg);transition:transform .45s cubic-bezier(.34,1.9,.5,1) .28s,width .2s ease .25s,margin .2s ease .25s}
+.fields label.ok::after{width:17px;margin-left:6px;transform:none}
+.fields .is-ok{border-color:#1E9E5A!important;box-shadow:none!important;transition:border-color .3s ease .3s}
+.cfnote{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* sending + received (step 3) */
+.build{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-direction:column;gap:12px}
+.build li{display:flex;align-items:center;gap:10px;font:500 15px/1.3 var(--font);color:var(--muted);transition:color .3s}
+.build li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.build li.run::before{border-color:var(--blue-100);border-top-color:var(--blue);animation:spin .8s linear infinite}
+.build li.ok{color:var(--ink)}
+.build li.ok::before{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+@keyframes spin{to{transform:rotate(360deg)}}
+.send-box{padding:6px 0 0}
+.recv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.okh{display:flex;gap:16px;align-items:flex-start;margin:0 0 16px}
+.okh svg{width:44px;height:44px;flex:none;color:var(--ok)}
+.okh svg *{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.motion .okh svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--out) .1s forwards}
+.motion .okh svg polyline{animation-delay:.45s}
+.okh h2{margin:2px 0 6px}
+.okh p{margin:0;font-size:15px;line-height:1.6}
+.nx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:14px}
+.nx-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;font-size:14px;line-height:1.45;color:var(--ink)}
+.nx-list li + li{border-top:1px solid var(--line)}
+.nx-list li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-050);color:var(--blue);font:700 12px/1 var(--font);font-style:normal}
+.nx-list li small{display:block;color:var(--muted);font-size:12.5px}
+/* Odoo CRM kanban card (what the team sees) */
+.crm{border:1.5px dashed #9BD1B3;background:var(--ok-050);border-radius:14px;padding:14px}
+.crm .k{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.oi{width:18px;height:18px;flex:none;background:center/contain no-repeat}
+.oi-crm{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNDUuODczIDljMy41Mi4wNDEgNS41MDQgNC40NzQgMy4wMTMgNi45NjRsLTguNDI0IDguNDE5TDM2LjUgMjcgMjUgOWgyMC44NzNaTTEwLjk0NiAyNS43OWEzLjk3MiAzLjk3MiAwIDAgMCAwIDUuNjE4bDguNDMzIDguNDNhMy45NzcgMy45NzcgMCAwIDAgNS42MjMgMEwyMy41IDM2IDE1IDI3bC00LjA1NS0xLjIxMloiIGZpbGw9IiM5ODUxODQiLz48cGF0aCBkPSJNMS4xMTQgMTUuOTY0Qy0xLjM3NyAxMy40NzQuNjA4IDkuMDQxIDQuMTI4IDlIMjVsMTUuNDYxIDE1LjM4M2EzLjk3MiAzLjk3MiAwIDAgMSAwIDUuNjJsLTkuODQgOS44MzNhMy45NzcgMy45NzcgMCAwIDEtNS42MjEgMEwxLjExNCAxNS45NjRaIiBmaWxsPSIjMUFEM0JCIi8+PHBhdGggZD0iTTI1IDM5LjgzN2EzLjk3MiAzLjk3MiAwIDAgMCAwLTUuNjJsLTguNDM0LTguNDI4YTMuOTc3IDMuOTc3IDAgMCAwLTUuNjIzIDBMMjUgMzkuODM3Wm0tNy4zOC0yMy41MzFMMjUgOWw5LjEzNiA5LjA2MmE1Ljk2NiA1Ljk2NiAwIDAgMC04LjQzMyAwbC0zLjE2MyAzLjE2YTMuNDggMy40OCAwIDAgMS00LjkyIDAgMy40NzUgMy40NzUgMCAwIDEgMC00LjkxNloiIGZpbGw9IiMwMDVFN0EiLz48L3N2Zz4NCg==")}
+.oi-sale{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNCAyNWE0IDQgMCAwIDEgNC00aDd2MjVINFYyNVoiIGZpbGw9IiM5ODUxODQiLz48cGF0aCBkPSJNMjYgOGMwLTIuMjEgMS44NzYtNCA0LjE5LTRINDZ2MzhjMCAyLjIxLTEuODc2IDQtNC4xOSA0SDI2VjhaIiBmaWxsPSIjRkJCOTQ1Ii8+PHBhdGggZD0iTTE1IDE3LjA2N0MxNSAxNC44MjEgMTYuODc2IDEzIDE5LjE5IDEzSDM1djI4LjkzM0MzNSA0NC4xNzkgMzMuMTI0IDQ2IDMwLjgxIDQ2SDE1VjE3LjA2N1oiIGZpbGw9IiNGQzg2OEIiLz48cGF0aCBkPSJNMjYgNDZoNC44MWMyLjMxNCAwIDQuMTktMS44MjEgNC4xOS00LjA2N1YxM2gtOXYzM1oiIGZpbGw9IiNGODYxMjYiLz48cGF0aCBkPSJtMTUgNDYgNC45OTUtLjAwMkE0LjAwNSA0LjAwNSAwIDAgMCAyNCA0MS45OTVWMjFoLTl2MjVaIiBmaWxsPSIjOTYyQjQ4Ii8+PC9zdmc+DQo=")}
+.kb{background:#fff;border:1px solid var(--line);border-left:3px solid var(--odoo);border-radius:6px;padding:10px 12px;box-shadow:0 1px 2px rgba(31,31,61,.06)}
+.kb b{display:block;font:700 13.5px/1.3 var(--font);color:var(--ink)}
+.kb > span{display:block;font-size:12.5px;color:var(--body);margin-top:2px}
+.kb .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.kb .tags em{font-style:normal;font:600 11px/1 var(--font);padding:4px 7px;border-radius:999px;background:#E9F3FF;color:#1E4691}
+.kb .tags em.g{background:#E5F5EC;color:var(--ok)}
+.kb .row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:12px;color:var(--muted)}
+.kb .stars{color:#F3B204;letter-spacing:1px}
+.crm .ft{margin:10px 0 0;font-size:12px;line-height:1.45;color:var(--body)}
+
+/* ---------- step 4: Odoo portal quotation ---------- */
+.portal{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
+.p-side{position:sticky;top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper)}
+.p-side .tot{margin:0 0 2px;font-size:12.5px;color:var(--muted)}
+.p-side .big{margin:0 0 14px;font:800 1.5rem/1.1 var(--display);color:var(--ink)}
+.p-side .btn{width:100%}
+.p-side .btn + .btn{margin-top:8px}
+.p-side hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.p-side dl{margin:0;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.p-side dt{color:var(--muted);font-size:12px}
+.p-side dd{margin:1px 0 0;color:var(--ink);font-weight:600}
+.doc{border:1px solid var(--line);border-radius:14px;padding:24px 26px;background:var(--paper);box-shadow:0 1px 2px rgba(31,31,61,.05)}
+.q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 20px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+.q-top img{width:124px;height:auto;display:block}
+.q-top p{margin:0;text-align:right;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.q-top b{color:var(--ink);font-weight:700}
+.doc h3{font:800 1.45rem/1.2 var(--display);color:var(--ink);letter-spacing:-.015em;margin:0 0 14px}
+.q-det{display:grid;grid-template-columns:1fr 1.5fr .9fr;gap:12px 18px;margin:0 0 16px;padding:14px 16px;border-radius:12px;background:var(--alt);border:1px solid var(--line)}
+.q-det dt{font-size:12px;color:var(--muted)}
+.q-det dd{margin:3px 0 0;font:600 13.5px/1.35 var(--font);color:var(--ink);overflow-wrap:anywhere}
+.q-lines{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.q-lines th{background:var(--blue-100);color:var(--ink);font:700 12px/1.2 var(--font);padding:9px 10px;text-align:right;white-space:nowrap}
+.q-lines th:first-child{text-align:left;border-radius:8px 0 0 8px}
+.q-lines th:last-child{border-radius:0 8px 8px 0}
+.q-lines td{padding:11px 10px;vertical-align:top;text-align:right;font-size:13.5px;line-height:1.4;color:var(--ink);border-bottom:1px solid var(--line)}
+.q-lines td:first-child{text-align:left}
+.q-lines tr.sec td{color:var(--blue);font:700 13px/1.3 var(--font);border-bottom:0;padding-top:16px}
+.q-lines .ln strong{display:block;font-weight:700}
+.q-lines .ln small{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:var(--muted)}
+.q-lines td.a,.q-lines td.ph,.q-lines td.u{white-space:nowrap}
+.q-det dd small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.q-tot{display:grid;grid-template-columns:1fr auto;gap:7px 24px;max-width:330px;margin:12px 0 0 auto;padding:0 10px;font-size:13.5px;color:var(--body)}
+.q-tot dt{text-align:right}
+.q-tot dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.q-total{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0 0;padding:14px 18px;border-radius:12px;background:var(--blue-050)}
+.q-total p{margin:0;font:700 15.5px/1.3 var(--display);color:var(--ink)}
+.q-total small{display:block;margin-top:3px;font:500 12px/1.4 var(--font);color:var(--body)}
+.q-total strong{font:800 1.4rem/1 var(--display);color:var(--ink);white-space:nowrap}
+.q-terms{margin:16px 0 0;padding:0 0 0 18px;font-size:12.5px;line-height:1.6;color:var(--body)}
+.sign{margin:20px 0 0;padding:18px;border:1.5px dashed var(--blue-300);border-radius:14px;scroll-margin-top:20px}
+.sign h4{font:800 1.1rem/1.2 var(--display);color:var(--ink);margin:0 0 4px}
+.sign > p{margin:0 0 14px;font-size:13.5px;color:var(--body)}
+.sg-row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.sg-pad{position:relative;border:1px solid var(--line);border-radius:12px;background:#FCFCFE;height:126px;overflow:hidden}
+.sg-pad canvas{display:block;width:100%;height:100%;touch-action:none}
+.sg-pad::after{content:"";position:absolute;left:18px;right:18px;bottom:30px;border-top:1px dashed var(--faint);pointer-events:none}
+.sg-pad .x{position:absolute;left:10px;bottom:24px;font:700 14px/1 var(--font);color:var(--faint);pointer-events:none}
+.sg-tabs{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px}
+.sg-tabs .seg button{padding:6px 10px;font-size:12px}
+.sg-clear{font:600 12.5px/1 var(--font);color:var(--blue)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font:500 13.5px/1.45 var(--font);color:var(--ink);cursor:pointer}
+.chk input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--blue);padding:0}
+.signed{display:none;align-items:center;gap:12px;margin:20px 0 0;padding:14px 18px;border-radius:14px;background:var(--ok-050);border:1px solid #BFE3CF;color:var(--ink);font-size:14.5px;line-height:1.45}
+.signed svg{width:26px;height:26px;flex:none;color:var(--ok)}
+.signed svg *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.signed .sig{margin-left:auto;white-space:nowrap;font:400 24px/1 "Segoe Script","Brush Script MT","Lucida Handwriting",cursive;color:var(--blue-700)}
+.is-signed .sign{display:none}
+.is-signed .signed{display:flex}
+.stamp{display:none;position:absolute;top:20px;right:22px;rotate:-8deg;padding:4px 10px;border:2px solid var(--ok);border-radius:6px;color:var(--ok);font:800 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;background:#fff}
+.is-signed .stamp{display:block;animation:stampIn .5s cubic-bezier(.34,1.6,.5,1) both}
+@keyframes stampIn{from{opacity:0;transform:scale(2.2)}}
+.doc{position:relative}
+
+/* ---------- step 5: pay ---------- */
+.due{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:14px 18px;border-radius:14px;border:1px solid var(--line)}
+.due p{margin:0;font-size:14px;color:var(--body)}
+.due p b{display:block;font:700 15.5px/1.3 var(--display);color:var(--ink);margin-bottom:2px}
+.due strong{font:800 1.5rem/1 var(--display);color:var(--ink);white-space:nowrap}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.way{display:flex;flex-direction:column;text-align:left;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--paper);transition:border-color .2s,box-shadow .25s,transform .25s var(--out)}
+.way:hover{border-color:var(--blue-300);transform:translateY(-2px)}
+.way[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-050),var(--shadow-blue);transform:none}
+.way .hd{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.way .hd svg{width:26px;height:26px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.way .hd b{font:800 1.1rem/1.2 var(--display);color:var(--ink)}
+.way .hd .rd{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);transition:all .2s}
+.way[aria-pressed="true"] .hd .rd{border:6px solid var(--blue)}
+.way p{margin:0 0 10px;font-size:13.5px;line-height:1.5}
+.way .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.way .tags span{font:600 12px/1 var(--font);padding:6px 9px;border-radius:8px;background:var(--alt);border:1px solid var(--line);color:var(--ink)}
+.pbox{display:none;margin:16px 0 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--alt)}
+.pbox.on{display:block;animation:rise .45s var(--out) both}
+.pbox h4{font:800 1.05rem/1.2 var(--display);color:var(--ink);margin:0 0 12px}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.mth{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:600 14px/1.2 var(--font);color:var(--ink)}
+.mth[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-050)}
+.mth i{width:30px;height:20px;border-radius:4px;flex:none;display:grid;place-items:center;font:800 8px/1 var(--font);font-style:normal;color:#fff;letter-spacing:.02em}
+.pro{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:0 0 14px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.pro dt{font-size:12px;color:var(--muted)}
+.pro dd{margin:3px 0 0;font:600 14px/1.35 var(--font);color:var(--ink)}
+.pbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pnote{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.paid{display:none;align-items:center;gap:14px;margin:16px 0 0;padding:16px 18px;border-radius:14px;background:var(--ok-050);border:1px solid #BFE3CF}
+.paid.on{display:flex;animation:rise .45s var(--out) both}
+.paid svg{width:30px;height:30px;flex:none;color:var(--ok)}
+.paid svg *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.paid p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.paid p b{display:block;font:700 15.5px/1.3 var(--display)}
+.spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+
+/* ---------- step 6: kick-off calendar + times (booking v2) ---------- */
+.cal-title{display:flex;align-items:center;gap:10px;height:36px;margin:0 0 14px;font:800 1.5rem/1.2 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.cal-title svg{width:24px;height:24px;flex:none;color:var(--blue)}
+.cal-head{display:flex;align-items:center;gap:8px;height:48px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.cal-head h3{font:800 1.15rem/1 var(--display);color:var(--ink);margin:0 auto 0 0;letter-spacing:-.02em;white-space:nowrap}
+.open-days{display:inline-flex;align-items:center;height:26px;font:600 12px/1 var(--font);color:var(--blue);padding:0 10px 0 22px;border-radius:999px;
+  background:radial-gradient(circle at 12px 50%,var(--blue) 3px,transparent 3.5px),var(--blue-050);margin-right:4px;white-space:nowrap}
+.mnav{display:flex;gap:8px}
+.mnav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);transition:border-color .2s,color .2s}
+.mnav button:hover:not(:disabled){border-color:var(--blue-300);color:var(--blue)}
+.mnav button:disabled{opacity:.35;cursor:default}
+.mnav svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.grid > *{padding:3px}
+.dow{height:40px;display:grid;place-items:center;font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.day{margin:0 auto;width:52px;max-width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:0;border-radius:12px;border:1px solid transparent;
+  font:500 15px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--faint);background:transparent;position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,color .2s,border-color .2s}
+.day.on{color:var(--ink);background:var(--paper);border-color:var(--blue-100);font-weight:700;cursor:pointer;padding-bottom:6px;box-shadow:0 1px 2px rgba(31,31,61,.06),0 8px 24px -18px rgba(31,31,61,.25)}
+.day.on::after{content:"";position:absolute;bottom:8px;left:50%;height:4px;width:calc(var(--n,1) * 6px);transform:translateX(-50%);
+  background:radial-gradient(circle,var(--blue) 2px,transparent 2.2px) 0 50%/6px 4px repeat-x}
+.day.on:hover{transform:translateY(-2px);border-color:var(--blue-300);color:var(--blue);box-shadow:0 12px 20px -14px rgba(49,103,202,.7)}
+.day.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--blue);clip-path:circle(0% at 50% 50%);transition:clip-path .45s var(--out)}
+.day.sel,.day.sel:hover{color:#fff;border-color:transparent;transform:none;box-shadow:var(--shadow-blue)}
+.day.sel::before{clip-path:circle(75% at 50% 50%)}
+.day.sel::after{background-image:radial-gradient(circle,#fff 2px,transparent 2.2px)}
+.day.today:not(.on){color:var(--blue);font-weight:700}
+.day.today:not(.on)::after{content:"";position:absolute;bottom:9px;left:50%;width:14px;height:2px;margin-left:-7px;border-radius:1px;background:var(--blue)}
+.day.hol{color:var(--amber)!important;background:#FDF6E9;box-shadow:inset 0 0 0 1px #F0DDB4}
+@keyframes tnbPop{from{opacity:0;transform:scale(.82)}}
+.motion .day.on.wave{animation:tnbPop .5s var(--out) backwards;animation-delay:calc(var(--d,0) * 35ms + .1s)}
+.t-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;height:36px}
+.t-head h3{font:700 1.05rem/1 var(--display);color:var(--ink);margin:0}
+.t-head h3 span{color:var(--muted);font-weight:500}
+.t-head .seg button{padding:5px 9px;font-size:12px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px}
+.tb{position:relative;overflow:hidden;isolation:isolate;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);
+  font:700 14.5px/1 var(--font);font-variant-numeric:tabular-nums;padding:0 10px 0 28px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 2px rgba(31,31,61,.06),0 8px 24px -18px rgba(31,31,61,.25);transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s,box-shadow .2s}
+.tb::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#21B799;box-shadow:0 0 0 3px rgba(33,183,153,.16);transition:background .2s,box-shadow .2s}
+.tb::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);clip-path:inset(0 100% 0 0);transition:clip-path .35s var(--out)}
+.tb:hover,.tb:focus-visible,.tb.is-picking{transform:translateY(-2px);border-color:var(--blue);color:#fff;box-shadow:var(--shadow-blue)}
+.tb:hover::after,.tb:focus-visible::after,.tb.is-picking::after{clip-path:inset(0 0 0 0)}
+.tb:hover::before,.tb:focus-visible::before,.tb.is-picking::before{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+@keyframes tnbSlot{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+.motion .slots.fresh .tb{animation:tnbSlot .45s var(--out) backwards}
+.empty{grid-column:1 / -1;margin:24px 0 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}
+.kmeta{list-style:none;margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--alt);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font:500 13.5px/1.35 var(--font);color:var(--ink)}
+.kmeta li{display:flex;gap:10px;align-items:center}
+.kmeta svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.times .back{margin-top:auto;padding-top:18px}
+.times .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- step 7: discussion ---------- */
+.agenda{list-style:none;margin:0 0 18px;padding:0;counter-reset:a;border:1px solid var(--line);border-radius:16px}
+.agenda li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 18px}
+.agenda li + li{border-top:1px solid var(--line)}
+.agenda li::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font:700 13px/1 var(--font)}
+.agenda b{display:block;font:700 15px/1.3 var(--display);color:var(--ink);margin:0 0 3px}
+.agenda span{display:block;font-size:13.5px;line-height:1.5}
+.agenda em{font-style:normal;font:600 12px/1 var(--font);color:var(--muted);padding-top:4px;white-space:nowrap}
+.prep{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box .d-k{margin:0 0 10px}
+.d-k{margin:0 0 10px;font:700 12px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.box .chk{margin:8px 0 0}
+.box ul{margin:0;padding:0 0 0 18px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.box.res{background:var(--blue-050);border-color:#C9D9F4}
+
+/* ---------- step 8: done ---------- */
+.d-count{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 18px;border-radius:14px;background:var(--blue-050);margin:0 0 22px}
+.d-count p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 24px}
+.d-box{border:1px solid var(--line);border-radius:16px;padding:22px}
+.d-box h3{font:700 1.1rem/1.3 var(--display);color:var(--ink);margin:0 0 14px}
+.d-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.d-rows li{display:flex;align-items:flex-start;gap:12px;font:500 15px/1.4 var(--font);color:var(--ink)}
+.d-rows small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.d-rows .ico{margin-top:1px}
+.d-cal{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.d-k2{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.road{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative}
+.road li{position:relative;text-align:center;font:600 12.5px/1.3 var(--font);color:var(--ink);padding:0 4px}
+.road li::before{content:"";position:absolute;top:13px;left:-50%;right:50%;height:2px;background:var(--ok);z-index:0}
+.road li:first-child::before{display:none}
+.road li.nx::before{background:repeating-linear-gradient(90deg,var(--blue-300) 0 6px,transparent 6px 11px)}
+.road li i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;margin:0 auto 8px;border-radius:50%;background:var(--ok);color:#fff;font-style:normal}
+.road li i svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.road li.nx i{background:#fff;border:2px solid var(--blue);color:var(--blue);font:700 12px/1 var(--font)}
+.road li small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.d-change{margin:22px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.d-change a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* review strip under the card */
+.rv{display:flex;align-items:center;gap:8px;margin:28px 0 0;padding-top:18px;border-top:1px dashed var(--line);font:500 12.5px/1 var(--font);color:var(--muted)}
+.rv button{height:28px;min-width:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:#fff;font:600 12px/1 var(--font);color:var(--ink)}
+.rv button:hover{border-color:var(--blue);color:var(--blue)}
+.rv button[aria-current="step"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.toast{position:fixed;left:50%;bottom:26px;z-index:50;transform:translate(-50%,10px);padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font:600 13.5px/1.3 var(--font);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+html.embed .rv{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('motion');if(window.top!==window)document.documentElement.classList.add('embed')</script>
+
+<div class="smp"><div class="wrap"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>Sample</b>For review only. Nothing is sent to Odoo. <span>Amounts are placeholders (XX,XXX): each client gets their own quotation.</span><em id="smpStep"></em></div></div>
+
+<header class="hdr"><div class="wrap">
+  <a href="#" data-toast="Sample: goes to technext.asia"><img class="logo" src="assets/logo-horizontal.png" alt="TechNext" width="166" height="33"></a>
+  <nav aria-label="Main"><a href="#" data-toast="Sample: site menu">Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" data-toast="Sample: site menu">Resources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" data-toast="Sample: site menu">Company<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></nav>
+  <a class="hbtn" href="#" data-toast="Sample: opens the adviser booking page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Talk to an Adviser</a>
+</div></header>
+
+<section class="hero" id="hero"><div class="wrap">
+  <p class="crumb"><a href="#" data-toast="Sample: home page">Home</a><i>/</i><a href="#" data-toast="Sample: solutions">Solutions</a><i>/</i><a href="#" data-go="1">Sales Engine</a><i>/</i><b id="crumbNow"></b></p>
+  <div class="hk"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg>Sales Engine</span><span class="k" id="heroK"></span></div>
+  <h1 id="heroH" tabindex="-1"></h1>
+  <p class="lede" id="heroP"></p>
+  <ol class="steps" id="prog"></ol>
+</div></section>
+
+<main class="flow" id="bk" aria-label="Get your Sales Engine quotation"><div class="wrap">
+
+  <!-- 1 pricing page -->
+  <section class="st" data-s="1" aria-labelledby="h1s">
+    <div class="plans" id="plans"></div>
+    <div class="goal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>
+      <p><b>Trial goal: 20% lower cost per sales signal.</b> We track it with you in Odoo over the first 90 days. A target we work to, not a guarantee.</p><span class="pill p-smp">Proposed</span></div>
+    <div class="foot"><span class="hint" id="h1hint">Pick a plan to continue.</span>
+      <button type="button" class="btn primary" id="n1" disabled>Get my quotation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  
+    <div class="incl">
+      <p class="sec-k">In every plan</p>
+      <h2 class="sec-h">What you get, <span class="hl">whichever plan you pick.</span></h2>
+      <div class="incl-g">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3" pathLength="1"/><path d="M3.5 9h17M8 13h4M8 16.5h7" pathLength="1"/></svg><b>Your own Odoo CRM</b><span>Every lead, reply and deal in one place you own. If you already run Odoo, we work in yours.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" pathLength="1"/><path d="M12 7.5V12l3 2" pathLength="1"/></svg><b>Replies within 5 minutes</b><span>The Lead Desk answers new leads in office hours, Monday to Friday, 9 AM to 6 PM (Manila time).</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" pathLength="1"/></svg><b>A report you can read</b><span>Leads, replies, booked calls and cost per sales signal, sent on the date we agree at kick-off.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z" pathLength="1"/><path d="m8.8 12.2 2.3 2.3 4.2-4.5" pathLength="1"/></svg><b>One named team</b><span>Your TechNext delivery team runs it with you, and you see every step in the Odoo portal.</span></div>
+      </div>
+    </div>
+    <div class="faq">
+      <div><p class="sec-k">Questions</p><h2>Before you <span class="hl">pick a plan.</span></h2><p>Short answers to what buyers ask first. Anything else, ask your adviser on the kick-off call.</p></div>
+      <div class="qa">
+        <details open><summary>How much does it cost?</summary><p>Every plan is quoted for your business, so there is no fixed price on this page. Your Odoo quotation shows every line before you sign anything.</p></details>
+        <details><summary>Do I need Odoo already?</summary><p>No. If you have Odoo CRM we work in yours. If not, we set it up as part of the plan. Odoo subscription costs, if any, are billed by Odoo, not by TechNext.</p></details>
+        <details><summary>What is the 20% trial goal?</summary><p>A target to lower your cost per sales signal by 20% over the first 90 days, measured with you in Odoo from the numbers we take on the kick-off call. It is a goal we work to, not a guarantee.</p></details>
+        <details><summary>How do I pay?</summary><p>After you sign, pay the first amount online in the Odoo portal, or ask for a proforma invoice and pay by bank transfer. Work starts once the first payment is received.</p></details>
+        <details><summary>Can I change plan later?</summary><p>Yes. On Plan B you can move up or down a tier, or stop with 30 days&rsquo; notice. Plans A and C can add parts at any time through a new quotation.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 choices -->
+  <section class="st" data-s="2" aria-labelledby="h2s">
+    <div class="when"><p><span>Your plan</span><strong id="w2"></strong></p><button type="button" class="change" data-go="1">Change plan</button></div>
+    <div id="optBody"></div>
+    <div class="qgrid">
+      <div class="grp"><p>Where is your business?</p><div class="seg" id="mkt"><button type="button" data-v="PH" aria-pressed="true">Philippines</button><button type="button" data-v="SG" aria-pressed="false">Singapore</button></div></div>
+      <div class="grp"><p>Do you use Odoo today?</p><select id="qOdoo"><option>Yes, Odoo CRM</option><option>Yes, other Odoo apps</option><option>No, another CRM</option><option selected>No CRM yet</option></select></div>
+      <div class="grp"><p>New leads a month today</p><select id="qLeads"><option>Under 20</option><option selected>20 to 50</option><option>50 to 150</option><option>Over 150</option><option>Not sure</option></select></div>
+      <div class="grp"><p>When do you want to start?</p><select id="qStart"><option>Within 1 month</option><option selected>In 1 to 3 months</option><option>In 3 to 6 months</option></select></div>
+    </div>
+    <div class="foot"><button type="button" class="btn ghost" data-go="1">Back</button>
+      <button type="button" class="btn primary" id="n2">Continue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- 3 request (lead into Odoo CRM) -->
+  <section class="st" data-s="3" aria-labelledby="h3s">
+    <div id="reqForm" class="narrow">
+      <div class="when"><p><span>Your plan</span><strong id="w3"></strong></p><button type="button" class="change" data-go="2">Change options</button></div>
+      <p class="sub">All fields are required unless marked optional.</p>
+      <form id="f" novalidate>
+        <div class="fields">
+          <div><label for="e">Email <b>*</b></label><input id="e" type="email" autocomplete="email" placeholder="name@company.com" spellcheck="false" autocapitalize="off" required></div>
+          <div><label for="p">Mobile number <b>*</b></label><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +63 917 123 4567" maxlength="24" required></div>
+          <div><label for="n">Your name <b>*</b></label><input id="n" autocomplete="name" placeholder="e.g. Maria Santos" required></div>
+          <div><label for="c">Company name <b>*</b></label><input id="c" autocomplete="organization" placeholder="e.g. ABC Trading Inc." required></div>
+          <div><label for="w">Company website <b>*</b></label><input id="w" inputmode="url" autocomplete="url" placeholder="e.g. yourcompany.com" spellcheck="false" autocapitalize="off" required></div>
+          <div><label for="r">Your role <b>*</b></label><select id="r" required><option value="" disabled selected>Choose one</option><option>Owner or director</option><option>Sales or marketing head</option><option>Finance or operations</option><option>Other</option></select></div>
+          <div class="wide"><label for="m">Anything we should know? <i>(optional)</i></label><textarea id="m" maxlength="400" placeholder="e.g. we get leads from Facebook but follow-up is slow"></textarea></div>
+          <p class="err" id="err" role="alert"></p>
+        </div>
+        <div class="foot"><button type="button" class="btn ghost" data-go="2">Back</button>
+          <button type="submit" class="btn primary">Send my request<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </form>
+    </div>
+    <div id="reqSend" class="send-box narrow" hidden>
+      <h2>Sending your <span>request</span></h2>
+      <p class="sub">Please keep this page open.</p>
+      <ol class="build" id="build"><li>Saving your request in TechNext's Odoo CRM</li><li>Attaching your plan and options</li><li>Telling your TechNext adviser</li></ol>
+    </div>
+    <div id="reqDone" hidden>
+      <div class="recv">
+        <div>
+          <p class="sec-k">What happens next</p>
+          <ul class="nx-list">
+            <li><i>1</i><div>A TechNext adviser replies within 5 minutes<small>Monday to Friday, 9 AM to 6 PM (Manila time)</small></div></li>
+            <li><i>2</i><div>Your Odoo quotation arrives by email<small id="qMail"></small></div></li>
+            <li><i>3</i><div>Sign it online, pay, then book your kick-off<small>All in the same Odoo portal</small></div></li>
+          </ul>
+        </div>
+        <div class="crm"><p class="k"><span class="oi oi-crm"></span>What TechNext sees in Odoo CRM</p>
+          <div class="kb"><b id="kbT"></b><span id="kbC"></span><div class="tags" id="kbTags"></div><div class="row"><span class="stars">&#9733;&#9733;<span style="color:#D9D6DF">&#9733;</span></span><span>New &middot; today</span></div></div>
+          <p class="ft">Stage <b>New</b>, assigned to the Lead Desk. Plan, options and answers are on the lead.</p></div>
+      </div>
+      <div class="foot"><span class="hint">Demo: in real life this comes by email. Open it here.</span>
+        <button type="button" class="btn primary" data-go="4">Open my quotation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </section>
+
+  <!-- 4 sign the Odoo quotation (portal look) -->
+  <section class="st" data-s="4" aria-labelledby="h4s" id="s4">
+    <div class="portal">
+      <aside class="p-side">
+        <p class="tot">Total</p><p class="big ph" id="sTot"></p>
+        <button type="button" class="btn primary" id="toSign">Accept &amp; Sign</button>
+        <button type="button" class="btn line" data-toast="Demo: the PDF downloads from Odoo">Download PDF</button>
+        <hr>
+        <dl><div><dt>Quotation</dt><dd id="sNo"></dd></div><div><dt>Valid until</dt><dd id="sExp"></dd></div><div><dt>Your adviser</dt><dd>TechNext Sales Engine team</dd></div></dl>
+      </aside>
+      <div class="doc" id="doc">
+        <span class="stamp">Signed</span>
+        <div class="q-top"><img src="assets/logo-horizontal.png" alt="TechNext" width="124" height="25"><p><b>TechNext</b><br>Odoo partner &middot; Philippines and Singapore<br>sales engine quotation</p></div>
+        <h3 id="qH"></h3>
+        <dl class="q-det">
+          <div><dt>Customer</dt><dd id="qCus"></dd></div><div><dt>Contact</dt><dd id="qCon"></dd></div><div><dt>Quotation date</dt><dd id="qDate"></dd></div>
+          <div><dt>Plan</dt><dd id="qPlan"></dd></div><div><dt>Market</dt><dd id="qMkt"></dd></div><div><dt>Expiration</dt><dd id="qExp"></dd></div>
+        </dl>
+        <table class="q-lines"><thead><tr><th>Description</th><th>Quantity</th><th>Unit price</th><th>Amount</th></tr></thead><tbody id="qLines"></tbody></table>
+        <dl class="q-tot" id="qTot"></dl>
+        <div class="q-total"><p>Due now <small id="qDueTxt"></small></p><strong class="ph" id="qDue"></strong></div>
+        <ol class="q-terms"><li>Scope, timeline and first report date are agreed on the kick-off call.</li><li>Work starts once the first payment is received.</li><li id="qTerm3"></li></ol>
+        <div class="sign" id="sign">
+          <h4>Validate order</h4><p>By signing, you accept this quotation on behalf of <b id="sgCo"></b></p>
+          <div class="sg-row">
+            <div><label for="sgN">Full name</label><input id="sgN" autocomplete="name"><label class="chk"><input type="checkbox" id="sgA"> I have read and accept the terms of this quotation.</label></div>
+            <div><div class="sg-tabs"><div class="seg" id="sgMode"><button type="button" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-v="draw" aria-pressed="false">Draw</button></div><button type="button" class="sg-clear" id="sgClr">Clear</button></div>
+              <div class="sg-pad"><canvas id="sgC" width="600" height="252" aria-label="Signature"></canvas><span class="x">&#215;</span></div></div>
+          </div>
+          <div class="foot" style="margin-top:16px"><span class="hint">Signed in the Odoo portal. A copy comes by email.</span><button type="button" class="btn primary" id="sgGo" disabled>Accept &amp; Sign</button></div>
+        </div>
+        <div class="signed" id="signed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.4 2.9 2.9 5.6-6"/></svg><div><b id="sgWho"></b><br><span style="color:var(--muted);font-size:13px">Quotation accepted. Next: the first payment.</span></div><span class="sig" id="sgSig"></span></div>
+      </div>
+    </div>
+    <div class="foot"><button type="button" class="btn ghost" data-go="3">Back</button>
+      <button type="button" class="btn primary" id="n4" disabled>Continue to payment<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- 5 pay: directly online, or by proforma -->
+  <section class="st" data-s="5" aria-labelledby="h5s">
+    <div class="due"><p><b id="pDueH"></b><span id="pDueS"></span></p><strong class="ph" id="pDue"></strong></div>
+    <div class="ways">
+      <button type="button" class="way" data-w="direct" aria-pressed="false"><span class="hd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><b>Pay directly</b><span class="rd"></span></span>
+        <p>Pay online now in the Odoo portal. Your receipt and kick-off link come straight away.</p><span class="tags" id="dTags"></span></button>
+      <button type="button" class="way" data-w="proforma" aria-pressed="false"><span class="hd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 12h7M9 15.5h7M9 9h3"/></svg><b>Pay by proforma invoice</b><span class="rd"></span></span>
+        <p>Get a proforma invoice and pay by bank transfer. Best if your finance team needs a document first.</p><span class="tags"><span>Bank transfer</span><span>Proforma PDF</span><span>Official receipt after</span></span></button>
+    </div>
+    <div class="pbox" id="pbDirect">
+      <h4>Choose a payment method <span class="pill p-smp" style="margin-left:6px">Needs online payment turned on in Odoo</span></h4>
+      <div class="methods" id="mths"></div>
+      <div class="pbtns"><button type="button" class="btn primary" id="payNow"></button><span class="pnote" style="margin:0">You go to the secure payment page, then come back here.</span></div>
+    </div>
+    <div class="pbox" id="pbPro">
+      <h4>Your proforma invoice</h4>
+      <dl class="pro"><div><dt>Proforma</dt><dd id="prNo"></dd></div><div><dt>Amount due</dt><dd class="ph" id="prAmt"></dd></div><div><dt>Pay by</dt><dd id="prBy"></dd></div><div><dt>Bank details</dt><dd>On the proforma PDF</dd></div></dl>
+      <div class="pbtns"><button type="button" class="btn line" data-toast="Demo: the proforma PDF downloads from Odoo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download proforma (PDF)</button>
+        <button type="button" class="btn primary sm" id="proSent">I've sent the transfer</button></div>
+      <p class="pnote">Put the proforma number in the transfer reference. We match it in Odoo and email your receipt.</p>
+    </div>
+    <div class="paid" id="paid"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.4 2.9 2.9 5.6-6"/></svg><p><b id="paidH"></b><span id="paidS"></span></p></div>
+    <div class="foot"><button type="button" class="btn ghost" data-go="4">Back</button>
+      <button type="button" class="btn primary" id="n5" disabled>Book my kick-off<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- 6 kick-off: month + times (booking v2) -->
+  <section class="st" data-s="6" aria-label="Book your kick-off call"><div class="kwin">
+  <div class="cal">
+    <div class="cal-head"><h3 id="month" aria-live="polite"></h3><span class="open-days">Open days</span>
+      <div class="mnav"><button type="button" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+    <div class="grid" id="grid" role="grid"></div>
+    <ul class="kmeta"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><polyline points="12 7.5 12 12 15 14"/></svg>Sales Engine kick-off &middot; 60 min</li><li><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>Google Meet, link sent as soon as you book</li></ul>
+  </div>
+  <div class="times" aria-label="Choose a time">
+    <div class="t-head"><h3 id="dayLabel"></h3><div class="seg" role="group" aria-label="Clock format"><button type="button" data-h="12" aria-pressed="true">12h</button><button type="button" data-h="24" aria-pressed="false">24h</button></div></div>
+    <div class="slots" id="slots"></div>
+    <div class="back"><button type="button" class="btn ghost" data-go="5">Back</button></div>
+  </div></div></section>
+
+  <!-- 7 discussion: what happens on the kick-off call -->
+  <section class="st" data-s="7" aria-labelledby="h7s">
+    <div class="when"><p><span>Your kick-off</span><strong id="w7"></strong></p><button type="button" class="change" data-go="6">Change time</button></div>
+    <ol class="agenda">
+      <li><div><b>Your goals, numbers and current tools</b><span>Where leads come from today, how fast you follow up, and what a sales signal costs you now. This is the starting line for the 20% goal.</span></div><em>15 min</em></li>
+      <li><div><b>Scope and timeline</b><span id="agScope"></span></div><em>20 min</em></li>
+      <li><div><b>Who does what</b><span>Your people and ours: who owns the CRM, the replies, the ads and the reports.</span></div><em>15 min</em></li>
+      <li><div><b>First report date</b><span>We agree the date of your first Sales Engine report and how often you get one.</span></div><em>10 min</em></li>
+    </ol>
+    <div class="prep">
+      <div class="box"><p class="d-k">Before the call (optional)</p>
+        <label class="chk"><input type="checkbox"> Access to your Odoo or current CRM</label>
+        <label class="chk"><input type="checkbox"> Last 3 months of lead numbers</label>
+        <label class="chk"><input type="checkbox"> Access to your Facebook or Google ad accounts</label></div>
+      <div class="box res"><p class="d-k">After the call</p><ul><li>Plan agreed, work starts</li><li id="agStart"></li><li>Progress tracked in Odoo CRM</li></ul></div>
+    </div>
+    <div class="foot"><button type="button" class="btn ghost" data-go="6">Back</button>
+      <button type="button" class="btn primary" id="n7">Confirm my kick-off<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- 8 confirmation -->
+  <section class="st" data-s="8" aria-live="polite">
+    <div class="d-count"><p><strong id="dIn"></strong> Add it to your calendar now, so the time is held for you.</p><span class="pill p-odoo"><span class="oi oi-sale" style="width:14px;height:14px"></span>Odoo Sales</span></div>
+    <div class="d-grid">
+      <section class="d-box"><p class="d-k">Your kick-off</p><h3>Sales Engine kick-off call</h3>
+        <ul class="d-rows">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dDate"></span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polyline points="12 7.5 12 12 15 14"/></svg><span id="dTime"></span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg><span>Google Meet <small>the link is in your calendar invite</small></span></li>
+        </ul>
+        <div class="d-cal"><a class="btn line" href="#" data-toast="Demo: adds to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>Google Calendar</a><a class="btn line" href="#" data-toast="Demo: downloads the .ics file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Outlook / iCal</a></div>
+        <p class="d-k d-k2">Who you'll meet</p><p style="margin:0;font-size:15px;color:var(--ink)">Your TechNext delivery team</p></section>
+      <section class="d-box"><p class="d-k">Your Sales Engine</p><h3 id="dPlan"></h3>
+        <ul class="d-rows" id="dRows"></ul></section>
+    </div>
+    <p class="d-k">From here</p>
+    <ol class="road" id="road"></ol>
+    <p class="d-change">Need to make a change? <a href="#" data-go="6">Reschedule</a> <span aria-hidden="true">&middot;</span> or reply to your confirmation email</p>
+  </section>
+
+<nav class="rv" aria-label="Review: jump to a step">Review: jump to step <span id="rv"></span><button type="button" id="rvReset">Start over</button></nav>
+</div></main>
+
+<section class="band" id="band"><div class="wrap"><div class="in">
+  <div><h2>Not sure which plan fits?</h2><p>A short call with a TechNext adviser is enough to pick a plan, see what the first month looks like and what it will take.</p></div>
+  <div class="bb"><a class="b1" href="#" data-toast="Sample: opens the adviser booking page">Talk to an Adviser<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b2" href="#" data-toast="Sample: opens the Sales Engine page">How the Sales Engine works</a></div>
+</div></div></section>
+
+<footer class="ftr">
+  <div class="wrap"><span>&copy; 2026 TechNext Pte. Ltd. All rights reserved.</span><nav><a href="#" data-toast="Sample: privacy policy">Privacy Policy</a><a href="#" data-toast="Sample: terms of service">Terms of Service</a></nav></div>
+  <div class="wrap legal">Every plan is quoted for your business: no fixed price. Odoo subscription costs, if any, are billed by Odoo and are not part of a TechNext quotation. The 20% trial goal is a target we work to with you, not a guarantee. Sample screens for internal review.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var STEPS = ['Plan','Options','Details','Sign','Pay','Kick-off','Agenda','Done'];
+  var TITLES = ['Choose a plan','Your options','Your details','Sign the quotation','First payment','Book the kick-off','Kick-off agenda','All set'];
+
+  // plans: names and contents from 01-technext-gtm-service-tiers.html (22 Dec 2026)
+  var PLANS = {
+    A:{k:'Plan A', name:'Whole system in one go', fit:'For firms that want it all live fast.',
+       li:['CRM set-up and lead scoring','AI replies and follow-up drafts','Booking page, ads and reports','One project, set scope and timeline'],
+       pay:'Deposit, then milestones', price:'Quoted per project'},
+    B:{k:'Plan B', name:'Monthly tier list', fit:'Start small, add more each month.',
+       li:['Engine: CRM upkeep, AI research and drafts','Ads and monthly reports','Engine + SDR: we follow up and book calls for you','Move up a tier when you are ready'],
+       pay:'Monthly, first month upfront', price:'Monthly fee per tier'},
+    C:{k:'Plan C', name:'Custom plan', fit:'For firms with their own tools or unusual needs.',
+       li:['Only the parts you need, in your order','Mix of one-off and monthly work','Works with the tools you already have','Full scope set in the discussion'],
+       pay:'Deposit, then as agreed', price:'Custom quotation'}
+  };
+  var TIERS = {engine:{b:'Engine', s:'CRM upkeep, AI research and drafts, ads and reports.'}, sdr:{b:'Engine + SDR', s:'Everything in Engine, plus we follow up your leads and book calls for you.'}};
+  var ADDONS = ['Lead revival for old and lost leads','Signal lists: firms running ads or hiring sales staff','Ads retargeting on Meta','LinkedIn visibility for your founder'];
+  var PARTS = ['CRM set-up and lead scoring','AI replies and drafts','Booking page','Ads','Monthly reports','SDR follow-up and booking'];
+
+  var S = {step:1, max:1, plan:null, tier:'engine', golive:'In 2 months', addons:[], parts:['CRM set-up and lead scoring','Monthly reports'], mkt:'PH',
+           c:{}, sent:false, signed:false, sigName:'', pay:null, method:'card', paid:false, day:null, time:null, h12:true};
+
+  function cur(){ return S.mkt === 'SG' ? 'S$' : '\u20B1'; }
+  function amt(x){ return cur() + ' ' + (x || 'XX,XXX') + '.00'; }
+  function tax(){ return S.mkt === 'SG' ? 'GST 9%' : 'VAT 12%'; }
+  function planLabel(){
+    if (!S.plan) return '';
+    var p = PLANS[S.plan], t = p.k + ' \u00b7 ' + p.name;
+    if (S.plan === 'B') t = p.k + ' \u00b7 ' + TIERS[S.tier].b + ' (monthly)';
+    return t;
+  }
+  function dueLabel(){ return S.plan === 'B' ? 'First month' : 'Deposit'; }
+  function qNo(){ return 'S0XXXX'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function dShort(d){ return d.getDate() + ' ' + MON[d.getMonth()].slice(0,3) + ' ' + d.getFullYear(); }
+  function dLong(d){ return DOW[d.getDay()] + ', ' + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+  var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+  function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function tlabel(t){ var h = Math.floor(t), m = t % 1 ? '30' : '00';
+    if (!S.h12) return (h < 10 ? '0' : '') + h + ':' + m;
+    return ((h + 11) % 12 + 1) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
+
+  // ---------- left column summary ----------
+  var IC = {
+    plan:'<rect x="3.5" y="4" width="17" height="16" rx="3" pathLength="1"/><path d="M8 9h8M8 13h8M8 17h5" pathLength="1"/>',
+    opt:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8" pathLength="1"/><circle cx="16" cy="7" r="2" pathLength="1"/><circle cx="10" cy="17" r="2" pathLength="1"/>',
+    you:'<circle cx="12" cy="8" r="4" pathLength="1"/><path d="M5 20a7 7 0 0 1 14 0" pathLength="1"/>',
+    sign:'<path d="M4 20h16M6 16l9.5-9.5 3 3L9 19H6z" pathLength="1"/>',
+    pay:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5" pathLength="1"/><path d="M2.5 10h19" pathLength="1"/>',
+    kick:'<rect x="3.5" y="5" width="17" height="15.5" rx="3" pathLength="1"/><path d="M3.5 10h17M8 3v4M16 3v4" pathLength="1"/>'
+  };
+  function row(ic, k, v, ok){ return '<li' + (ok ? ' class="ok"' : '') + '><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + IC[ic] + '</svg><span class="v"><small>' + k + '</small>' + (v ? esc(v) : '<em>Not yet</em>') + '</span></li>'; }
+  function meta(){}
+
+  // ---------- progress ----------
+  var HERO = {
+    1:{k:'Step 1 of 8 \u00b7 Plan', h:'Choose your <span class="hl">Sales Engine</span> plan.', p:'Three ways to start. Your leads, follow-up and reports run in your own <b>Odoo CRM</b>, with TechNext doing the work. Every plan is quoted for your business.'},
+    2:{k:'Step 2 of 8 \u00b7 Options', h:'Shape <span class="hl">your plan.</span>', p:'A few quick choices so your quotation fits. You can change all of this on the kick-off call.'},
+    3:{k:'Step 3 of 8 \u00b7 Details', h:'Where can we <span class="hl">reach you?</span>', p:'We send your <b>Odoo quotation</b> here. A TechNext adviser replies within 5 minutes, Monday to Friday, 9 AM to 6 PM (Manila time).'},
+    '3r':{k:'Step 3 of 8 \u00b7 Details', h:'Request <span class="hl">received.</span>', p:'Your request is now a lead in our <b>Odoo CRM</b>, with your plan and options on it. Here is what happens next.'},
+    4:{k:'Step 4 of 8 \u00b7 Sign', h:'Review and <span class="hl">sign your quotation.</span>', p:'This is your Odoo quotation in the TechNext customer portal. Check every line, then sign at the bottom. A signed copy comes by email.'},
+    5:{k:'Step 5 of 8 \u00b7 Pay', h:'How would you <span class="hl">like to pay?</span>', p:''},
+    6:{k:'Step 6 of 8 \u00b7 Kick-off', h:'Book your <span class="hl">kick-off call.</span>', p:'60 minutes on Google Meet with your TechNext delivery team. Pick an open weekday; times are Manila time.'},
+    7:{k:'Step 7 of 8 \u00b7 Agenda', h:'What we cover <span class="hl">on the call.</span>', p:'60 minutes with your TechNext delivery team. We leave with one agreed plan, owners and a first report date.'},
+    8:{k:'Step 8 of 8 \u00b7 Done', h:'You\u2019re all set. <span class="hl">Your Sales Engine starts soon.</span>', p:''}
+  };
+  var heroKey = null;
+  function hero(k){
+    var H = HERO[k], el = $('hero');
+    var p = H.p;
+    if (k === 5) p = 'Quotation <b>' + qNo() + '</b> is signed. Pay the first amount online, or get a proforma invoice and pay by bank transfer.';
+    if (k === 8) p = 'Quotation signed, payment received and kick-off booked. Your receipt, signed quotation and calendar invite are on the way to <b>' + esc(S.c.e || 'your email') + '</b>.';
+    $('heroK').textContent = H.k; $('heroH').innerHTML = H.h; $('heroP').innerHTML = p;
+    $('crumbNow').textContent = TITLES[(k === '3r' ? 3 : k) - 1];
+    $('smpStep').textContent = 'Screen ' + (k === '3r' ? 3 : k) + ' of 8';
+    if (heroKey !== k){ el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); heroKey = k; }
+  }
+  function prog(){
+    $('prog').innerHTML = STEPS.map(function(n, i){ var s = i + 1, done = s < S.step || (s === 8 && S.step === 8);
+      return '<li class="' + (done ? 'done' : '') + (s === S.step && S.step !== 8 ? ' cur' : '') + '"><button type="button" ' + (s <= S.max && s !== S.step ? 'class="can" data-go="' + s + '"' : 'tabindex="-1"') + ' aria-label="Step ' + s + ': ' + n + '"><i>' + (done ? CHECK : s) + '</i><small>Step ' + s + '</small><b>' + n + '</b></button></li>'; }).join('');
+    $('rv').innerHTML = STEPS.map(function(n, i){ return '<button type="button" data-jump="' + (i + 1) + '"' + (i + 1 === S.step ? ' aria-current="step"' : '') + ' title="' + n + '">' + (i + 1) + '</button>'; }).join(' ');
+    $('band').classList.toggle('off', S.step > 2);
+  }
+
+  // ---------- step 1 ----------
+  function plans(){
+    $('plans').innerHTML = ['A','B','C'].map(function(k){ var p = PLANS[k];
+      return '<button type="button" class="plan' + (S.plan === k ? ' sel' : '') + '" data-plan="' + k + '" aria-pressed="' + (S.plan === k) + '">' +
+        '<span class="k">' + p.k + '<span class="rd">' + CHECK + '</span></span><h3>' + p.name + '</h3><p class="fit">' + p.fit + '</p>' +
+        '<ul>' + p.li.map(function(l){ return '<li>' + CHECK + l + '</li>'; }).join('') + '</ul>' +
+        '<span class="pr"><small>Price</small><b>' + p.price + '</b><span>' + p.pay + '</span></span></button>'; }).join('');
+    $('n1').disabled = !S.plan;
+    $('h1hint').textContent = S.plan ? PLANS[S.plan].k + ' picked. Next: a few quick choices.' : 'Pick a plan to continue.';
+  }
+
+  // ---------- step 2 ----------
+  function options(){
+    $('w2').textContent = planLabel();
+    var h = '';
+    if (S.plan === 'B'){
+      h += '<div class="grp"><p>Pick your tier</p><div class="tiers">' + ['engine','sdr'].map(function(t){
+        return '<button type="button" class="tier" data-tier="' + t + '" aria-pressed="' + (S.tier === t) + '"><span class="rd"></span><span><b>' + TIERS[t].b + '</b><span>' + TIERS[t].s + '</span></span></button>'; }).join('') + '</div></div>';
+    } else if (S.plan === 'A'){
+      h += '<div class="grp"><p>When do you want it live?</p><div class="chips">' + ['In 1 month','In 2 months','In 3 months'].map(function(t){
+        return '<button type="button" class="opt" data-golive="' + t + '" aria-pressed="' + (S.golive === t) + '">' + t + '</button>'; }).join('') + '</div></div>';
+    } else if (S.plan === 'C'){
+      h += '<div class="grp"><p>Pick the parts you need <i>(any number)</i></p><div class="chips">' + PARTS.map(function(t){
+        return '<button type="button" class="opt" data-part="' + esc(t) + '" aria-pressed="' + (S.parts.indexOf(t) > -1) + '">' + t + '</button>'; }).join('') + '</div></div>';
+    }
+    h += '<div class="grp"><p>Add-ons <i>(optional)</i></p><div class="chips">' + ADDONS.map(function(t){
+      return '<button type="button" class="opt" data-addon="' + esc(t) + '" aria-pressed="' + (S.addons.indexOf(t) > -1) + '">' + t + '</button>'; }).join('') + '</div></div>';
+    $('optBody').innerHTML = h;
+    [].forEach.call($('mkt').children, function(b){ b.setAttribute('aria-pressed', b.dataset.v === S.mkt); });
+  }
+
+  // ---------- step 3: form, v2 field checks ----------
+  var F = {e:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, p:/^\+?[\d\s()-]{7,}$/, n:/\S{2,}/, c:/\S{2,}/, w:/^[^\s]+\.[a-z]{2,}/i, r:/.+/};
+  function checkField(id){ var el = $(id), ok = F[id].test(el.value.trim()); var lb = document.querySelector('label[for="' + id + '"]');
+    lb.classList.toggle('ok', ok); el.classList.toggle('is-ok', ok); if (ok) el.removeAttribute('aria-invalid'); return ok; }
+  Object.keys(F).forEach(function(id){ $(id).addEventListener('input', function(){ checkField(id); }); $(id).addEventListener('change', function(){ checkField(id); }); });
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault(); var bad = [];
+    Object.keys(F).forEach(function(id){ if (!checkField(id)){ bad.push(id); $(id).setAttribute('aria-invalid', 'true'); } });
+    if (bad.length){ $('err').textContent = 'Please check the highlighted fields.'; $(bad[0]).focus(); return; }
+    $('err').textContent = '';
+    ['e','p','n','c','w','r','m'].forEach(function(id){ S.c[id] = $(id).value.trim(); });
+    send();
+  });
+  function send(fast){
+    $('reqForm').hidden = true; $('reqSend').hidden = false; $('reqDone').hidden = true;
+    var li = $('build').children, i = 0;
+    [].forEach.call(li, function(x){ x.className = ''; });
+    function tick(){
+      if (i > 0) li[i - 1].className = 'ok';
+      if (i < li.length){ li[i].className = 'run'; i++; setTimeout(tick, fast ? 0 : 750); }
+      else setTimeout(received, fast ? 0 : 450);
+    }
+    tick();
+  }
+  function received(){
+    S.sent = true; S.max = Math.max(S.max, 4);
+    $('reqForm').hidden = true; $('reqSend').hidden = true; $('reqDone').hidden = false;
+    $('qMail').textContent = 'To ' + S.c.e;
+    $('kbT').textContent = 'Sales Engine \u00b7 ' + planLabel().split(' \u00b7 ')[0] + (S.plan === 'B' ? ' ' + TIERS[S.tier].b : '');
+    $('kbC').textContent = S.c.c + ' \u00b7 ' + S.c.n;
+    var tags = ['<em>Sales Engine</em>', '<em>' + (S.mkt === 'SG' ? 'SG' : 'PH') + '</em>'];
+    S.addons.forEach(function(a){ tags.push('<em class="g">' + esc(a.split(/[:]| for | on /)[0]) + '</em>'); });
+    $('kbTags').innerHTML = tags.join('');
+    hero('3r'); prog();
+  }
+  function fillForm(){ ['e','p','n','c','w','r','m'].forEach(function(id){ if (S.c[id] != null){ $(id).value = S.c[id]; if (F[id]) checkField(id); } }); }
+
+  // ---------- step 4: quotation ----------
+  function quote(){
+    var p = PLANS[S.plan], L = [];
+    if (S.plan === 'A'){
+      L.push(['sec','Sales Engine build']);
+      L.push(['Sales Engine, full build (Plan A)','CRM set-up, lead scoring, AI replies, booking page, ads and reports. Go-live target: ' + S.golive.toLowerCase() + '.','1.00 Project']);
+    } else if (S.plan === 'B'){
+      L.push(['sec','Monthly service']);
+      L.push(['Sales Engine, ' + TIERS[S.tier].b + ' (Plan B)', TIERS[S.tier].s + ' Billed monthly.','1.00 Month']);
+      L.push(['One-off set-up','Connect your lead sources to Odoo CRM and set up reports.','1.00 Unit']);
+    } else {
+      L.push(['sec','Custom plan']);
+      L.push(['Discovery and scoping (Plan C)','Full custom scope agreed on the kick-off call.','1.00 Unit']);
+      S.parts.forEach(function(t){ L.push([t, 'Part of your custom plan.', '1.00 Unit']); });
+    }
+    if (S.addons.length){ L.push(['sec','Add-ons']); S.addons.forEach(function(t){ L.push([t, S.plan === 'B' ? 'Monthly.' : 'As agreed.', '1.00 Unit']); }); }
+    $('qLines').innerHTML = L.map(function(l){
+      if (l[0] === 'sec') return '<tr class="sec"><td colspan="4">' + esc(l[1]) + '</td></tr>';
+      return '<tr><td class="ln"><strong>' + esc(l[0]) + '</strong><small>' + esc(l[1]) + '</small></td><td class="u">' + l[2] + '</td><td class="ph">' + amt('X,XXX') + '</td><td class="a ph">' + amt('X,XXX') + '</td></tr>'; }).join('');
+    $('qTot').innerHTML = '<dt>Untaxed amount</dt><dd class="ph">' + amt() + '</dd><dt>' + tax() + '</dt><dd class="ph">' + amt('X,XXX') + '</dd><dt><b style="color:var(--ink)">Total</b></dt><dd class="ph"><b>' + amt() + '</b></dd>';
+    $('qDue').textContent = amt();
+    $('qDueTxt').textContent = dueLabel() + (S.plan === 'B' ? ', then the same each month' : ', the rest as agreed');
+    $('qTerm3').textContent = S.plan === 'B' ? 'Plan B is billed monthly. Change tier or stop with 30 days\u2019 notice.' : 'The rest is billed at the milestones agreed on the kick-off call.';
+    $('qH').textContent = 'Quotation ' + qNo();
+    $('qCus').textContent = S.c.c || ''; $('qCon').innerHTML = esc(S.c.n || '') + (S.c.e ? '<small>' + esc(S.c.e) + '</small>' : '');
+    $('qDate').textContent = dShort(TODAY); $('qExp').textContent = dShort(addDays(TODAY, 30));
+    $('qPlan').textContent = p.k + ': ' + (S.plan === 'B' ? TIERS[S.tier].b : p.name); $('qMkt').textContent = S.mkt === 'SG' ? 'Singapore (SGD)' : 'Philippines (PHP)';
+    $('sTot').textContent = amt(); $('sNo').textContent = qNo(); $('sExp').textContent = dShort(addDays(TODAY, 30));
+    var co = S.c.c || 'your company'; $('sgCo').textContent = /\.$/.test(co) ? co : co + '.';
+    if (!$('sgN').value && S.c.n) $('sgN').value = S.c.n;
+    $('s4').classList.toggle('is-signed', S.signed);
+    $('n4').disabled = !S.signed; $('toSign').disabled = S.signed; $('toSign').textContent = S.signed ? 'Signed' : 'Accept & Sign';
+    sigDraw();
+  }
+  // signature pad: Auto (typed name) or Draw
+  var cv = $('sgC'), cx = cv.getContext('2d'), mode = 'auto', strokes = 0, drawing = false;
+  function sigDraw(){
+    if (mode !== 'auto') return;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    var n = $('sgN').value.trim(); if (!n) { sigOk(); return; }
+    cx.fillStyle = '#1E4691'; cx.font = '64px "Segoe Script","Brush Script MT","Lucida Handwriting",cursive'; cx.textBaseline = 'alphabetic';
+    var w = cx.measureText(n).width, s = Math.min(1, (cv.width - 80) / w);
+    cx.save(); cx.translate(48, 178); cx.scale(s, s); cx.fillText(n, 0, 0); cx.restore(); sigOk();
+  }
+  function sigOk(){ var n = $('sgN').value.trim().length >= 3, a = $('sgA').checked, s = mode === 'auto' ? n : strokes > 0; $('sgGo').disabled = !(n && a && s) || S.signed; }
+  $('sgN').addEventListener('input', function(){ sigDraw(); sigOk(); });
+  $('sgA').addEventListener('change', sigOk);
+  $('sgMode').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; mode = b.dataset.v;
+    [].forEach.call(this.children, function(x){ x.setAttribute('aria-pressed', x === b); }); strokes = 0; cx.clearRect(0, 0, cv.width, cv.height); sigDraw(); sigOk(); });
+  $('sgClr').addEventListener('click', function(){ strokes = 0; cx.clearRect(0, 0, cv.width, cv.height); if (mode === 'auto') sigDraw(); sigOk(); });
+  function pt(e){ var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
+  cv.addEventListener('pointerdown', function(e){ if (mode !== 'draw' || S.signed) return; drawing = true; cv.setPointerCapture(e.pointerId); var p = pt(e); cx.beginPath(); cx.moveTo(p[0], p[1]);
+    cx.lineWidth = 4; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#1E4691'; });
+  cv.addEventListener('pointermove', function(e){ if (!drawing) return; var p = pt(e); cx.lineTo(p[0], p[1]); cx.stroke(); });
+  cv.addEventListener('pointerup', function(){ if (drawing){ drawing = false; strokes++; sigOk(); } });
+  $('toSign').addEventListener('click', function(){ $('sign').scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(function(){ $('sgN').focus({preventScroll:true}); }, 400); });
+  $('sgGo').addEventListener('click', function(){
+    S.signed = true; S.sigName = $('sgN').value.trim(); S.max = Math.max(S.max, 5);
+    $('sgWho').textContent = 'Signed by ' + S.sigName + ' on ' + dShort(TODAY); $('sgSig').textContent = S.sigName;
+    quote(); meta(); prog(); toast('Quotation signed in the Odoo portal');
+  });
+
+  // ---------- step 5: pay ----------
+  var METHODS = {PH:[['card','Card','#1A1F71','VISA'],['gcash','GCash','#007DFE','G'],['maya','Maya','#00B464','M']], SG:[['card','Card','#1A1F71','VISA'],['paynow','PayNow','#7B2D8E','PN'],['bank','Bank (FAST)','#3167CA','FAST']]};
+  function payView(){
+    $('pDueH').textContent = dueLabel() + ' due now';
+    $('pDueS').textContent = S.plan === 'B' ? 'Then billed monthly through Odoo.' : 'The rest at the agreed milestones.';
+    $('pDue').textContent = amt();
+    $('dTags').innerHTML = METHODS[S.mkt].map(function(m){ return '<span>' + m[1] + '</span>'; }).join('');
+    $('mths').innerHTML = METHODS[S.mkt].map(function(m){ return '<button type="button" class="mth" data-m="' + m[0] + '" aria-pressed="' + (S.method === m[0]) + '"><i style="background:' + m[2] + '">' + m[3] + '</i>' + m[1] + '</button>'; }).join('');
+    $('payNow').innerHTML = 'Pay ' + amt() + ' now';
+    $('prNo').textContent = 'PRO/' + qNo(); $('prAmt').textContent = amt(); $('prBy').textContent = dShort(addDays(TODAY, 7));
+    [].forEach.call(document.querySelectorAll('.way'), function(w){ w.setAttribute('aria-pressed', S.pay === w.dataset.w); });
+    $('pbDirect').classList.toggle('on', S.pay === 'direct' && !S.paid);
+    $('pbPro').classList.toggle('on', S.pay === 'proforma' && !S.paid);
+    $('paid').classList.toggle('on', S.paid);
+    if (S.paid){
+      $('paidH').textContent = S.pay === 'direct' ? 'Payment received' : 'Transfer received and matched';
+      $('paidS').textContent = (S.pay === 'direct' ? 'Paid online. ' : 'Matched to ' + 'PRO/' + qNo() + ' in Odoo. ') + 'Your receipt and kick-off link are on the way to ' + (S.c.e || 'your email') + '.';
+    }
+    $('n5').disabled = !S.paid;
+  }
+  function markPaid(){ S.paid = true; S.max = Math.max(S.max, 6); if (!S.method) S.method = 'card'; payView(); meta(); prog(); }
+  $('payNow').addEventListener('click', function(){ var b = this; b.disabled = true; b.innerHTML = '<span class="spin"></span>Processing payment';
+    setTimeout(function(){ b.disabled = false; markPaid(); }, 1300); });
+  $('proSent').addEventListener('click', function(){ var b = this; b.disabled = true; b.innerHTML = '<span class="spin"></span>Matching your transfer';
+    setTimeout(function(){ b.disabled = false; b.textContent = "I've sent the transfer"; markPaid(); toast('Demo shortcut: in real life we confirm within 1 working day'); }, 1300); });
+
+  // ---------- step 6: kick-off calendar (booking v2 look) ----------
+  var HOL = ['2026-12-24','2026-12-25','2026-12-30','2026-12-31','2027-01-01','2027-02-17','2027-02-25'];
+  function key(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var FIRST = addDays(TODAY, 10), LAST = addDays(TODAY, 70);  // payment clears, team prepares
+  function slotsFor(d){
+    if (d < FIRST || d > LAST || d.getDay() === 0 || d.getDay() === 6 || HOL.indexOf(key(d)) > -1) return [];
+    var all = [9, 10, 11, 14, 15, 16], seed = d.getDate() * 13 + d.getMonth() * 5;
+    var out = all.filter(function(t, i){ return (seed + i * 7) % 9 > 3; });
+    return out.length ? out : [10, 15];
+  }
+  var view = null;
+  function openDays(){ var a = []; for (var d = new Date(FIRST); d <= LAST; d = addDays(d, 1)) if (slotsFor(d).length) a.push(d); return a; }
+  function firstOpen(){ for (var d = new Date(FIRST); d <= LAST; d = addDays(d, 1)) if (slotsFor(d).length) return d; return FIRST; }
+  function cal(wave){
+    if (!view){ var f = S.day || firstOpen(); view = new Date(f.getFullYear(), f.getMonth(), 1); }
+    $('month').textContent = MON[view.getMonth()] + ' ' + view.getFullYear();
+    $('prev').disabled = view <= new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+    $('next').disabled = new Date(view.getFullYear(), view.getMonth() + 1, 1) > LAST;
+    var h = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function(x){ return '<div class="dow">' + x + '</div>'; }).join('');
+    var start = view.getDay(), days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(), n = 0;
+    for (var i = 0; i < start; i++) h += '<div></div>';
+    for (var dd = 1; dd <= days; dd++){
+      var d = new Date(view.getFullYear(), view.getMonth(), dd), sl = slotsFor(d), cls = 'day', at = '';
+      if (sl.length){ cls += ' on' + (wave ? ' wave' : ''); at = ' style="--n:' + sl.length + ';--d:' + (n++) + '" data-day="' + key(d) + '" aria-label="' + dLong(d) + ', ' + sl.length + ' times"'; }
+      else if (HOL.indexOf(key(d)) > -1 && d >= TODAY) cls += ' hol';
+      if (+d === +TODAY) cls += ' today';
+      if (S.day && +d === +S.day) cls += ' sel';
+      h += '<div><button type="button" class="' + cls + '"' + at + (sl.length ? '' : ' tabindex="-1" disabled') + '>' + dd + '</button></div>';
+    }
+    $('grid').innerHTML = h;
+    times(true);
+  }
+  function times(fresh){
+    var el = $('slots');
+    if (!S.day){ $('dayLabel').innerHTML = 'Choose a day'; el.innerHTML = '<p class="empty">Pick an open day to see times.<br>Weekdays, Manila time.</p>'; return; }
+    $('dayLabel').innerHTML = DOW[S.day.getDay()].slice(0,3) + ', ' + S.day.getDate() + ' ' + MON[S.day.getMonth()].slice(0,3) + ' <span>\u00b7 Manila</span>';
+    el.className = 'slots' + (fresh ? ' fresh' : '');
+    el.innerHTML = slotsFor(S.day).map(function(t, i){ return '<button type="button" class="tb' + (S.time === t ? ' is-picking' : '') + '" data-t="' + t + '" style="animation-delay:' + (i * 40) + 'ms">' + tlabel(t) + '</button>'; }).join('');
+  }
+  $('grid').addEventListener('click', function(e){ var b = e.target.closest('.day.on'); if (!b) return; var p = b.dataset.day.split('-');
+    S.day = new Date(+p[0], +p[1] - 1, +p[2]); S.time = null;
+    [].forEach.call(this.querySelectorAll('.day.sel'), function(x){ x.classList.remove('sel'); }); b.classList.add('sel'); times(true); });
+  $('slots').addEventListener('click', function(e){ var b = e.target.closest('.tb'); if (!b) return; S.time = +b.dataset.t; b.classList.add('is-picking');
+    S.max = Math.max(S.max, 7); setTimeout(function(){ go(7); }, 380); });
+  $('prev').addEventListener('click', function(){ view = new Date(view.getFullYear(), view.getMonth() - 1, 1); cal(true); });
+  $('next').addEventListener('click', function(){ view = new Date(view.getFullYear(), view.getMonth() + 1, 1); cal(true); });
+  document.querySelector('.times .seg').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.h12 = b.dataset.h === '12';
+    [].forEach.call(this.children, function(x){ x.setAttribute('aria-pressed', x === b); }); times(false); });
+
+  // ---------- step 7 + 8 ----------
+  function agenda(){
+    $('w7').textContent = S.day ? dLong(S.day) + ', ' + tlabel(S.time) + ' (Manila time)' : '';
+    $('agScope').textContent = S.plan === 'C' ? 'We set the full custom scope together, then send your full custom quotation.' :
+      S.plan === 'B' ? 'What the ' + TIERS[S.tier].b + ' tier covers in month one, and when to move up.' : 'Build order and go-live date for the whole system.';
+    $('agStart').textContent = S.plan === 'A' ? 'Build starts' : S.plan === 'B' ? 'First month starts' : 'Custom work starts';
+  }
+  $('n7').addEventListener('click', function(){ S.max = 8; go(8); });
+  function done(){
+    var d = S.day ? Math.round((S.day - TODAY) / 864e5) : 0;
+    $('dIn').textContent = S.day ? 'Your kick-off is in ' + d + ' day' + (d === 1 ? '' : 's') + '.' : '';
+    $('dDate').textContent = S.day ? dLong(S.day) : ''; $('dTime').textContent = S.day ? tlabel(S.time) + ' to ' + tlabel(S.time + 1) + ' (Manila time)' : '';
+    $('dPlan').textContent = planLabel();
+    $('dRows').innerHTML = [
+      ['plan', 'Quotation ' + qNo(), 'Signed by ' + (S.sigName || S.c.n || '') + ' on ' + dShort(TODAY)],
+      ['pay', S.pay === 'direct' ? 'Paid online' : 'Paid by proforma (bank transfer)', dueLabel() + ' ' + amt() + ', receipt sent by email'],
+      ['opt', S.addons.length ? S.addons.length + ' add-on' + (S.addons.length > 1 ? 's' : '') : 'No add-ons', S.addons.join(', ') || 'You can add them later'],
+      ['you', S.c.c || '', (S.c.n || '') + ' \u00b7 ' + (S.c.p || '')]
+    ].map(function(r){ return '<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + IC[r[0]] + '</svg><span>' + esc(r[1]) + '<small>' + esc(r[2]) + '</small></span></li>'; }).join('');
+    var R = [['Plan chosen',''],['Request','in Odoo CRM'],['Quotation','signed'],['Payment','received'],['Kick-off','booked'],['Discussion', S.day ? dShort(S.day) : ''],['Work starts','after the call']];
+    $('road').innerHTML = R.map(function(r, i){ var nx = i >= 5; return '<li class="' + (nx ? 'nx' : '') + '"><i>' + (nx ? (i + 1) : CHECK) + '</i>' + r[0] + '<small>' + r[1] + '</small></li>'; }).join('');
+  }
+
+  // ---------- navigation ----------
+  function go(n){
+    n = Math.max(1, Math.min(8, n));
+    S.step = n; S.max = Math.max(S.max, n);
+    [].forEach.call(document.querySelectorAll('.st'), function(s){ s.classList.toggle('on', +s.dataset.s === n); });
+    if (n === 1) plans();
+    if (n === 2) options();
+    if (n === 3){ $('w3').textContent = planLabel(); if (!S.sent){ $('reqForm').hidden = false; $('reqSend').hidden = true; $('reqDone').hidden = true; fillForm(); } }
+    if (n === 4) quote();
+    if (n === 5) payView();
+    if (n === 6){ view = null; cal(true); }
+    if (n === 7) agenda();
+    if (n === 8) done();
+    hero(n === 3 && S.sent ? '3r' : n); prog();
+    if (history.replaceState) history.replaceState(null, '', '#s=' + n);
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  document.addEventListener('click', function(e){
+    var g = e.target.closest('[data-go]'); if (g){ e.preventDefault(); go(+g.dataset.go); return; }
+    var t = e.target.closest('[data-toast]'); if (t){ e.preventDefault(); toast(t.dataset.toast); return; }
+    var j = e.target.closest('[data-jump]'); if (j){ jump(+j.dataset.jump); return; }
+    var p = e.target.closest('[data-plan]'); if (p){ S.plan = p.dataset.plan; plans(); meta(); return; }
+    var ti = e.target.closest('[data-tier]'); if (ti){ S.tier = ti.dataset.tier; options(); meta(); return; }
+    var gl = e.target.closest('[data-golive]'); if (gl){ S.golive = gl.dataset.golive; options(); meta(); return; }
+    var pa = e.target.closest('[data-part]'); if (pa){ var v = pa.dataset.part, i = S.parts.indexOf(v); if (i > -1) S.parts.splice(i, 1); else S.parts.push(v); options(); meta(); return; }
+    var ad = e.target.closest('[data-addon]'); if (ad){ var a = ad.dataset.addon, k = S.addons.indexOf(a); if (k > -1) S.addons.splice(k, 1); else S.addons.push(a); options(); meta(); return; }
+    var mk = e.target.closest('#mkt button'); if (mk){ S.mkt = mk.dataset.v; S.method = 'card'; options(); meta(); return; }
+    var w = e.target.closest('.way'); if (w && !S.paid){ S.pay = w.dataset.w; payView(); return; }
+    var m = e.target.closest('.mth'); if (m){ S.method = m.dataset.m; payView(); return; }
+  });
+  $('n1').addEventListener('click', function(){ S.max = Math.max(S.max, 2); go(2); });
+  $('n2').addEventListener('click', function(){ S.max = Math.max(S.max, 3); go(3); });
+  $('n4').addEventListener('click', function(){ go(5); });
+  $('n5').addEventListener('click', function(){ go(6); });
+
+  var tt; function toast(s){ var t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+
+  // review jump: fills sample answers up to the step, so any screen can be opened directly (#s=1..8)
+  function demo(n){
+    if (!S.plan){ S.plan = 'B'; S.tier = 'sdr'; }
+    if (n >= 3 && !S.addons.length) S.addons = [ADDONS[0]];
+    if (n >= 4 && !S.sent){ S.c = {e:'maria.santos@example.com', p:'+63 917 123 4567', n:'Maria Santos', c:'ABC Trading Inc.', w:'abctrading.example.com', r:'Sales or marketing head', m:''}; S.sent = true; }
+    if (n >= 5 && !S.signed){ S.signed = true; S.sigName = S.c.n; $('sgWho').textContent = 'Signed by ' + S.sigName + ' on ' + dShort(TODAY); $('sgSig').textContent = S.sigName; }
+    if (n >= 6 && !S.paid){ S.pay = S.pay || 'proforma'; S.paid = true; }
+    if (n >= 7 && S.time == null){ S.day = openDays()[2] || firstOpen(); var sl = slotsFor(S.day); S.time = sl.indexOf(10) > -1 ? 10 : sl[0]; }
+    S.max = Math.max(S.max, n);
+  }
+  function jump(n){ demo(n); go(n); if (n === 3 && S.sent){ received(); } }
+  $('rvReset').addEventListener('click', function(){ location.hash = ''; location.reload(); });
+
+  var m0 = /s=(\d)/.exec(location.hash), n0 = m0 ? +m0[1] : 1;
+  var pay0 = /pay=(direct|proforma)/.exec(location.hash); if (pay0) S.pay = pay0[1];
+  if (/plan=([ABC])/.test(location.hash)) S.plan = /plan=([ABC])/.exec(location.hash)[1];
+  if (n0 > 1) jump(n0); else go(1);
+  if (n0 === 3 && /sent=1/.test(location.hash)){ demo(4); S.max = 4; received(); meta(); prog(); }
+  if (n0 === 5 && /paid=1/.test(location.hash)){ if (!S.pay) S.pay = 'direct'; markPaid(); }
+})();
+</script>
+</body>
+</html>
