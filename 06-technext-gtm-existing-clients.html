@@ -439,6 +439,22 @@ html.embed body{padding-top:0!important}
 .at{width:100%;border-collapse:collapse;font-size:13.5px}.at th{text-align:left;font:700 11.5px/1.3 var(--font);color:var(--muted);padding:7px 12px 7px 0}.at td{padding:8px 12px 8px 0;border-top:1px solid #EEEBF1;color:var(--ink);font-variant-numeric:tabular-nums}
 .bx .at td+td,.bx .at th+th{text-align:right;padding-right:0;padding-left:10px}
 .nd h3.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Singapore enriched page 22 Dec */
+.intro3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 14px}
+.intro3>div{border:1px solid #C9D9F4;border-radius:16px;padding:16px 18px;background:#fff}
+.intro3>div:first-child{background:var(--blue-050)}
+.intro3 h3{margin:0 0 6px;font:800 16px/1.25 var(--display);color:var(--ink)}
+.intro3 p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2,#3b3950)}
+.intro3 a{color:var(--blue-700);font-weight:700}
+.tlx{margin:0 0 26px}
+.pv-steps{margin:0 0 4px;padding-left:20px}
+.pv-steps li{margin:0 0 5px;font-size:13.5px;line-height:1.45}
+.pv-src{list-style:none;margin:0;padding:0}
+.pv-src li{margin:0 0 5px;font-size:12.5px}
+.pv-src a{color:var(--blue-700);text-decoration:none;font-weight:600}
+.pv-src a:hover{text-decoration:underline}
+.bx .at td,.bx .at th{text-align:left!important}
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embed");</script></head>
 <body>
@@ -546,7 +562,7 @@ html.embed body{padding-top:0!important}
   }
   // highlight: hover previews, click locks, click again / empty space / Esc clears
   var hover = null, sel = null;
-  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); }); [].forEach.call(document.querySelectorAll('.nd[id]'), function(el){ el.setAttribute('data-card', ''); });
   function paint(){
     var f = hover || sel;
     cv.classList.toggle('is-focus', !!f);
